@@ -36,6 +36,8 @@ PRs should include:
 - Sandbox where the changes were made (good to know for flow reviews, etc.)
 - Any risks
 
+Send a link to the PR in Slack so that all of the Sertus team is aware of changes. 
+
 ---
 
 ## How We Handle Changes Made Directly in Production
