@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All1</fullName>
+    <columns>NAME</columns>
+    <columns>Event__c</columns>
+    <columns>Show_Date__c</columns>
+    <columns>Status__c</columns>
+    <columns>Classes__c</columns>
+    <columns>Wordpress_Id__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Show_Date__c</field>
+        <operation>lessThan</operation>
+        <value>7/1/2024</value>
+    </filters>
+    <label>All</label>
+</ListView>

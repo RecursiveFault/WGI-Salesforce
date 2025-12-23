@@ -1,0 +1,10 @@
+<template>
+  <lightning-spinner if:true={isLoading}></lightning-spinner>
+  <lightning-layout multiple-rows="true">
+    <template for:each={checklistItems} for:item="item" if:true={checklistItems}>
+      <lightning-layout-item size="12" key={item.requirement_id}>
+        <c-wgi_portal_checklist-item item={item}></c-wgi_portal_checklist-item>
+      </lightning-layout-item>
+    </template>
+  </lightning-layout>
+</template>

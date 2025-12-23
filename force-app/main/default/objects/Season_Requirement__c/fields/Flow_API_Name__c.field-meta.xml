@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Flow_API_Name__c</fullName>
+    <description>The API Name of the flow that the user needs to complete to submit the requirement.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The API Name of the flow that the user needs to complete to submit the requirement.</inlineHelpText>
+    <label>Flow API Name</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,204 @@
+<template>
+  
+  <div class="heading4-title form-heading slds-size_1-of-1">Contact Information</div>
+  <lightning-layout multiple-rows="true">
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" medium-device-size="6">
+      <label class="slds-form-element__label field-label"
+        >First Name
+      </label>
+      <lightning-input
+        required
+        type="text"
+        name="first_name"
+        variant="label-hidden"
+        label="First Name"
+      ></lightning-input>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" medium-device-size="6">
+      <label class="slds-form-element__label field-label"
+        >Last Name
+      </label>
+      <lightning-input
+        required
+        type="text"
+        name="last_name"
+        variant="label-hidden"
+        label="Last Name"
+      ></lightning-input>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" medium-device-size="6">
+      <label class="slds-form-element__label field-label"
+        >Email
+      </label>
+      <lightning-input
+        required
+        type="email"
+        name="email"
+        variant="label-hidden"
+        label="Email"
+      ></lightning-input>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" medium-device-size="6">
+      <label class="slds-form-element__label field-label"
+        >Phone Number
+      </label>
+      <lightning-input
+        type="text"
+        name="phone_number"
+        variant="label-hidden"
+        label="Phone Number"
+        onchange={handlePhoneChange}
+      ></lightning-input>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12">
+      <label class="slds-form-element__label field-label"
+        >Country
+      </label>
+      <lightning-combobox
+        required
+        name="country"
+        label="Country"
+        variant="label-hidden"
+        placeholder="Select a Country"
+        value={con_selectedCountry}
+        options={countryOptions}
+        onchange={handleCountryChange}
+      ></lightning-combobox>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12">
+      <label class="slds-form-element__label field-label"
+        >Address
+      </label>
+      <lightning-input
+        required
+        type="text"
+        name="address"
+        variant="label-hidden"
+        label="Address"
+      ></lightning-input>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" medium-device-size="4">
+      <label class="slds-form-element__label field-label"
+        >City
+      </label>
+      <lightning-input
+        required
+        type="text"
+        name="city"
+        variant="label-hidden"
+        label="City"
+      ></lightning-input>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" medium-device-size="4">
+      <label class="slds-form-element__label field-label"
+        >State/Province
+      </label>
+      <lightning-input
+        required
+        type="text"
+        name="state_province"
+        variant="label-hidden"
+        label="State/Province"
+        if:true={freeformState}
+      ></lightning-input>
+      <lightning-combobox
+        required
+        name="state_province"
+        label="States"
+        variant="label-hidden"
+        placeholder="Select a State"
+        options={stateOptions}
+        onchange={handleStateChange}
+        if:true={isUnitedStates}
+      ></lightning-combobox>
+      <lightning-combobox
+        required
+        name="state_province"
+        label="Provinces"
+        variant="label-hidden"
+        placeholder="Select a Province"
+        options={provinceOptions}
+        onchange={handleProvinceChange}
+        if:true={isCanada}
+      ></lightning-combobox>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" medium-device-size="4">
+      <label class="slds-form-element__label field-label"
+        >Zip/Postal Code
+      </label>
+      <lightning-input
+      required
+      type="text"
+      name="zip_postal_code"
+      variant="label-hidden"
+      label="Zip/Postal Code"
+      onchange={handleZipPostalCodeChange}
+      ></lightning-input>
+    </lightning-layout-item>
+  </lightning-layout>
+  
+  <div class="heading4-title form-heading slds-size_1-of-1">Payment Information</div>
+  <lightning-layout multiple-rows="true">
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" >
+      <label class="slds-form-element__label field-label">
+        Select a Payment Method
+        
+
+      </label>
+
+      <lightning-radio-group 
+        required 
+        name="payment_method" 
+        label="Payment Method" 
+        variant="label-hidden"
+        options={filteredPaymentMethodOptions} 
+        type="radio" 
+        onchange={handlePaymentMethodChange}>
+      </lightning-radio-group>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" if:true={isCreditCard}>
+      <label class="slds-form-element__label field-label">Credit Card Number</label>
+      <iframe style="border: none;" src={visualforcePageUrl} width="100%" height="60px"></iframe>
+    </lightning-layout-item>
+    <lightning-layout-item class="slds-p-around_xxx-small" size="12" if:true={isPurchaseOrder}>
+      <lightning-file-upload
+        label="Attach Purchase Order"
+        name="fileUploader"
+        accept={acceptedFormats}
+        record-id={groupSeasonId}
+        onuploadfinished={handleUploadFinished}
+        required
+      >
+      </lightning-file-upload>
+      <template lwc:if={lstFilesBlank}>
+          Uploaded Files:
+        <template for:each={lstAllFiles} for:item="fileIterator">
+            <div key={fileIterator} style="margin-top:10px;">
+                <lightning-icon icon-name="doctype:attachment" size="small" title="PDF"></lightning-icon>
+                  {fileIterator}
+                  <lightning-button-icon icon-name="utility:delete" alternative-text="Delete" title="Delete" value={fileIterator} onclick={handleFileDelete}></lightning-button-icon>
+            </div>
+        </template>
+      </template>
+      
+    </lightning-layout-item>
+    <!-- <lightning-layout-item class="slds-p-around_xxx-small" size="12" if:true={includesLateRegEvt}>
+      <p style="font-style: italic; padding-top: 15px;">
+        An event you have selected nearing the end of its registration period. For this reason we can only accept credit card payment at this time.
+      </p>
+    </lightning-layout-item> -->
+  </lightning-layout>
+
+  <div class="heading4-title form-heading slds-size_1-of-1">Terms & Conditions</div>
+  <lightning-layout if:true={eventRegInfo} multiple-rows="true">
+    <template if:true={eventRegInfo.terms_and_conditions} for:each={eventRegInfo.terms_and_conditions} for:item="term" for:index="index">
+      <lightning-layout-item size="12" key={term.statement}>
+        <label class="container">
+          {term.statement} <span if:true={term.link_url}>(see <a target="_blank" href={term.link_url}>{term.link_label}</a>)</span>
+          <input type="checkbox" required></input>
+          <span class="checkmark"></span>
+        </label>
+      </lightning-layout-item>
+    </template>
+  </lightning-layout>
+</template>

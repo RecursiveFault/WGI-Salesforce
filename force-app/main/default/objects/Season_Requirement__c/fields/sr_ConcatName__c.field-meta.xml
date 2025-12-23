@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sr_ConcatName__c</fullName>
+    <description>Season Req name, concatenated if over 32 characters</description>
+    <externalId>false</externalId>
+    <formula>IF((LEN(Name) &gt;= 33),(LEFT(Name,10)&amp;RIGHT(Name,22)),Name)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>sr_ConcatName</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>a_Circuit_Status__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Check to enable display on WGI.org</description>
+    <label>Circuit Active</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,36 @@
+<template>
+  <lightning-spinner lwc:if={isLoading}></lightning-spinner>
+  
+  <div class="card-container" lwc:if={judge} style="text-align: left !important;">
+    <p style="border-bottom: 2px solid #315BAC; font-size: 18px; font-weight: bold; text-align: center;">
+      My Personnel Information
+    </p>
+    <template lwc:if={isActive}>
+      <p class="body-text" style="padding-top: 10px; text-align: left;">
+        <b>Position:</b> {judge.type}
+        <span lwc:if={judge.contract_signed}>
+          <br/><b>Contract Signed:</b>&nbsp;<lightning-formatted-date-time value={judge.contract_signed}></lightning-formatted-date-time>
+        </span>
+        <span lwc:if={judge.notes}>
+          <br/><b>Notes:</b> {judge.notes}
+        </span>
+      </p>
+      <p if:false={judge.contract_signed} style="padding-top: 20px;">
+        <lightning-button label="Sign Contract" variant="brand" onclick={handleSignContract}></lightning-button><br/>
+        <i>
+          It may take a few minutes for this item to be marked complete in the system once the document has been signed. Please do not submit the form multiple times.
+        </i>
+      </p>
+    </template>
+    <div lwc:else>
+      <p class="body-text" style="padding-top: 10px; padding-bottom: 10px">
+        You have been requested as a(n) <b>{judge.type}</b>.<br/>
+        Would you like to accept this position?
+      </p>
+      <lightning-button-group>
+        <lightning-button label="Deny" variant="destructive" onclick={handleDeny}></lightning-button>
+        <lightning-button label="Accept" variant="brand" onclick={handleAccept}></lightning-button>
+      </lightning-button-group>
+    </div>
+  </div>
+</template>

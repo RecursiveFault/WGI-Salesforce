@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Schedule_Option__c</fullName>
+    <label>Schedule Option</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Meet in Hotel Lobby</fullName>
+                <default>false</default>
+                <label>Meet in Hotel Lobby</label>
+            </value>
+            <value>
+                <fullName>Depart Hotel</fullName>
+                <default>false</default>
+                <label>Depart Hotel</label>
+            </value>
+            <value>
+                <fullName>Arrive Event Venue</fullName>
+                <default>false</default>
+                <label>Arrive Event Venue</label>
+            </value>
+            <value>
+                <fullName>Set Up</fullName>
+                <default>false</default>
+                <label>Set Up</label>
+            </value>
+            <value>
+                <fullName>Judge Meeting</fullName>
+                <default>false</default>
+                <label>Judge Meeting</label>
+            </value>
+            <value>
+                <fullName>Staff Meeting</fullName>
+                <default>false</default>
+                <label>Staff Meeting</label>
+            </value>
+            <value>
+                <fullName>Breakfast</fullName>
+                <default>false</default>
+                <label>Breakfast</label>
+            </value>
+            <value>
+                <fullName>Lunch</fullName>
+                <default>false</default>
+                <label>Lunch</label>
+            </value>
+            <value>
+                <fullName>Dinner</fullName>
+                <default>false</default>
+                <label>Dinner</label>
+            </value>
+            <value>
+                <fullName>Prelims Start Time</fullName>
+                <default>false</default>
+                <label>Prelims Start Time</label>
+            </value>
+            <value>
+                <fullName>Prelims End Time</fullName>
+                <default>false</default>
+                <label>Prelims End Time</label>
+            </value>
+            <value>
+                <fullName>Critique Start Time</fullName>
+                <default>false</default>
+                <label>Critique Start Time</label>
+            </value>
+            <value>
+                <fullName>Critique End Time</fullName>
+                <default>false</default>
+                <label>Critique End Time</label>
+            </value>
+            <value>
+                <fullName>Finals Start Time</fullName>
+                <default>false</default>
+                <label>Finals Start Time</label>
+            </value>
+            <value>
+                <fullName>Finals End Time</fullName>
+                <default>false</default>
+                <label>Finals End Time</label>
+            </value>
+            <value>
+                <fullName>Retreat/Finale Start Time</fullName>
+                <default>false</default>
+                <label>Retreat/Finale Start Time</label>
+            </value>
+            <value>
+                <fullName>Retreat/Finale End Time</fullName>
+                <default>false</default>
+                <label>Retreat/Finale End Time</label>
+            </value>
+            <value>
+                <fullName>Teardown</fullName>
+                <default>false</default>
+                <label>Teardown</label>
+            </value>
+            <value>
+                <fullName>Depart for Hotel</fullName>
+                <default>false</default>
+                <label>Depart for Hotel</label>
+            </value>
+            <value>
+                <fullName>Arrive Hotel</fullName>
+                <default>false</default>
+                <label>Arrive Hotel</label>
+            </value>
+            <value>
+                <fullName>Depart for Airport</fullName>
+                <default>false</default>
+                <label>Depart for Airport</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

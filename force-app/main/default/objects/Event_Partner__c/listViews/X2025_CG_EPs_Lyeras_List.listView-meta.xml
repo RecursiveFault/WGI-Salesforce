@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X2025_CG_EPs_Lyeras_List</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Event__c</columns>
+    <columns>Primary_Contact__c</columns>
+    <columns>Ticket_Prices_Provided__c</columns>
+    <columns>Judge_Services__c</columns>
+    <columns>Practice_Information__c</columns>
+    <columns>Basic_Tech_Form__c</columns>
+    <columns>Spec_Sheet_Approved__c</columns>
+    <columns>Outside_Volunteers_Form_Received__c</columns>
+    <columns>Signed_Contract__c</columns>
+    <columns>Facility_Letter__c</columns>
+    <columns>Insurance_Certificate__c</columns>
+    <columns>Financial_Statement__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>2025</value>
+    </filters>
+    <filters>
+        <field>Event__c</field>
+        <operation>notContain</operation>
+        <value>Percussion,Winds</value>
+    </filters>
+    <label>2025 CG EPs - Lyeras List</label>
+</ListView>

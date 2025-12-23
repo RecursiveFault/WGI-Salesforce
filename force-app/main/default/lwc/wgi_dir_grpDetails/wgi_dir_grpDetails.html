@@ -1,0 +1,30 @@
+<template>
+  <lightning-spinner if:true={loading}></lightning-spinner>
+
+  <template if:false={loading}>
+    <template if:false={recordId}>
+      <div style="text-align: center; padding: 50px;">
+        Oops! We're having trouble locating your group information. Please contact <a href="mailto:office@wgi.org">office@wgi.org</a> for assistance. 
+      </div>
+    </template>
+    <template if:true={groupSeason}>
+      <template if:true={isIndependent}>
+        <c-wgi_dir_grp-details_independent 
+          group-season={groupSeason}
+          oncancel={toggleEdit}
+          onsave={loadData}>
+        </c-wgi_dir_grp-details_independent>
+      </template>
+      
+      <template if:true={isScholastic}>
+        <!-- EDIT CONTACT RECORD -->
+        <c-wgi_dir_grp-details_scholastic 
+          group-season={groupSeason}
+          oncancel={toggleEdit}
+          onsubmit={handleSubmit}>
+        </c-wgi_dir_grp-details_scholastic>
+      </template>
+      
+    </template>
+  </template>
+</template>

@@ -1,0 +1,25 @@
+<template>
+  <lightning-spinner if:true={isLoading}></lightning-spinner>
+
+  <div class="all-cards-container">
+    <template if:true={events} for:each={events} for:item="evt">
+      <div class="wgi-card-container" key={evt.Id} if:true={evt.Event__c}>
+        <span class={css_class}>
+          <div class="wgi-card">
+            <span class="heading3-title">{evt.Event__r.Name}</span><br/>
+            <span class="body-text"><b>Event Date: {evt.Event_Date_Formatted__c}</b></span><br/>
+            <template lwc:if={evt.Event__r.e_Override_Event_Calendar_URL__c}>
+              <a href={evt.Event__r.e_Override_Event_Calendar_URL__c} >View Event Details >></a><br/>
+            </template>
+            <template lwc:else>
+              <a href={evt.Event__r.GeneratedURL__c} >View Event Details >></a><br/>
+            </template><br/>
+            <span class="body-text" if:true={evt.Registration_Status__c}>Status: <span style="text-transform:uppercase;"><b>{evt.Registration_Status__c}</b></span><span class="body-text" if:true={evt.Event__r.Pending_HideEvent__c}>: Under Reconstruction. Please stand by.</span> </span> </span><br/>
+            <span class="body-text" if:true={evt.Form_Submission__c}>Confirmation #: {evt.Form_Submission__r.Name}</span><br/>
+            <span class="body-text" if:true={evt.Plus_Pass__c}>Includes Plus Pass</span>
+          </div>
+        </span>
+      </div>
+    </template>
+  </div>
+</template>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Division_Subtype__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(CONTAINS(TEXT(Division_Class__c), &apos;Independent&apos;) , &apos;Independent&apos;,
+IF(CONTAINS(TEXT(Division_Class__c), &apos;Scholastic&apos;) , &apos;Scholastic&apos;,
+IF(CONTAINS(TEXT(Division_Class__c), &apos;Exhibition&apos;) , &apos;Exhibition&apos;,
+IF(CONTAINS(TEXT(Division_Class__c), &apos;Junior&apos;) , &apos;Scholastic&apos;,
+&apos;&apos;))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Division Subtype</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

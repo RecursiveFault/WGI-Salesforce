@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Group_Season_Show_web_hook_dev_newwgior</name>
+        <label>Group Season Show web hook dev-newwgior</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Group_Season_Show__c.Group_Season_Show_web_hook_dev_newwgior</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Group_Season_Show__c.Group_Season_Show_web_hook_dev_newwgior</nameSegment>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>Season Score sandbox - Group Season Show {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Season Score sandbox - Group Season Show</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Group_Season_Show_web_hook_dev_newwgior</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Season__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>2024 Season</stringValue>
+            </value>
+        </filters>
+        <object>Group_Season_Show__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <triggerOrder>1600</triggerOrder>
+</Flow>

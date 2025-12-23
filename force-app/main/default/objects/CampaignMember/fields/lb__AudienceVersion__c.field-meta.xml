@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>lb__AudienceVersion__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <description>If the campaign member has been created using the audience builder, this field links the source audience version.</description>
+    <label>Audience Version</label>
+    <referenceTo>lb__AudienceVersion__c</referenceTo>
+    <relationshipLabel>Campaign Members</relationshipLabel>
+    <relationshipName>CampaignMembers</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

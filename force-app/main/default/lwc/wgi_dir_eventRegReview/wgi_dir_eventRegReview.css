@@ -1,0 +1,124 @@
+@import 'c/wgi_dir_cssLibrary';
+
+.event-card {
+  padding: 12px 15px;
+  margin: 7px 0px;
+  border-radius: var(--border-radius);
+  text-align: left;
+  vertical-align: middle;
+  background-color: var(--white);
+  min-height: 85px;
+
+  width: 90%;
+  display: inline-flex;
+}
+.event-remove-container {
+  width: 10%;
+  text-align: center;
+  align-self: center;
+  border-left: 1px solid #f2f2f2;
+}
+
+.event-details {
+  min-width: 100%;
+  max-width: 100%;
+  align-self: center;
+}
+.event-price {
+  min-width: 100%;
+  max-width: 100%;
+  align-self: center;
+}
+
+.plus-pass {
+  float: right;
+}
+
+.asterisk {
+  color: red;
+}
+
+@media screen and (min-width: 700px) {
+  .event-group {
+    display: flex;
+  }
+  .date-column {
+    min-width: 30%;
+    max-width: 30%;
+  }
+  .event-column {
+    min-width: 70%;
+    max-width: 70%;
+  }
+  .event-card {
+    display: flex;
+  }
+  .event-details {
+    min-width: 50%;
+    max-width: 50%;
+  }
+  .event-price {
+    min-width: 50%;
+    max-width: 50%;
+    text-align: right;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .event-group {
+    display: flex;
+  }
+  .date-column {
+    min-width: 30%;
+    max-width: 30%;
+  }
+  .event-column {
+    min-width: 70%;
+    max-width: 70%;
+  }
+  .event-card {
+    display: flex;
+  }
+  .event-details {
+    min-width: 50%;
+    max-width: 50%;
+  }
+  .event-price {
+    min-width: 50%;
+    max-width: 50%;
+    text-align: right;
+  }
+}
+
+@media screen and (min-width: 1100px) {
+  .date-column {
+    min-width: 20%;
+    max-width: 20%;
+  }
+  .event-column {
+    min-width: 80%;
+    max-width: 80%;
+  }
+  .event-details {
+    min-width: 60%;
+    max-width: 60%;
+  }
+  .event-price {
+    min-width: 40%;
+    max-width: 40%;
+  }
+}
+
+.event-group > .event-card:last-child {
+  margin-bottom: 15px;
+}
+
+.heading4-title > span.color-guard {
+  color: var(--guard-color);  
+}
+.heading4-title > span.percussion {
+  color: var(--percussion-color);  
+}
+.heading4-title > span.winds {
+  color: var(--winds-color);  
+}

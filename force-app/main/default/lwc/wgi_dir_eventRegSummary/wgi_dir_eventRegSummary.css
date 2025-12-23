@@ -1,0 +1,50 @@
+@import 'c/wgi_dir_cssLibrary';
+
+.summary-cell {
+  text-align: right !important;
+}
+.summary-cell:first-child {
+  font-weight: bold;
+}
+.summary-cell:last-child {
+  width: 15%;
+}
+
+.amount-card {
+  padding: 20px 15px;
+  margin: 10px 0;
+  border-radius: var(--border-radius);
+  text-align: center;
+  align-self: center;
+  background-color: var(--white);
+
+  width: 100%;
+  display: block;
+}
+.amount-card:hover {
+  box-shadow: var(--box-shadow);
+  cursor: pointer;
+}
+
+.amount-selected {
+  border: 3px solid;
+}
+.amount-details {
+  align-self: center;
+  min-width: 100%;
+  max-width: 100%;
+  font-size: 20px;
+}
+
+.color-guard.amount-selected {
+  border-color: var(--guard-color);  
+  background-color: var(--guard-color-selected);  
+}
+.percussion.amount-selected {
+  border-color: var(--percussion-color);  
+  background-color: var(--percussion-color-selected);  
+}
+.winds.amount-selected {
+  border-color: var(--winds-color);  
+  background-color: var(--winds-color-selected);  
+}

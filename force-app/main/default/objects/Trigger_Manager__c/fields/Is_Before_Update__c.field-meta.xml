@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Before_Update__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Is before update trigger context active?</description>
+    <inlineHelpText>Is before update trigger context active?</inlineHelpText>
+    <label>Is Before Update</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

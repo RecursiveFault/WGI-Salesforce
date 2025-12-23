@@ -1,0 +1,35 @@
+<template>
+  <div style="text-align: right; width: 100%;">
+    <lightning-button label="Edit" variant="brand-outline" onclick={toggleEdit} if:false={editing}></lightning-button>
+  </div>
+  <template if:true={loading}>
+    <lightning-spinner></lightning-spinner>
+  </template>
+
+  <template if:false={loading}>
+    <template if:false={contactId}>
+      <div style="text-align: center; padding: 50px;">
+        Oops! We're having trouble locating your contact information. Please contact <a href="mailto:office@wgi.org">office@wgi.org</a> for assistance. 
+      </div>
+    </template>
+    <template if:true={contactId}>
+      
+      <!-- EDIT CONTACT RECORD -->
+      <template if:true={editing}>
+        <c-wgi_judge_profile-details-edit 
+          contact-id={contactId}
+          oncancel={toggleEdit}
+          onsubmit={handleSubmit}
+          onsuccess={handleSuccess}
+          onerror={handleError}>
+        </c-wgi_judge_profile-details-edit>
+      </template>
+      
+      <!-- READ-ONLY CONTACT RECORD -->
+      <template if:false={editing}>
+        <c-wgi_judge_profile-details-read contact-id={contactId}></c-wgi_judge_profile-details-read>
+      </template>
+      
+    </template>
+  </template>
+</template>

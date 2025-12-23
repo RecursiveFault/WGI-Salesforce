@@ -1,0 +1,28 @@
+<template>
+  <lightning-spinner if:true={isLoading}></lightning-spinner>
+
+  <div class="all-cards-container">
+    <template if:true={shows} for:each={shows} for:item="show">
+      <div class="wgi-card-container" data-id={show.id} key={show.group_id} onclick={openRecordPage}>
+        <span class={show.judge_status} data-id={show.id}>
+          <div class="wgi-card" data-id={show.id}>
+            <span class="heading3-title" data-id={show.id}>{show.event_name}</span><br/>
+            <span class="body-text" data-id={show.id}>
+              <lightning-formatted-date-time data-id={show.id} value={show.event_date}></lightning-formatted-date-time>
+              &nbsp;|&nbsp;{show.event_location}
+            </span><br/>
+            <span class="body-text" data-id={show.id}>{show.judge_type}</span><br/>
+            <span class="body-text" data-id={show.id}><i>{show.judge_status}</i></span>
+            <span class="body-text" data-id={show.id} if:false={show.judge_contract}>
+              <br/><lightning-badge label="Action Required" class="slds-theme_warning"></lightning-badge>
+            </span>
+          </div>
+        </span>
+      </div>
+    </template>
+  </div>
+
+  <div if:true={isEmpty} style="text-align: center; padding: 20px;">
+    You are currently not signed up for any shows this season.
+  </div>
+</template>

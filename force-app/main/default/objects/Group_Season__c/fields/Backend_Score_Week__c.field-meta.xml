@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Backend_Score_Week__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( TODAY() &lt;  Season__r.Standings_Week_1_Start__c, 0,
+IF( TODAY() &lt;  Season__r.Standings_Week_2_Start__c, 1,
+IF( TODAY() &lt;  Season__r.Standings_Week_3_Start__c, 2,
+IF( TODAY() &lt;  Season__r.Standings_Week_4_Start__c, 3,
+IF( TODAY() &lt;  Season__r.Standings_Week_5_Start__c, 4,
+IF( TODAY() &lt;  Season__r.Standings_Week_6_Start__c, 5,
+IF( TODAY() &lt;  Season__r.Standings_Week_7_Start__c, 6,
+IF( TODAY() &lt;  Season__r.Standings_Week_8_Start__c, 7,
+IF( TODAY() &lt;  Season__r.Standings_Week_9_Start__c, 8,
+IF( TODAY() &lt;  Season__r.Standings_Week_10_Start__c, 9,
+IF( TODAY() &lt;  Season__r.Stop_Standings_Calc_Date__c, 10,
+-99
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Backend Score Week</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

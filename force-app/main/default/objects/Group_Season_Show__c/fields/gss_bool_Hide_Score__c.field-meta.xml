@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>gss_bool_Hide_Score__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This field allows you to hide a score from displaying on WGI.org. Please use this over un-checking a score if you wish for the other scores in this show to display!!</description>
+    <inlineHelpText>This field allows you to hide a score from displaying on WGI.org. Please use this over un-checking a score if you wish for the other scores in this show to display!!</inlineHelpText>
+    <label>Override: Hide Score</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

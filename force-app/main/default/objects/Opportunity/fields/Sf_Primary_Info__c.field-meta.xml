@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sf_Primary_Info__c</fullName>
+    <externalId>false</externalId>
+    <formula>npsp__Primary_Contact__r.FirstName &amp; &quot; &quot; &amp;  npsp__Primary_Contact__r.LastName  &amp; &quot; - &quot; &amp; Primary_Contact_Email__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Sf_Primary_Info</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

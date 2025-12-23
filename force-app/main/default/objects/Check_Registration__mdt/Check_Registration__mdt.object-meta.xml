@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Holds the settings related to being able to pay via a check when registering for an event.</description>
+    <label>Check Registration</label>
+    <pluralLabel>Check Registrations</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

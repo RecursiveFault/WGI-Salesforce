@@ -1,0 +1,323 @@
+:host {
+  --white: #fff;
+  --black: #000;
+  --red: #d83817;
+  --link: var(--lwc-colorTextLink);
+  --link-hover: var(--lwc-colorTextLinkHover);
+  --brand: var(--lwc-colorTextBrand);
+  --brand-hover: var(--lwc-colorBackgroundButtonBrandHover);
+  --text-color: var(--lwc-colorTextActionLabel);
+  --guard-color:#E99223;
+  --guard-color-selected:#F1E6D8;
+  --guard-color-hover:#C27A1D;
+  --percussion-color:#98CB40;
+  --percussion-color-selected:#E7EDDC;
+  --percussion-color-hover:#7FA935;
+  --winds-color:#01A8D7;
+  --winds-color-selected:#D4E9EF;
+  --winds-color-hover:#018CB3;
+  --disabled-green: #c9dab7;
+  --disabled-grey: #cbccce;
+  --border-radius: 0px;
+  --box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+/************************************************ GENERAL STYLING *************************************************/
+.margin-auto-left {
+  margin: auto 0;
+}
+.margin-auto-center {
+  margin: auto;
+}
+.clickable:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.hidden {
+  display: none;
+  visibility: hidden;
+}
+
+/************************************************ HEADINGS *************************************************/
+.heading-container {
+  width: 100%;
+  text-align: center !important;
+}
+.heading1-title {
+  font-family: var(--lwc-fontFamily, Montserrat);
+  font-size: 30px;
+  text-transform: uppercase;
+  margin: 15px 0 5px;
+  border-bottom: 1px solid var(--text-color);
+}
+.heading2-title {
+  font-family: var(--lwc-fontFamily, Montserrat);
+  font-size: 24px;
+  text-transform: uppercase;
+}
+.heading3-title {
+  font-family: var(--lwc-fontFamily, Montserrat);
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+}
+.heading4-title {
+  font-family: var(--lwc-fontFamily, Montserrat);
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.form-heading {
+  padding: 20px 4px 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--brand);
+}
+
+/************************************************ BODY TEXT *************************************************/
+.body-container {
+  margin: auto 0;
+}
+.body-text {
+  font-family: var(--lwc-fontFamily, Montserrat);
+  font-size: 14px;
+}
+.body-text-small {
+  font-family: var(--lwc-fontFamily, Montserrat);
+  font-size: 12px;
+}
+
+/************************************************ SLDS ICON COLORS *************************************************/
+.link-icon {
+  --slds-c-icon-color-foreground-default: var(--link) !important;
+  --slds-c-icon-color-foreground: var(--link) !important;
+}
+.grey-icon {
+  --slds-c-icon-color-foreground-default: #000000cc !important;
+  --slds-c-icon-color-foreground: #000000cc !important;
+}
+.white-icon {
+  --slds-c-icon-color-foreground-default: #ffffff !important;
+  --slds-c-icon-color-foreground: #ffffff !important;
+}
+.disabled-green-icon {
+  --slds-c-icon-color-foreground-default: var(--disabled-green) !important;
+  --slds-c-icon-color-foreground: var(--disabled-green) !important;
+}
+.disabled-grey-icon {
+  --slds-c-icon-color-foreground-default: var(--disabled-grey) !important;
+  --slds-c-icon-color-foreground: var(--disabled-grey) !important;
+}
+
+/************************************************ CONTAINERS *************************************************/
+
+.wgi-modal_container {
+  width: 70%;
+  max-width: none;
+  min-width: 40rem;
+}
+.wgi-modal_header {
+  border-top-right-radius: var(--border-radius);
+  border-top-left-radius: var(--border-radius);
+  background-color: var(--light-grey);
+  flex-shrink: 0;
+  padding: 12px;
+  text-align: left;
+  padding: 40px 40px 20px 40px;
+}
+.wgi-modal_content {
+  border-bottom-right-radius: var(--border-radius);
+  border-bottom-left-radius: var(--border-radius);
+  background-color: var(--light-grey);
+  box-shadow: var(--box-shadow);
+  padding: 0 40px 40px 40px;
+}
+
+/************************************************ FOOTER *************************************************/
+
+/* FOOTER */
+.footer-container {
+  background-color: #FFF;
+  height: 50px;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: rgba(0, 0, 0, 0.24) 5px 3px 5px !important;
+  align-self: center;
+  padding: 10px;
+}
+@media screen and (min-width: 700px) {
+  .footer-container {
+    height: 80px;
+    padding: 10px 30px;
+  }
+}
+
+/************************************************ BUTTONS *************************************************/
+
+.button-container {
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 7px 10px;
+  font-size: 14px;
+  text-transform: uppercase;
+  border-radius: var(--border-radius);
+}
+.outline {
+  color: var(--link);
+  border: 1px solid var(--link);
+}
+.outline:hover {
+  color: var(--white);
+  background-color: var(--link);
+}
+
+
+/************************************************ PAGE BUTTONS *************************************************/
+.square-button-container {
+  border-radius: var(--border-radius);
+  text-align: center;
+  font-weight: bold;
+  width: 35px;
+  height: 35px;
+  text-align: center;
+  font-size: 14px;
+  margin-right: 7px;
+}
+.green-square {
+  cursor: pointer;
+  background-color: var(--brand);
+  color: var(--white);
+  border: 3px solid var(--brand);
+}
+.grey-square {
+  cursor: pointer;
+  background-color: var(--light-grey);
+  color: var(--darkest-grey);
+  border: 3px solid var(--darkest-grey);
+}
+.disabled-green-square {
+  background-color: var(--disabled-green);
+  color: var(--white);
+  border: 3px solid var(--disabled-green);
+}
+.disabled-grey-square {
+  background-color: var(--light-grey);
+  color: var(--disabled-grey);
+  border: 3px solid var(--disabled-grey);
+}
+
+@media screen and (max-width: 480px) {
+  .square-button-container {
+    width: 25px;
+    height: 30px;
+    font-weight: normal;
+  }
+  .green-square {
+    background-color: var(--brand);
+    color: var(--white);
+    border: none;
+  }
+  .grey-square {
+    background-color: var(--white);
+    /* background-color: var(--light-grey); */
+    color: var(--darkest-grey);
+    border: none;
+  }
+  .disabled-green-square {
+    background-color: var(--disabled-green);
+    color: var(--white);
+    border: none;
+  }
+  .disabled-grey-square {
+    background-color: var(--white);
+    color: var(--disabled-grey);
+    border: none;
+  }
+}
+
+/************************************************ BREADCRUMBS *************************************************/
+.bread-crumb {
+  text-transform: capitalize;
+  font-weight: bold;
+}
+.bread-crumb-selected > a {
+  color: var(--brand) !important;
+}
+
+/************************************************ TOOLTIPS *************************************************/
+
+/* Tooltip container */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  white-space: normal !important;
+  text-transform: none !important;
+  font-weight: normal;
+  padding-right: 4px;
+}
+
+/* Tooltip text */
+.tooltip .tooltiptext {
+  visibility: hidden;
+  background-color: var(--white);
+  color: var(--darkest-grey);
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+
+  width: 150px;
+  top: 100%;
+  left: 5%;
+  margin-left: -7.5px; /* Use 5% of the width (150 * .05 = 7.5), to center the tooltip */
+
+  /* Position the tooltip text - see examples below! */
+  position: absolute;
+  z-index: 5;
+}
+
+/* Show the tooltip text when you mouse over the tooltip container */
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+.tooltip .tooltiptext::after {
+  content: " ";
+  position: absolute;
+  bottom: 100%; /* At the top of the tooltip */
+  left: 12%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent var(--white) transparent;
+}
+
+/************************************************ PROFILE IMAGE *************************************************/
+.circle-image-container {
+  position: relative;
+  width: 60%;
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.circle-image-container:after {
+  content: "";
+  display: inline-block;
+  padding-bottom: 100%;
+}
+
+.circle-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-position: center center;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>51.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Directors | Unregistered Groups</masterLabel>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+      <targetConfig targets="lightningCommunity__Default">
+        <property label="Label" description="Label for the card where a user can create a new group or link to an existing." name="newGroupLabel" type="String" default="Connect to Another Group"/>
+        <property label="Description" description="This is the explanation a user will see on the card that allows them to create a new group or link to an existing." name="newGroupDescription" type="String" default="Affiliate your wgiportal log in with an existing group or create a brand-new color guard, percussion, or winds group."/>
+        <property label="Button" description="This will appear as the link a director can click to create a new group or link to an existing." name="newGroupButtonLabel" type="String" default="Connect"/>
+      </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

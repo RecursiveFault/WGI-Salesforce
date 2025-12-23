@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>s_temp_concert_perc__c</fullName>
+    <label>Temp_Concert_Perc</label>
+    <summaryFilterItems>
+        <field>Group_Season_Show__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Registered</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Group_Season_Show__c.Division_Class__c</field>
+        <operation>equals</operation>
+        <value>Scholastic Concert A, Scholastic Concert Open, Scholastic Concert Regional A, Scholastic Concert World</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Group_Season_Show__c.Show__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

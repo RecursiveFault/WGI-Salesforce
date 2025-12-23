@@ -1,0 +1,11 @@
+trigger GroupSeasonShowTrigger on Group_Season_Show__c (
+  before insert,
+  before update,
+  before delete,
+  after insert,
+  after update,
+  after delete,
+  after undelete
+) {
+  new GroupSeasonShowTriggerHandler().run();
+}

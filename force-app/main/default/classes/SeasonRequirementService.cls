@@ -1,0 +1,236 @@
+public inherited sharing class SeasonRequirementService {
+
+  public static void handleCreateRequirements(
+  List<Season_Requirement__c> newList, 
+  Map<Id, Season_Requirement__c> oldMap
+  ) {
+    Integer judgeReqCt = 0;
+    Integer groupReqCt = 0;
+    
+    if (!newList.isEmpty()) {
+      
+      List<RequirementInfo> seasonRequirements = new List<RequirementInfo>();
+      Set<Id> seasonIds = new Set<Id>();
+      Set<String> groupTypes = new Set<String>();
+      Set<String> classTypes = new Set<String>();
+      
+      for (Season_Requirement__c sr : newList) {
+        Season_Requirement__c old_sr = oldMap != null && !oldMap.isEmpty() && oldMap.containsKey(sr.Id) ? oldMap.get(sr.Id) : null;
+        
+        // Create: If the Season Requirement is Active create a Requirement for all Group Seasons that meet the criteria.
+        // Update: If the Season Requirement was inactive and is now active, create a requirement for all group seasons that meet the criteria.
+        if ((old_sr == null && sr.Is_Active__c) || (old_sr != null && sr.Is_Active__c && !old_sr.Is_Active__c)) {
+          RequirementInfo ri = new RequirementInfo(sr);
+          seasonRequirements.add(ri);
+          if (ri.requirementType == 'Group') {
+            seasonIds.add(ri.seasonId);
+            groupTypes.addAll(ri.groupTypes);
+            classTypes.addAll(ri.classTypes);
+            groupReqCt++;
+          } else {
+            judgeReqCt++;
+          }          
+        } 
+      }
+      
+      if (groupReqCt > 0) {
+        
+        if (!seasonIds.isEmpty() && !groupTypes.isEmpty() && !classTypes.isEmpty()) {
+          List<Requirement__c> reqsToUpsert = new List<Requirement__c>();
+          // Get Group Seasons that meet the criteria specified in the requirements
+          for (Group_Season__c gs : [
+            SELECT Id, Season__c, Division_Type__c, Division_Class__c, Group__r.a_ConcatName__c
+            FROM Group_Season__c 
+            WHERE Season__c IN :seasonIds 
+            AND Division_Type__c IN :groupTypes
+          ]) {
+            // Loop through requirements and create a requirement for each one that matches the given criteria
+            for (RequirementInfo ri : seasonRequirements) {
+              if (ri.requirementType == 'Group' && gs.Season__c == ri.seasonId && ri.groupTypes.contains(gs.Division_Type__c) && (ri.classTypes.size() > 1 || gs.Division_Class__c.contains(ri.classTypes[0]))) {
+                Requirement__c req = new Requirement__c();
+                req.Name = gs.Group__r.a_ConcatName__c + ' | ' + ri.sr.sr_ConcatName__c;
+                req.Group_Season__c = gs.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + gs.Id;
+                reqsToUpsert.add(req);
+              }
+            }
+          }
+          if (!reqsToUpsert.isEmpty()) {
+            upsert reqsToUpsert Unique_Id__c;
+          }
+        }
+      }
+      
+      if (judgeReqCt > 0) {
+        List<Judge_Requirement__c> reqsToUpsert = new List<Judge_Requirement__c>();
+        // Get all current staff contacts
+        for (Contact con : [
+          SELECT Id, Name, T_P_Judge__c, Caption_Judge__c, Tabulator__c, Contest_Administrator__c, Announcer__c, WC_Contractor__c, Media__c, Regional_Social__c, OTherStaff__c
+          FROM Contact 
+          WHERE WGI_Judge_Status__c IN ('Working', 'Non-Working') OR
+          (Tabulator__c = TRUE AND Tabulator_Status__c IN ('Working', 'Non-Working')) OR
+          (Contest_Administrator__c = TRUE AND Contest_Administrator_Status__c IN ('Working', 'Non-Working')) OR
+          (Announcer__c = TRUE AND Announcer_Status__c IN ('Working', 'Non-Working')) OR
+          (WC_Contractor__c = TRUE AND WC_Contractor_Status__c IN ('Working', 'Non-Working')) OR
+          (Media__c = TRUE AND Media_Status__c IN ('Working', 'Non-Working')) OR
+          (Regional_Social__c = TRUE AND Regional_Social_Status__c IN ('Working', 'Non-Working')) OR
+          (OtherStaff__c = TRUE AND Other_Status__c IN ('Working', 'Non-Working'))
+        ]) {
+          // Loop through requirements and create a requirement for each one that matches the given criteria
+          for (RequirementInfo ri : seasonRequirements) {
+            if (ri.requirementType == 'Judge'){
+              //Judges
+              if ((ri.isCaptionReq && con.Caption_Judge__c || ri.isTPreq && con.T_P_Judge__c)) {
+                Judge_Requirement__c req = new Judge_Requirement__c();
+                req.Name = con.Name + ' | ' + ri.sr.Name;
+                req.Judge__c = con.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + con.Id;
+                reqsToUpsert.add(req);
+                continue;
+              }
+              //Tabulator
+              if (ri.isTabulator && con.Tabulator__c) {
+                Judge_Requirement__c req = new Judge_Requirement__c();
+                req.Name = con.Name + ' | ' + ri.sr.Name;
+                req.Judge__c = con.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + con.Id;
+                reqsToUpsert.add(req);
+                continue;
+              }
+              //Contest Administrator
+              if (ri.isContestAdmin && con.Contest_Administrator__c) {
+                Judge_Requirement__c req = new Judge_Requirement__c();
+                req.Name = con.Name + ' | ' + ri.sr.Name;
+                req.Judge__c = con.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + con.Id;
+                reqsToUpsert.add(req);
+                continue;
+              }
+              //Announcer
+              if (ri.isAnnouncer && con.Announcer__c) {
+                Judge_Requirement__c req = new Judge_Requirement__c();
+                req.Name = con.Name + ' | ' + ri.sr.Name;
+                req.Judge__c = con.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + con.Id;
+                reqsToUpsert.add(req);
+                continue;
+              }
+              //WC Contractor
+              if (ri.isWCContractor && con.WC_Contractor__c) {
+                Judge_Requirement__c req = new Judge_Requirement__c();
+                req.Name = con.Name + ' | ' + ri.sr.Name;
+                req.Judge__c = con.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + con.Id;
+                reqsToUpsert.add(req);
+                continue;
+              }
+              //WC Media
+              if (ri.isMedia && con.Media__c) {
+                Judge_Requirement__c req = new Judge_Requirement__c();
+                req.Name = con.Name + ' | ' + ri.sr.Name;
+                req.Judge__c = con.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + con.Id;
+                reqsToUpsert.add(req);
+                continue;
+              }
+              //Regional Social
+              if (ri.isRegionalSocial && con.Regional_Social__c) {
+                Judge_Requirement__c req = new Judge_Requirement__c();
+                req.Name = con.Name + ' | ' + ri.sr.Name;
+                req.Judge__c = con.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + con.Id;
+                reqsToUpsert.add(req);
+                continue;
+              }
+              //Other
+              if (ri.isOther && con.OtherStaff__c) {
+                Judge_Requirement__c req = new Judge_Requirement__c();
+                req.Name = con.Name + ' | ' + ri.sr.Name;
+                req.Judge__c = con.Id;
+                req.Requirement_Source__c = ri.requirementId;
+                req.Unique_Id__c = ri.requirementId + ':' + con.Id;
+                reqsToUpsert.add(req);
+                continue;
+              }
+            }
+          }
+        }
+        if (!reqsToUpsert.isEmpty()) {
+          for(integer i=0;i<reqsToUpsert.size();i++) {
+              Judge_Requirement__c reqi = reqsToUpsert.get(i);
+              for(integer j=0;j<reqsToUpsert.size();j++) {
+
+                Judge_Requirement__c reqj = reqsToUpsert.get(j); 
+                if(reqi.Name.equals(reqj.Name) && i!=j) {
+                 reqsToUpsert.remove(j); 
+                 system.debug('REMOVED REQUIREMENT by DUPE::'+j);  
+              }
+            }
+          }
+          upsert reqsToUpsert Unique_Id__c;
+        }
+      }
+    }
+  }
+
+  private class RequirementInfo {
+    private Season_Requirement__c sr;
+    private Id seasonId;
+    private Id requirementId;
+    private String requirementType;
+    private Boolean isTPreq;
+    private Boolean isCaptionReq;
+    private Boolean isTabulator;
+    private Boolean isContestAdmin;
+    private Boolean isAnnouncer;
+    private Boolean isWCContractor;
+    private Boolean isMedia;
+    private Boolean isRegionalSocial;
+    private Boolean isOther;
+    private List<String> groupTypes;
+    private List<String> classTypes;
+    
+    private RequirementInfo(Season_Requirement__c sr) {
+      this.sr = sr;
+      this.seasonId = sr.Season__c;
+      this.requirementId = sr.Id;
+      this.requirementType = sr.Requirement_Type__c;
+      this.isTPreq = sr.T_P_Judges__c;
+      this.isCaptionReq = sr.Caption_Judges__c;
+      this.isTabulator = sr.Tabulator__c;
+      this.isContestAdmin = sr.Contest_Administrator__c;
+      this.isAnnouncer = sr.Announcer__c;
+      this.isWCContractor = sr.WC_Contractor__c;
+      this.isMedia = sr.WC_Media_Team__c;
+      this.isRegionalSocial = sr.Regional_Social__c;
+      this.isOther = sr.OtherStaff__c;
+      if (sr.Requirement_Type__c == 'Group') {
+        this.groupTypes = new List<String>();
+        if (this.sr.Division_Type__c?.contains('Color Guard')) {
+          this.groupTypes.add('Color Guard');
+        }
+        if (this.sr.Division_Type__c?.contains('Percussion')) {
+          this.groupTypes.add('Percussion');
+        }
+        if (this.sr.Division_Type__c?.contains('Winds')) {
+          this.groupTypes.add('Winds');
+        }
+        this.classTypes = new List<String>();
+        if (this.sr.Division_Class__c?.contains('Independent')) {
+          this.classTypes.add('Independent');
+        }
+        if (this.sr.Division_Class__c?.contains('Scholastic')) {
+          this.classTypes.add('Scholastic');
+        }
+      }
+    }
+  }
+}

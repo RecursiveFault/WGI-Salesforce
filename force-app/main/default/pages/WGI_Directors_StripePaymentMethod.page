@@ -1,0 +1,220 @@
+<apex:page id="paymentPage"
+  sidebar="false"
+  showheader="false"
+  controller="WGI_Directors_StripeController"
+>
+  <apex:includeScript value="https://js.stripe.com/v3/" />
+  <apex:includeScript value="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js" />
+  <script src="/soap/ajax/13.0/connection.js"></script>
+
+  <script type="text/javascript">
+    window.onload = function () {
+      var stripe = Stripe("{!apiKey}");
+      var elements = stripe.elements();
+
+      // Create an instance of the card UI component
+      var card = elements.create("card");
+      card.mount("#card-element");
+
+      card.on("change", function (event) {
+        var displayError = document.getElementById("card-errors");
+        if (event.error) {
+          displayError.textContent = event.error.message;
+        } else {
+          displayError.textContent = "";
+        }
+      });
+
+      function createToken(fsRecordId) {
+        stripe.createToken(card).then(function (result) {
+          if (result.error) {
+            // Inform the user if there was an error
+            var errorElement = document.getElementById("card-errors");
+            errorElement.textContent = result.error.message;
+            updateErrorOnFormSubmissionRecord(fsRecordId, result.error.message);
+          } else {
+            // Send the token to your server
+            stripeTokenHandler(fsRecordId, result.token);
+          }
+        });
+      }
+
+      function stripeTokenHandler(fsRecordId, token) {
+        // Insert the token ID into the form so it gets submitted to the server
+        var form = document.getElementById("payment-form");
+        var hiddenInput = document.createElement("input");
+        hiddenInput.setAttribute("type", "hidden");
+        hiddenInput.setAttribute("name", "stripeToken");
+        hiddenInput.setAttribute("value", token.id);
+        form.appendChild(hiddenInput);
+        updateTokenOnFormSubmissionRecord(fsRecordId, token);
+      }
+
+      function updateTokenOnFormSubmissionRecord(fsRecordId, token) {
+        var tokenJSON = JSON.stringify(token);
+        Visualforce.remoting.Manager.invokeAction(
+          //Invoking controller action getcon
+          "{!$RemoteAction.WGI_Directors_StripeController.updateTokenOnFormSubmission}",
+          fsRecordId,
+          tokenJSON,
+
+          //We can access the records through the parameter result
+          //event.status determines if there is error or not
+          function (result, event) {
+            if (event.status) {
+              sendTokenBackToLWC(fsRecordId, token);
+            } else if (event.type === "exception") {
+              console.log(event.message + "<br/>\n<pre>" + event.where + "</pre>");
+            } else {
+              console.log(event.message);
+            }
+          },
+          { escape: true }
+        );
+      }
+
+      function updateErrorOnFormSubmissionRecord(fsRecordId, errorMsg) {
+        Visualforce.remoting.Manager.invokeAction(
+          //Invoking controller action getcon
+          "{!$RemoteAction.WGI_Directors_StripeController.updateErrorOnFormSubmission}",
+          fsRecordId,
+          errorMsg,
+
+          //We can access the records through the parameter result
+          //event.status determines if there is error or not
+          function (result, event) {
+            if (event.status) {
+              sendErrorBackToLWC(fsRecordId, errorMsg);
+            } else if (event.type === "exception") {
+              console.log(event.message + "<br/>\n<pre>" + event.where + "</pre>");
+            } else {
+              console.log(event.message);
+            }
+          },
+          { escape: true }
+        );
+      }
+
+      function sendTokenBackToLWC(fsRecordId, token) {
+        var tokenJSON = "fs Record Id: " + fsRecordId + " | JSON: " + JSON.stringify(token);
+        let lightningOrigin = lexOrigin;
+        let textAread = document.getElementById("text-area-sfdc");
+        let messageToLWC = {
+          message: tokenJSON,
+          fsRecordId: fsRecordId,
+          token: JSON.stringify(token),
+          error: undefined,
+          source: "VisualForce Page"
+        };
+        window.parent.postMessage(messageToLWC, lightningOrigin);
+      }
+
+      function sendErrorBackToLWC(fsRecordId, errorMsg) {
+        var errorJSON = "fs Record Id: " + fsRecordId + " | Error: " + JSON.stringify(errorMsg);
+        let lightningOrigin = lexOrigin;
+        let textAread = document.getElementById("text-area-sfdc");
+        let messageToLWC = {
+          message: errorJSON,
+          fsRecordId: fsRecordId,
+          token: undefined,
+          error: errorMsg,
+          source: "VisualForce Page"
+        };
+        window.parent.postMessage(messageToLWC, lightningOrigin);
+      }
+
+      var lexOrigin = "https://wgi.my.site.com/directors/s/";
+      window.addEventListener("message", function (event) {
+        if (event.data && event.data.startsWith("tokenize")) {
+          var fsRecordId = event.data.substring(event.data.indexOf(":") + 1);
+          lexOrigin = event.origin;
+          createToken(fsRecordId);
+        } else {
+          return;
+        }
+      });
+
+      // Create a token when the form is submitted.
+      var form = document.getElementById("payment-form");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        createToken();
+      });
+    };
+  </script>
+
+  <!-- CSS Styling -->
+  <style>
+    /*======Add Stripe Element CSS =======*/
+    html {
+      background-color: #f2f2f2;
+    }
+    body {
+      font-family: Montserrat, Arial, Helvetica, sans-serif;
+    }
+    input[type="submit" i] {
+      border-radius: 4px;
+      line-height: 14px;
+      font-size: 14px !important;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px;
+      margin: 12px 0 0 0 !important;
+      text-transform: uppercase;
+      background: #aa1e2f;
+      color: #ffffff;
+      border: none;
+      margin: 20px;
+    }
+
+    .StripeElement {
+      background-color: white;
+      height: 20px;
+      padding: 8px 12px;
+      border-radius: 0;
+      color: #6b6b6b;
+      margin-top: 2px;
+      text-transform: capitalize;
+      font-family: Montserrat, Arial, Helvetica, sans-serif;
+    }
+    .StripeElement--focus {
+      box-shadow: none;
+    }
+    .StripeElement--invalid {
+      border: 2px solid #ea001e !important;
+    }
+    .StripeElement--webkit-autofill {
+      background-color: #FFF !important;
+    }
+    .card-errors {
+      color: #ea001e !important;
+    }
+
+    .form-row {
+      background-color: #f2f2f2;
+    }
+
+    #cardElement {
+      width: 50%;
+      text-transform: capitalize;
+    }
+    #cardErrors {
+      color: #ea001e !important;
+    }
+    /*======End Stripe Element CSS =======*/
+  </style>
+
+  <!-- Form -->
+  <form method="post" id="payment-form">
+    <div class="form-row">
+      <div id="card-element">
+        <!-- A Stripe Element will be inserted here. -->
+      </div>
+      <!-- Used to display form errors -->
+      <div id="card-errors" class="card-errors" role="alert"></div>
+
+      <!-- Don't show submit button because they will use the parent component's button -->
+      <!-- <input type="submit" class="submit" value="Submit Payment" /> -->
+    </div>
+  </form>
+</apex:page>

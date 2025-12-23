@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Complete_Required_Fields</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+  AND(
+     ISPICKVAL(Requirement_Type__c, &apos;Judge&apos;),
+     T_P_Judges__c = false,
+     Caption_Judges__c = false,
+     Announcer__c = false,
+     Contest_Administrator__c = false,
+     Tabulator__c = false,
+     WC_Contractor__c = false,
+     WC_Media_Team__c = false,
+     Regional_Social__c = false
+  ),
+  AND(
+     ISPICKVAL(Requirement_Type__c, &apos;Group&apos;),
+     ISPICKVAL(Division_Type__c, &apos;&apos;),
+     ISPICKVAL(Division_Class__c, &apos;&apos;)
+  )
+)</errorConditionFormula>
+    <errorMessage>Judge Requirements must be assigned to Staff Info type and Group Requirements must be assigned to a Division and Class in order to save the record.</errorMessage>
+</ValidationRule>

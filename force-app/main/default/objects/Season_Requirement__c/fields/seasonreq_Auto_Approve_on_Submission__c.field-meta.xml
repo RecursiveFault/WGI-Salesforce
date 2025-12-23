@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>seasonreq_Auto_Approve_on_Submission__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>This will automatically set the status of the Requirement from Submitted to Approved.</inlineHelpText>
+    <label>Auto Approve on Submission?</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<template>
+  <div style="height: 400px;" if:true={isLoading}>
+    <lightning-spinner></lightning-spinner>
+  </div>
+  <div style="text-align: center; padding: 100px 50px;" if:false={isLoading}>
+    The current user is not connected to a contact record in Salesforce.
+  </div>
+</template>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DoNotShowJudge__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Hides judge when checked</description>
+    <inlineHelpText>Hides judge when checked</inlineHelpText>
+    <label>Do Not Show Judge on WGI.org</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Show_Type__c</fullName>
+    <label>Show Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Color Guard</fullName>
+                <default>false</default>
+                <label>Color Guard</label>
+            </value>
+            <value>
+                <fullName>Percussion</fullName>
+                <default>false</default>
+                <label>Percussion</label>
+            </value>
+            <value>
+                <fullName>Winds</fullName>
+                <default>false</default>
+                <label>Winds</label>
+            </value>
+            <value>
+                <fullName>Color Guard and Winds</fullName>
+                <default>false</default>
+                <label>Color Guard and Winds</label>
+            </value>
+            <value>
+                <fullName>Percussion and Winds</fullName>
+                <default>false</default>
+                <label>Percussion and Winds</label>
+            </value>
+            <value>
+                <fullName>Color Guard, Percussion, and Winds</fullName>
+                <default>false</default>
+                <label>Color Guard, Percussion, and Winds</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

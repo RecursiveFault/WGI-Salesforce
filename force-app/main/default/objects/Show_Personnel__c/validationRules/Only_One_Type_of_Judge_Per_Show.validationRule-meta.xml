@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Only_One_Type_of_Judge_Per_Show</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR(
+AND(ISPICKVAL(Type__c, &quot;Ensemble_Judge&quot;), NOT(ISBLANK(00N4P00000GFu9v.00N4P00000GFuAZ))),
+AND(ISPICKVAL(Type__c, &quot;Equipment_Judge&quot;), NOT(ISBLANK(00N4P00000GFu9v.00N4P00000GFuAa))),
+AND(ISPICKVAL(Type__c, &quot;GE_Judge&quot;), NOT(ISBLANK(00N4P00000GFu9v.00N4P00000GFuAb))),
+AND(ISPICKVAL(Type__c, &quot;Movement_Judge&quot;), NOT(ISBLANK(00N4P00000GFu9v.00N4P00000GFuAc))),
+AND(ISPICKVAL(Type__c, &quot;TP_Judge&quot;), NOT(ISBLANK(00N4P00000GFu9v.00N4P00000GFuAd)))
+)</errorConditionFormula>
+    <errorDisplayField>Type__c</errorDisplayField>
+    <errorMessage>There is already that type of judge associated with the selected show.</errorMessage>
+</ValidationRule>

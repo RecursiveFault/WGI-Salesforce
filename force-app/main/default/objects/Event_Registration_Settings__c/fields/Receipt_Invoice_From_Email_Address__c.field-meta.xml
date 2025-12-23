@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Receipt_Invoice_From_Email_Address__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>The email address that receipts and invoices should be sent from. Needs to be an Org Wide Email address.</inlineHelpText>
+    <label>Receipt/Invoice From Email Address</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Email</type>
+    <unique>false</unique>
+</CustomField>

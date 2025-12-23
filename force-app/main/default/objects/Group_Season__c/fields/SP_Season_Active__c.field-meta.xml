@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SP_Season_Active__c</fullName>
+    <description>Field that captures if the season associated with the group event is active, this helps logically to get key information in less steps in order to update the earliest date for the related contacts in the group season</description>
+    <formula>Season__r.SP_Active__c</formula>
+    <label>Season Active</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

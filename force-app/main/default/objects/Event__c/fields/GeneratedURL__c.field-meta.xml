@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GeneratedURL__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(( Number_of_Venues__c &gt; 1),
+&quot;https://www.wgi.org/event-details-page-alt/?eventId=&quot;&amp;CASESAFEID(Id),
+&quot;https://www.wgi.org/event-details-page/?eventId=&quot;&amp;CASESAFEID(Id))&amp;&quot;&amp;division=&quot;&amp;
+IF(( ISPICKVAL(Show_Type__c, &quot;Color Guard&quot;)), (&quot;CG&quot;), IF(( ISPICKVAL(Show_Type__c, &quot;Winds&quot;)), (&quot;Winds&quot;), &quot;Perc&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Event URL</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants access to the org wide email address for the automated process user.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Automated Process User</label>
+</PermissionSet>

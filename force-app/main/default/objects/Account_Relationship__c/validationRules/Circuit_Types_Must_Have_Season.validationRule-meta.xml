@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Circuit_Types_Must_Have_Season</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Type__c,&quot;Circuit&quot;), Season__c = null)</errorConditionFormula>
+    <errorDisplayField>Season__c</errorDisplayField>
+    <errorMessage>A Season must be selected for Circuit relationships.</errorMessage>
+</ValidationRule>

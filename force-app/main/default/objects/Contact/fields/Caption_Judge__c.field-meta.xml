@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Caption_Judge__c</fullName>
+    <formula>OR(
+INCLUDES(Judge_Colorguard__c, &apos;Design Analysis&apos;),
+INCLUDES(Judge_Colorguard__c, &apos;Equipment&apos;),
+INCLUDES(Judge_Colorguard__c, &apos;General Effect&apos;),
+INCLUDES(Judge_Colorguard__c, &apos;Movement&apos;),
+INCLUDES(Judge_Percussion__c, &apos;Effect-Music&apos;),
+INCLUDES(Judge_Percussion__c, &apos;Effect-Visual&apos;),
+INCLUDES(Judge_Percussion__c, &apos;Music&apos;),
+INCLUDES(Judge_Percussion__c, &apos;Visual&apos;),
+INCLUDES(Judge_Winds__c, &apos;Music Analysis&apos;),
+INCLUDES(Judge_Winds__c, &apos;Overall Effect&apos;),
+INCLUDES(Judge_Winds__c, &apos;Visual Analysis&apos;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Caption Judge</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

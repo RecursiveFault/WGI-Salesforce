@@ -1,0 +1,134 @@
+@import 'c/wgi_dir_cssLibrary';
+
+.all-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.wgi-card-container {
+  min-width: 100%;
+  display: block;
+  padding: 12px;
+}
+@media screen and (min-width: 850px) {
+  .wgi-card-container {
+    min-width: 50%;
+    max-width: 50%;
+  }
+}
+@media screen and (min-width: 1018px) {
+  .wgi-card-container {
+    min-width: 33%;
+    max-width: 33%;
+  }
+}
+@media screen and (min-width: 1440px) {
+  .wgi-card-container {
+    min-width: 25%;
+    max-width: 25%;
+  }
+}
+
+.wgi-card {
+  height: 175px;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  border: 2px solid;
+  text-align: center;
+  vertical-align: middle;
+  background-color: rgb(0, 0, 0, 0);
+}
+
+div.heading3-title {
+  height: 50px;
+  align-items: center;
+}
+
+/* Font Color */
+span.color-guard > div.wgi-card > div.heading3-title {
+  color: var(--guard-color);
+}
+span.percussion > div.wgi-card > div.heading3-title {
+  color: var(--percussion-color);
+}
+span.winds > div.wgi-card > div.heading3-title {
+  color: var(--winds-color);
+}
+
+.disabled-button {
+  color: #b5b5b5;
+  padding: 10px;
+  margin: 5px;
+}
+
+.register-button {
+  color: #6b6b6b;
+  font-weight: bold;
+  padding: 10px;
+  margin: 5px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Button Hover */
+span.color-guard > div.wgi-card > div.register-button:hover {
+  text-decoration-color: var(--guard-color);
+}
+span.percussion > div.wgi-card > div.register-button:hover {
+  text-decoration-color: var(--percussion-color);
+}
+span.winds > div.wgi-card > div.register-button:hover {
+  text-decoration-color: var(--winds-color);
+} 
+
+/* Border Color */
+/* span.color-guard > div.wgi-card {
+  border-color: var(--guard-color);
+}
+span.percussion > div.wgi-card {
+  border-color: var(--percussion-color)
+}
+span.winds > div.wgi-card {
+  border-color: var(--winds-color);
+} */
+
+/* .disabled-button {
+  background-color: #b5b5b5;
+  color: #fff;
+  padding: 12px;
+  margin: 5px;
+}
+
+.register-button {
+  background-color: #6b6b6b;
+  color: #f2f2f2;
+  padding: 12px;
+  margin: 5px;
+  cursor: pointer;
+}
+.register-button:hover {
+  background-color: #595959;
+}
+
+span.color-guard > div.wgi-card > div.register-button {
+  background-color: var(--guard-color);
+}
+span.percussion > div.wgi-card > div.register-button {
+  background-color: var(--percussion-color);
+}
+span.winds > div.wgi-card > div.register-button {
+  background-color: var(--winds-color);
+}
+span.color-guard > div.wgi-card > div.register-button:hover {
+  background-color: var(--guard-color-hover);
+}
+span.percussion > div.wgi-card > div.register-button:hover {
+  background-color: var(--percussion-color-hover);
+}
+span.winds > div.wgi-card > div.register-button:hover {
+  background-color: var(--winds-color-hover);
+} */

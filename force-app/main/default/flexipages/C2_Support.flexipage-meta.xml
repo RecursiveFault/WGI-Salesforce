@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px;&quot;&gt;Welcome to the C2 Support Page!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Here you will find links to important documentation, how-to videos, contact information, and other helpful resources from C2.&lt;/span&gt;&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>region1</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p&gt;&lt;strong&gt;&lt;u&gt;Contact Information&lt;/u&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Lindsay Medeiros, Tech Lead&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;mailto:lindsay.medeiros@clientcloudcare.com&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;lindsay.medeiros@clientcloudcare.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Chris Oliver, Head of Client Success&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;about:blank&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;chris.oliver@clientcloudcare.com&lt;/a&gt;&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>region2</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p&gt;&lt;strong&gt;Links&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://drive.google.com/drive/u/0/folders/1v6AXJKYXnjhuRhAcxbCn4UMKgLQ-AtIU&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Shared Google drive&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://c2crew.bitdocs.ai/share/d/GMZyJEcPrnlTIKZQ&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;C2 Case System Guide&lt;/a&gt;&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>region3</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>C2 Support</masterLabel>
+    <template>
+        <name>flexipage:appHomeTemplateHeaderTwoColumnsEqualWidth</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>

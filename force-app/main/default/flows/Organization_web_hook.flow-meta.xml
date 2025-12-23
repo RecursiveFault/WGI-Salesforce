@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Live_Webhook</name>
+        <label>Live Webhook</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <actionName>Account.Orgs_web_hook_Live_newwgiorg</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Account.Orgs_web_hook_Live_newwgiorg</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>orgs_dev_hook</name>
+        <label>orgs dev hook</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Account.Orgs_web_hook_test_newwgiorg</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Live_Webhook</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Account.Orgs_web_hook_test_newwgiorg</nameSegment>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>Organization web hook {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Organization web hook</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>orgs_dev_hook</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>0124P000000rBvPQAU</stringValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

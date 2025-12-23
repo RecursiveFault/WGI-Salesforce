@@ -1,0 +1,107 @@
+<template>
+  <lightning-spinner if:true={isLoading}></lightning-spinner>
+
+  <div class="item-container">
+    <div class="item-header heading4-title">
+      <div style="align-self: center;" onclick={toggleExpanded}>
+        <lightning-icon size="x-small" icon-name="utility:chevronright" if:false={isExpanded}></lightning-icon>
+        <lightning-icon size="x-small" icon-name="utility:chevrondown" if:true={isExpanded}></lightning-icon>
+        &nbsp;{item.name}&nbsp;
+        <lightning-badge label="Optional" if:false={item.is_required}></lightning-badge>
+      </div>
+      <div class="item-icon">
+        <lightning-icon size="x-small" icon-name={statusIcon}></lightning-icon>
+      </div>
+    </div>
+    <div class="item-body" if:true={isExpanded}>
+      <lightning-formatted-rich-text
+        value={item.description}
+      ></lightning-formatted-rich-text>
+
+      <!-- Incomplete Requirement -->
+      <div style="padding-top: 20px;" if:false={isComplete}>
+        <i if:true={item.reason_returned}>
+          <b>Reason Returned:</b>&nbsp;{item.reason_returned}
+          <br><br>
+        </i>
+      </div>
+
+      <template if:true={allowSubmission}>
+        <!-- File Upload -->
+        <template if:true={isFileUpload}>
+          <lightning-file-upload
+            label="Upload Document"
+            name="fileUploader"
+            file-field-name="Requirement__c"
+            file-field-value={item.requirement_id}
+            accept={acceptedFormats}
+            record-id={item.related_to_id}
+            onuploadfinished={handleFileUpload}
+          >
+          </lightning-file-upload>
+        </template>
+        
+        <!-- DocuSign -->
+        <template if:true={isDocuSignContract}>
+          <lightning-button label="Sign Document" variant="brand-outline" onclick={handleDocuSignContract}></lightning-button>
+          <br><br>
+          <i>
+            It may take a few minutes for this item to be marked complete in the system once the document has been signed. Please do not submit the form multiple times.
+          </i>
+        </template>
+        
+        <!-- DocuSign Link -->
+        <template if:true={isDocuSignLink}>
+          <lightning-button label="Copy Link" variant="brand-outline" onclick={handleDocuSignLink}></lightning-button>
+          <br><br>
+          <i>Click to copy the link above to send the form to your members.</i><br>
+          <span if:true={item.submitted_by}>
+            <hr>
+            Submitted by: {item.submitted_by}
+          </span>
+        </template>
+
+        <!-- Performer Release Links -->
+        <template if:true={isPerformerRelease}>
+          <lightning-button label="Performer Release (Minor) - English" variant="brand-outline" data-type="minor-en" onclick={handlePerformerReleaseLink}></lightning-button>
+          <br><br>
+          <lightning-button label="Performer Release (Minor) - Spanish" variant="brand-outline" data-type="minor-es" onclick={handlePerformerReleaseLink}></lightning-button>
+          <br><br>
+          <lightning-button label="Performer Release (18+) - English" variant="brand-outline" data-type="18-en" onclick={handlePerformerReleaseLink}></lightning-button>
+          <br><br>
+          <lightning-button label="Performer Release (18+) - Spanish" variant="brand-outline" data-type="18-es" onclick={handlePerformerReleaseLink}></lightning-button>
+          <br><br>
+          <i>When all performer releases have been submitted, please click Submit Requirement below.</i><br>
+
+          <lightning-button label="Submit Requirement" variant="brand-outline" onclick={markRequirementComplete}></lightning-button>
+
+          <span if:true={item.submitted_by}>
+            <hr>
+            Submitted by: {item.submitted_by}
+          </span>
+        </template>
+        
+        
+        <!-- Flow -->
+        <template if:true={isFlow}>
+          <lightning-flow flow-api-name={item.flow_api_name} flow-input-variables={flowInputVariables} onstatuschange={handleStatusChange}></lightning-flow>
+        </template>
+        
+        <!-- None -->
+        <template if:true={isNoAction}>
+          <lightning-button label="Mark Submitted" variant="brand-outline" onclick={markRequirementComplete}></lightning-button>
+        </template>
+      </template>
+
+      <!-- Complete Requirement -->
+      <div style="padding-top: 20px;" if:true={isComplete}>
+        <i>
+          This requirement has been marked: {status}<br>
+          Submitted: {submittedDate}<br>
+          <span if:true={item.submitted_by}>Submitted by: {item.submitted_by}</span>
+        </i>
+      </div>
+
+    </div>
+  </div>
+</template>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Backend_Calc_Best_Score__c</fullName>
+    <description>This is the value copied from the most recent Competed Event</description>
+    <externalId>false</externalId>
+    <label>Backend Calc Best Score</label>
+    <precision>6</precision>
+    <required>false</required>
+    <scale>3</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

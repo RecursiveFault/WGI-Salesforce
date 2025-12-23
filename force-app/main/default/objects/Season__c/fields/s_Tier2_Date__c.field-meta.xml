@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>s_Tier2_Date__c</fullName>
+    <description>This field is used in the SFCSM to know when Tier 2 registration opens.</description>
+    <inlineHelpText>This field is used in the SFCSM. Please set it to the date Tier 2 Registration Opens!</inlineHelpText>
+    <label>DEPRECATE_Tier 2 Date CG</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

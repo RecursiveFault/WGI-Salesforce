@@ -1,0 +1,199 @@
+<template>
+  <lightning-record-view-form object-api-name="Contact" record-id={contactId} if:false={editing}>
+            
+    <!-- Personal Information -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Group Information</div>
+      
+      <!-- Name Fields -->
+      <div class="slds-size_1-of-1">
+        <lightning-input 
+          read-only
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Name" 
+          label="Group Name" 
+          value={groupSeason.group_name}>
+        </lightning-input>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-input 
+          read-only
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Type" 
+          label="Division Type" 
+          value={groupSeason.group_division}>
+        </lightning-input>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-input 
+          read-only
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Class" 
+          label="Division Class" 
+          value={groupSeason.group_class}>
+        </lightning-input>
+      </div>
+    </div>
+    
+    <!-- Address -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Circuits</div>
+      <div class="slds-size_1-of-1">
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Select a Circuit 1..." 
+          label="Circuit 1" 
+          value="">
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Select a Circuit 2..." 
+          label="Circuit 2" 
+          value="">
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Select a Circuit 3..." 
+          label="Circuit 3" 
+          value="">
+        </lightning-input>
+      </div>
+    </div>
+    
+    <!-- Contact Information -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Social Media</div>
+      <div class="slds-size_1-of-2">
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="https://www.facebook.com/" 
+          label="Facebook" 
+          value={groupSeason.group_facebook_url}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="https://www.twitter.com/" 
+          label="Twitter" 
+          value={groupSeason.group_twitter_url}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="https://www.mywebsite.com/" 
+          label="Website" 
+          value={groupSeason.group_website}>
+        </lightning-input>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="https://www.instagram.com/" 
+          label="Instagram" 
+          value={groupSeason.group_instagram_url}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="@snapchat" 
+          label="Snapchat" 
+          value={groupSeason.group_snapchat}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="@tiktok" 
+          label="TikTok" 
+          value={groupSeason.group_tiktok_profile}>
+        </lightning-input>
+      </div>
+    </div>
+    
+    <!-- Emergency Contact -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Contact Information</div>
+      <div class="slds-size_1-of-2">
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Primary Contact" 
+          label="Primary Contact" 
+          value={groupSeason.primary_contact.name}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Secondary Contact" 
+          label="Secondary Contact" 
+          value={groupSeason.secondary_contact.name}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Financial Contact" 
+          label="Financial Contact" 
+          value={groupSeason.financial_contact.name}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Organization Name" 
+          label="Sponsoring Organization Name" 
+          value={groupSeason.sponsors}>
+        </lightning-input>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Band Director" 
+          label="Band Director Name" 
+          value={groupSeason.group_band_director.name}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="band.director@example.com" 
+          label="Band Director Email" 
+          value={groupSeason.group_band_director.email}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="(###)###-####" 
+          label="Event Cell Phone #1" 
+          value={groupSeason.event_cell_1}>
+        </lightning-input>
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="(###)###-####" 
+          label="Event Cell Phone #2" 
+          value={groupSeason.event_cell_2}>
+        </lightning-input>
+      </div>
+    </div>
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Season Press Release</div>
+      <div class="slds-size_1-of-1">
+        <lightning-input 
+          class="field" 
+          variant="label-stacked" 
+          placeholder="Season Press Release Description" 
+          label="Season Press Release" 
+          value={groupSeason.show_release_desc}>
+        </lightning-input>
+        </div>
+      </div>
+
+
+  </lightning-record-view-form>
+</template>

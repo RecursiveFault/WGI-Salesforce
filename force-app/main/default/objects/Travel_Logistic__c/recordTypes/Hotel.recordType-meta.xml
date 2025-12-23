@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hotel</fullName>
+    <active>true</active>
+    <label>Hotel</label>
+    <picklistValues>
+        <picklist>Airline__c</picklist>
+        <values>
+            <fullName>Alaska Airlines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Allegiant Air</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>American Airlines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delta Air Lines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Frontier Airlines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hawaiian Airlines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JetBlue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Southwest Airlines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spirit Airlines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sun Country Airlines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>United Airlines</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

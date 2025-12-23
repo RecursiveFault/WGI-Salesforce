@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Shows</fullName>
+    <columns>Type__c</columns>
+    <columns>Judges_Event_Name__c</columns>
+    <columns>Show_Date__c</columns>
+    <columns>NAME</columns>
+    <columns>Venue__c</columns>
+    <columns>Color_Guard_Registrations__c</columns>
+    <columns>Percussion_Registrations__c</columns>
+    <columns>Winds_Registrations__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Judges_Event_Start_Date__c</field>
+        <operation>greaterThan</operation>
+        <value>2/1/2026</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>notContain</operation>
+        <value>test</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <filters>
+        <field>Judges_Event_Start_Date__c</field>
+        <operation>lessThan</operation>
+        <value>4/1/2026</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Prelims</value>
+    </filters>
+    <label>2026 CG, P, W Shows</label>
+</ListView>

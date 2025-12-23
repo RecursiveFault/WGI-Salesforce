@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Completion_Date__c</fullName>
+    <description>Requested date for completion of the task</description>
+    <inlineHelpText>If this is a high priority request, please provide a due date, allowing for 72 hours whenever possible. If this field is left blank, it will auto-populate a date of 14 days from today&apos;s date.</inlineHelpText>
+    <label>Requested Completion Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

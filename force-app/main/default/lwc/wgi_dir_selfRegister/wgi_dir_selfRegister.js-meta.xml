@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>51.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Self Registration</masterLabel>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+      <targetConfig targets="lightningCommunity__Default">
+        <property label="Email Help Text" name="emailHelpText" type="String" description="Help text that appears on the Self-Registration form for the Email field." default="The email address specified must be a unique email. This will be used for all correspondence from WGI. Due to firewalls and spam filters many school districts currently use, WGI recommends that this NOT be a school district email address. You may use a district email address but you should verify that you are able to receive email from wgi.org."/>
+        <property label="Role Help Text" name="roleHelpText" type="String" description="The secondary contact will receive all correspondence from WGI. However, they will not be permitted to do anything financial."/>
+        <property label="Group Name Help Text" name="groupNameHelpText" type="String" description="Help text that appears on the Self-Registration form for the Group Name field." default="If the group is scholastic, it must be the official school's name. For combined scholastic groups, they must compete under the name of a single school or the school district name. They may not combine names or use any other fictional name." />
+        <property label="Common Email TLDs" name="commonEmailTlds" type="String" description="Comma delimited list of email domain TLDs that won't alert registering users" default="com,edu,org" />
+        <property label="Email Alert Text" name="emailAlertText" type="String" description="Alert text that appears on the Self-Registration form when a user enters an email address that doesn't end in any of the above common TLDs." default="Please confirm the email address is correct."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

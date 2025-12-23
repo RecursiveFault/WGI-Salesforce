@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_2025_CG_Event_Partners</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Event__c</columns>
+    <columns>Primary_Contact__c</columns>
+    <columns>Facility_Letter__c</columns>
+    <columns>Insurance_Certificate__c</columns>
+    <columns>Signed_Contract__c</columns>
+    <columns>Shipping_Address__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>8/1/2025 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>notContain</operation>
+        <value>2026</value>
+    </filters>
+    <label>2026 PW Event Partners</label>
+</ListView>

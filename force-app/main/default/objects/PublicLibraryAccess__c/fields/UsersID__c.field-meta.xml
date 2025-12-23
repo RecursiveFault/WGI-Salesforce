@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UsersID__c</fullName>
+    <description>Used in Public Group Membership Automation. Visible to SysAdmins</description>
+    <externalId>false</externalId>
+    <formula>Contact__r.Experience_Cloud_User__c</formula>
+    <label>User ID</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

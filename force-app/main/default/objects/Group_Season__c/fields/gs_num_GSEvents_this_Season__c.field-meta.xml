@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>gs_num_GSEvents_this_Season__c</fullName>
+    <description>Number of GSE</description>
+    <label>Number of GSEvents</label>
+    <summaryForeignKey>Group_Season_Event__c.Group_Season__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

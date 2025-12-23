@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>gss_bool_Score_Display__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>IF this box is checked then scores will be displayed on WGI.org! Please verify that this group has a correct score beforehand.</inlineHelpText>
+    <label>Display This Score?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

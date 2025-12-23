@@ -1,0 +1,45 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId" controller="TransferEvent_Ctrl" access="global">
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="transferInProgress" type="Boolean" default="false"/>
+    <aura:attribute name="transferSuccessful" type="Boolean" default="false"/>
+    <aura:attribute name="wantToTransfer" type="Boolean" default="false"/>
+    <aura:attribute name="lookupField" type="String" default="Show__c" access="public"/>
+    <aura:attribute name="textField" type="String" default="Event_Modification_Contact__c" access="public"/>
+    <aura:attribute name="object" type="String" default="Group_Season_Show__c" access="public"/>
+    <aura:attribute name="modContact" type="String" access="public"/>
+    <aura:attribute name="selectedRecordId" type="String" access="public"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div>
+        <lightning:recordEditForm objectApiName="{!v.object}">
+            <lightning:inputField fieldName="{!v.lookupField}" onchange="{!c.handleOnChangeLookup}" />
+            <lightning:inputField fieldName="{!v.textField}" onchange="{!c.handleOnChangeText}" />
+        </lightning:recordEditForm>
+
+        <br/>
+
+        <aura:if isTrue="{!and(v.transferSuccessful == false, v.transferInProgress == false)}">
+            <!-- <aura:if isTrue="{!v.transferInProgress == false}"> -->
+                <aura:if isTrue="{!v.wantToTransfer == false}">
+                    <aura:if isTrue="{!v.selectedRecordId != null}">
+                        <lightning:button variant="brand" label="Transfer" title="Transfer Event" onclick="{!c.handleWantToTransferClick}"/>
+                        <aura:set attribute="else">
+                            <lightning:button variant="brand" label="Transfer" title="Transfer Event" disabled="true"/>
+                        </aura:set>
+                    </aura:if>
+                    <aura:set attribute="else">
+                        <p>Are you sure you want to transfer this Show?</p>
+                        <br/>
+                        <lightning:button variant="brand" label="Yes, transfer." title="Transfer Event" onclick="{!c.handleTransferClick}"/>&nbsp;
+                        <lightning:button variant="neutral" label="No, cancel." title="Cancel Transfer" onclick="{!c.cancelTransferClick}"/>
+                    </aura:set>
+                </aura:if>
+                <aura:set attribute="else">
+                        <lightning:button variant="brand" label="Transferring..." title="Transfer Event" disabled="true"/>
+                </aura:set>
+            <!-- </aura:if> -->
+        </aura:if>  
+        
+    </div>
+</aura:component>

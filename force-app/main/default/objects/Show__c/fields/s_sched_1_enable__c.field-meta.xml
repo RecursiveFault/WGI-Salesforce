@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>s_sched_1_enable__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Enables Schedule Button 1 with the text from Button Title 1 and link to Schedule Form URL 1</inlineHelpText>
+    <label>Enable Form Button 1</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SP_Active__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This field is set to be active manually when the season starts, this helps to control and know when a season is ready to receive Group season events. This field helps to know the automation to calculate which is the earliest date for a group season only for active seasons for the related contacts (Primary, Secondary and Financial Contact)</description>
+    <label>Active</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

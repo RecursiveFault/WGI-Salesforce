@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Opt-In</label>
+    <protected>false</protected>
+    <values>
+        <field>Link_Label__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Link_URL__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Order__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Terms_Conditions__c</field>
+        <value xsi:type="xsd:string">By registering for WGI events, I give consent to receive communications from WGI Sport of The Arts. Additional details can be found at wgi.org/legal.</value>
+    </values>
+</CustomMetadata>

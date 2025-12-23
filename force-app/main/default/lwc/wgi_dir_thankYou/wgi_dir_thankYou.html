@@ -1,0 +1,35 @@
+<template>
+    <div class="slds-p-around_medium">
+        <p style="text-align: center;">
+            <br>
+        </p>
+        <p style="text-align: center;">
+            <br>
+        </p>
+        <p style="text-align: center;">
+            <br>
+        </p>
+        <p style="text-align: center;">
+            <span style="font-size: 48px;">Thank you!</span>
+        </p>
+        <template if:true={confirmationCode}>
+            <p style="text-align: center;">
+                <span style="font-size: 24px;">Your confirmation code is: <strong>{confirmationCode}</strong></span>
+            </p>
+        </template>
+        <p style="text-align: center;">
+            <br>
+        </p>
+        <p style="text-align: center;">
+            <span style="font-size: 24px;">Your registration form has been received by the WGI Office. You should receive a copy of your receipt or invoice in your email inbox shortly.</span>
+        </p>
+        <p style="text-align: center;">
+            <br>
+        </p>
+        <p style="text-align: center;">
+            <br>
+        </p>
+        <p style="text-align: center;"><a href="/s/" rel="noopener noreferrer" target="_self" style="font-size: 24px;">Return Home</a></p>
+        <p>&nbsp;</p>
+    </div>
+</template>

@@ -1,0 +1,20 @@
+@import "c/wgi_dir_cssLibrary";
+.reg-container {
+  max-height: 70%;
+  overflow-y: scroll;
+}
+
+.email-alert {
+    background-color: #fff3cd;
+    border: 2px solid #ffc107;
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin: 10px 0;
+    color: #856404;
+    font-family: Arial, sans-serif;
+    display: none;
+}
+
+.show-email-alert .email-alert {
+  display: block;
+}

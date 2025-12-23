@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>The fields to be included when creating a new season using the &quot;New Season&quot; button on Account.</description>
+    <label>New Season Field</label>
+    <pluralLabel>New Season Fields</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

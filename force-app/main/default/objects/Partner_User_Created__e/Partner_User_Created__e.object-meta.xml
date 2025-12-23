@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Event that&apos;s fired when an EC user is created.</description>
+    <eventType>HighVolume</eventType>
+    <label>Partner User Created</label>
+    <pluralLabel>Partner Users Created</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>z2026CGPrelimsShowsOnly</fullName>
+    <columns>Show_Date__c</columns>
+    <columns>NAME</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>Venue__c</columns>
+    <columns>Judges_Event_Location__c</columns>
+    <columns>Color_Guard_Registrations__c</columns>
+    <columns>Color_Guard_Capacity__c</columns>
+    <columns>Color_Guard_Has_Capacity__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Show_Date__c</field>
+        <operation>greaterThan</operation>
+        <value>1/1/2026</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>CG</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Prelims</value>
+    </filters>
+    <label>2026 CG Prelims Shows Only</label>
+</ListView>

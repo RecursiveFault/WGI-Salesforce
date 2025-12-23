@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AVSFQB__Billing_Address__c</fullName>
+    <deprecated>false</deprecated>
+    <inlineHelpText>AVSFQB field</inlineHelpText>
+    <label>Billing Address</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>TextArea</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>e_add_space_1_check__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Select this to add Space 1 Fields</description>
+    <inlineHelpText>Select this to add Additional Space 1 Fields</inlineHelpText>
+    <label>Additional Space 1</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

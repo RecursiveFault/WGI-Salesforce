@@ -1,0 +1,47 @@
+<template>
+  <lightning-layout multiple-rows="true">
+
+    <template for:each={staff} for:item="s" for:index="index" if:true={staff}>
+      <!-- Trash Can -->
+      <lightning-layout-item size="1" key={s.key} style="text-align: center; align-self: center;">
+        <lightning-button-icon variant="bare" icon-name="utility:delete" onclick={handleRemoveRow} data-index={index} tab-index="-1"></lightning-button-icon>  
+      </lightning-layout-item>
+      <!-- Fields -->
+      <lightning-layout-item size="11" key={s.key}>
+        <lightning-layout multiple-rows="true">
+          <lightning-layout-item size="12" medium-device-size="6">
+            <lightning-input 
+              class="field" 
+              variant="label-stacked" 
+              data-field="name" 
+              data-index={index} 
+              placeholder="First Last" 
+              label="Name" 
+              value={s.name}
+              onblur={handleBlur}
+            >
+            </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" medium-device-size="6">
+            <lightning-input 
+              class="field" 
+              variant="label-stacked" 
+              data-field="email" 
+              data-index={index} 
+              placeholder="staff@example.com" 
+              label="Email" 
+              value={s.email}
+              onblur={handleBlur}
+              >
+            </lightning-input>
+          </lightning-layout-item>
+        </lightning-layout>
+      </lightning-layout-item>
+    </template>
+
+    <!-- Add Row Button -->
+    <lightning-layout-item size="12" style="text-align: center;">
+      <lightning-button variant="brand-outline" label="Add Staff Member" onclick={handleAddRow}></lightning-button>
+    </lightning-layout-item>
+  </lightning-layout>
+</template>

@@ -1,0 +1,108 @@
+<aura:component
+  implements="flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId"
+  controller="CreateSeasonAndCircuitsCtrl"
+  access="global"
+>
+  <!-- AURA ATTRIBUTES -->
+  <aura:attribute name="recordId" type="String" />
+  <aura:attribute name="hasPreviousSeason" type="Boolean" default="true" />
+  <aura:attribute name="showError" type="Boolean" default="false" />
+  <!-- attributes for circuits -->
+  <aura:attribute name="circuits" type="List" default="" access="public" />
+  <aura:attribute name="selectedCircuits" type="List" default="" access="public" />
+  <!-- attributes for group season -->
+  <aura:attribute name="fields" type="List" default="" access="public" />
+  <aura:attribute name="fieldMap" type="Object" default="" access="public" />
+  <aura:attribute name="selectedSeasonId" type="String" default="" access="public" />
+  <!-- attributes for insurance information -->
+  <aura:attribute name="hasInsuranceInfo" type="Boolean" default="false" />
+  <aura:attribute name="copyInsuranceInfo" type="Boolean" default="false" access="public" />
+  <aura:attribute name="insuranceExpiration" type="String" default="" access="public" />
+  <!-- attributes for button -->
+  <aura:attribute name="createInProgress" type="Object" default="false" access="public" />
+
+  <!-- AURA HANDLERS -->
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+  <div>
+    <aura:if isTrue="{!v.hasPreviousSeason}">
+      <!-- SELECT CIRCUIT FOR ACCOUNT RELATIONSHIP -->
+      <div class="slds-text-title_caps">Circuits</div>
+      <aura:if isTrue="{!not(empty(v.circuits))}">
+        <lightning:checkboxGroup
+          name="PreviousCircuits"
+          label="Select Circuits to Include"
+          options="{!v.circuits}"
+          value="{!v.selectedCircuits}"
+          onchange="{!c.handleCheckboxChange}"
+        />
+        <aura:set attribute="else">
+          <div style="padding-top: 5px; padding-bottom: 15px">
+            Previous circuit information not available for this group.
+          </div>
+        </aura:set>
+      </aura:if>
+      <br />
+
+      <aura:if isTrue="{!v.hasInsuranceInfo}">
+        <div class="slds-text-title_caps">Insurance Expiration</div>
+        <p>
+          <lightning:formattedDateTime
+            value="{!v.insuranceExpiration}"
+            year="numeric"
+            month="long"
+            day="2-digit"
+          />
+        </p>
+        <ui:inputCheckbox
+          aura:id="insurance-checkbox"
+          label="Select if you would like to copy over insurance information"
+          change="{!c.handleInsuranceInfoChange}"
+        />
+        <br />
+      </aura:if>
+
+      <!-- COMPLETE FIELDS FOR NEW SEASON -->
+      <div class="slds-text-title_caps">Season</div>
+      <lightning:recordEditForm objectApiName="Group_Season__c">
+        <lightning:inputField
+          fieldName="Season__c"
+          value="{!v.selectedSeasonId}"
+          onchange="{!c.handleOnChangeLookup}"
+        />
+      </lightning:recordEditForm>
+      <aura:if isTrue="{!v.showError}">
+        <div style="padding-top: 2px; padding-bottom: 5px; color: red">
+          The Season field is required.
+        </div>
+      </aura:if>
+
+      <!-- BUTTON TO CREATE NEW SEASON AND ACCT RELATIONSHIPS -->
+      <div style="float: right">
+        <aura:if isTrue="{!v.createInProgress}">
+          <lightning:button
+            variant="brand"
+            label="Creating..."
+            title="Create Group Season"
+            disabled="true"
+          />
+          <aura:set attribute="else">
+            <lightning:button
+              variant="brand"
+              label="Create"
+              title="Create Group Season"
+              onclick="{!c.handleCreateNewSeason}"
+            />
+          </aura:set>
+        </aura:if>
+      </div>
+
+      <!-- IF NO PREVIOUS SEASON EXISTS -->
+      <aura:set attribute="else">
+        <div style="padding-top: 15px; padding-bottom: 15px; text-align: center">
+          Previous Group Season information is not available for this Group.
+        </div>
+      </aura:set>
+    </aura:if>
+  </div>
+</aura:component>

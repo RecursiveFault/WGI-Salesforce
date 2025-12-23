@@ -1,0 +1,21 @@
+<template>
+  <lightning-spinner if:true={isLoading}></lightning-spinner>
+
+  <div class="all-cards-container">
+    <template if:true={groups} for:each={groups} for:item="grp">
+      <div class="wgi-card-container" data-gsid={grp.group_season_id} key={grp.group_id} onclick={openGroupPage}>
+        <span class={grp.css_class} data-gsid={grp.group_season_id}>
+          <div class="wgi-card" data-gsid={grp.group_season_id}>
+            <span class="heading3-title" data-gsid={grp.group_season_id}>{grp.group_name}</span><br/>
+            <span class="body-text" data-gsid={grp.group_season_id}>{grp.group_division}</span><br/>
+            <span class="body-text" data-gsid={grp.group_season_id}>{grp.group_class}</span>
+          </div>
+        </span>
+      </div>
+    </template>
+  </div>
+
+  <div if:true={isEmpty} style="text-align: center; padding: 20px;">
+    You have no groups registered for the current season.
+  </div>
+</template>

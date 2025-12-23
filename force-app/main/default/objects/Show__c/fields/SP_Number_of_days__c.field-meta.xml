@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SP_Number_of_days__c</fullName>
+    <description>Field to capture the amount of days from the related event</description>
+    <externalId>false</externalId>
+    <formula>TEXT(Event__r.Number_of_Days__c)</formula>
+    <inlineHelpText>Number of days from the related Event</inlineHelpText>
+    <label>Number of days</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

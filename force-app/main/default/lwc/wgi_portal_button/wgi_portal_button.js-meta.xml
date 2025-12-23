@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Portal | Button</masterLabel>
+    <targets>
+      <target>lightningCommunity__Page</target>
+      <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+      <targetConfig targets="lightningCommunity__Default">
+        <property name="buttonLabel" label="Button Label" type="String" />
+        <property name="buttonDestination" label="Button Destination" type="String" description="All links to external pages must start with http:// or https://. You can link to phone numbers or email addresses by starting with tel: or mailto: respectively." default="https://"/>
+        <property name="openNewTab" label="Open in New Tab" type="Boolean" />
+      </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

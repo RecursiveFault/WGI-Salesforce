@@ -1,0 +1,49 @@
+@import 'c/wgi_judge_cssLibrary';
+
+.all-cards-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  padding-bottom: 20px;
+  justify-content:center;
+}
+
+.wgi-card-container {
+  display: block;
+  padding: 12px;
+  width: 295px;
+}
+
+.wgi-card {
+  height: 140px;
+  padding: 12px;
+  width: 100%;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--brand);
+  color: var(--brand);
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  background-color: rgb(0, 0, 0, 0);
+}
+
+span.Active > div.wgi-card {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+span.Pending > div.wgi-card {
+  color: #E99223;
+  border-color: #E99223
+}
+
+span.Active > div.wgi-card:hover {
+  color: #f2f2f2;
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+span.Pending > div.wgi-card:hover {
+  color: #f2f2f2;
+  background-color: #E99223;
+  border-color: #E99223;
+}

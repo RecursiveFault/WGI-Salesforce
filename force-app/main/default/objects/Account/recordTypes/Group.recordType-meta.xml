@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Group</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Group</compactLayoutAssignment>
+    <description>An account representing a performing Color Guard, Percussion, Band, or other group</description>
+    <label>Group</label>
+    <picklistValues>
+        <picklist>AccountSource</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Category__c</picklist>
+        <values>
+            <fullName>Color Guard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Percussion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Winds</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Circuit_Type__c</picklist>
+        <values>
+            <fullName>Circuit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>International Circuit</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Division_Class__c</picklist>
+        <values>
+            <fullName>Concert A Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concert Open Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concert Regional A Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concert World Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exhibition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent A Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Marching A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Marching Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Marching Regional A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Marching World</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Open Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Regional A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Regional A Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent World</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent World Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Junior</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic A Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Concert A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Concert Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Concert Regional A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Concert World</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Junior Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Marching A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Marching Junior</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Marching Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Marching Regional A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Marching World</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Open Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Regional A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic Regional A Winds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic World</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scholastic World Winds</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Division_Type__c</picklist>
+        <values>
+            <fullName>Color Guard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exhibition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Percussion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Winds</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry</picklist>
+        <values>
+            <fullName>Agriculture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Apparel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Banking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electronics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environmental</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Food %26 Beverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machinery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not For Profit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recreation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipping</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telecommunications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Utilities</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry_Potential__c</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ownership</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Processing_Fee__c</picklist>
+        <values>
+            <fullName>Not Paid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paid</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rating</picklist>
+        <values>
+            <fullName>Cold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warm</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Inactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suspended</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Supported_Divisions__c</picklist>
+        <values>
+            <fullName>Color Guard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Percussion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Winds</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tax_Status__c</picklist>
+        <values>
+            <fullName>501%28c%29%283%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>501%28c%29%284%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>501%28c%29%286%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Channel Partner %2F Reseller</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer - Channel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer - Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foundation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Household</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Individual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Installation Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nonprofit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prospect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology Partner</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>a_cg_area_type__c</picklist>
+        <values>
+            <fullName>A%2FB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Body %26 Equipment</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>a_floor_refolding__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Only If Inclement Weather</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>npo02__SYSTEM_CUSTOM_NAMING__c</picklist>
+        <values>
+            <fullName>Formal_Greeting%5F%5Fc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informal_Greeting%5F%5Fc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Name</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>npsp__Funding_Focus__c</picklist>
+        <values>
+            <fullName>Animal Welfare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Arts and Culture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Capacity Building</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environmental</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Health Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Human Services</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>npsp__Sustainer__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Former</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lapsed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

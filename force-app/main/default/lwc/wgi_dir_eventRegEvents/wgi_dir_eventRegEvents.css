@@ -1,0 +1,127 @@
+@import 'c/wgi_dir_cssLibrary';
+
+.event-card {
+  padding: 12px 15px;
+  margin: 7px 0px;
+  border-radius: var(--border-radius);
+  text-align: left;
+  vertical-align: middle;
+  background-color: var(--white);
+  min-height: 85px;
+
+  width: 100%;
+  display: block;
+}
+.event-card:not(.evt-disabled, .evt-required):hover {
+  box-shadow: var(--box-shadow);
+  cursor: pointer;
+}
+.event-card.evt-disabled:hover, .evt-card.evt-required:hover {
+  cursor: default;
+}
+.evt-disabled {
+  background-color: #EAEAEA !important;
+  border: none !important;
+}
+.evt-selected {
+  border: 3px solid;
+}
+.evt-required {
+  border: 3px solid;
+}
+
+.event-group {
+  width: 100%;
+  display: block;
+  margin: 10px 0;
+}
+.date-column {
+  align-self: center;
+  width: 100%;
+}
+.event-column {
+  width: 100%;
+}
+
+.event-details {
+  min-width: 100%;
+  max-width: 100%;
+  align-self: center;
+}
+.event-price {
+  min-width: 100%;
+  max-width: 100%;
+  align-self: center;
+}
+
+@media screen and (min-width: 700px) {
+  .event-group {
+    display: flex;
+  }
+  .date-column {
+    min-width: 30%;
+    max-width: 30%;
+  }
+  .event-column {
+    min-width: 70%;
+    max-width: 70%;
+  }
+  .event-card {
+    display: flex;
+  }
+  .event-details {
+    min-width: 60%;
+    max-width: 60%;
+  }
+  .event-price {
+    min-width: 40%;
+    max-width: 40%;
+    text-align: right;
+  }
+}
+
+@media screen and (min-width: 1100px) {
+  .date-column {
+    min-width: 20%;
+    max-width: 20%;
+  }
+  .event-column {
+    min-width: 80%;
+    max-width: 80%;
+  }
+  .event-details {
+    min-width: 70%;
+    max-width: 70%;
+  }
+  .event-price {
+    min-width: 30%;
+    max-width: 30%;
+  }
+}
+
+.event-group > .event-card:last-child {
+  margin-bottom: 20px;
+}
+
+.color-guard.evt-selected {
+  border-color: var(--guard-color);  
+  background-color: var(--guard-color-selected);  
+}
+.percussion.evt-selected {
+  border-color: var(--percussion-color);  
+  background-color: var(--percussion-color-selected);  
+}
+.winds.evt-selected {
+  border-color: var(--winds-color);  
+  background-color: var(--winds-color-selected);  
+}
+
+.heading4-title > span.color-guard {
+  color: var(--guard-color);  
+}
+.heading4-title > span.percussion {
+  color: var(--percussion-color);  
+}
+.heading4-title > span.winds {
+  color: var(--winds-color);  
+}

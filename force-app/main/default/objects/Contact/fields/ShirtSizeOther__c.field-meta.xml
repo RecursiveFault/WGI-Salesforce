@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ShirtSizeOther__c</fullName>
+    <description>Text field allows users to enter &quot;other&quot; shirt size in the staff portal. (Case WGI-00000020)</description>
+    <externalId>false</externalId>
+    <inlineHelpText>If &quot;Other,&quot; please enter shirt size.</inlineHelpText>
+    <label>WGI Polo Size Other</label>
+    <length>10</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

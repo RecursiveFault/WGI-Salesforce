@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Website</fullName>
+    <description>This should be the full URL of the website, e.g. https://www.example.com.</description>
+    <inlineHelpText>This should be the full URL of the website, e.g. https://www.example.com.</inlineHelpText>
+    <trackFeedHistory>false</trackFeedHistory>
+</CustomField>

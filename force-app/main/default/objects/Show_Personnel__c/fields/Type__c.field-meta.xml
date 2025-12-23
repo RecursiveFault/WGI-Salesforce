@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Administrator</fullName>
+                <default>false</default>
+                <label>Administrator</label>
+            </value>
+            <value>
+                <fullName>Announcer</fullName>
+                <default>false</default>
+                <label>Announcer</label>
+            </value>
+            <value>
+                <fullName>Assistant Site Manager</fullName>
+                <default>false</default>
+                <label>Assistant Site Manager</label>
+            </value>
+            <value>
+                <fullName>Back of House Manager</fullName>
+                <default>false</default>
+                <label>Back of House Manager</label>
+            </value>
+            <value>
+                <fullName>Commentator</fullName>
+                <default>false</default>
+                <label>Commentator</label>
+            </value>
+            <value>
+                <fullName>Contest Administrator</fullName>
+                <default>false</default>
+                <label>Contest Administrator</label>
+            </value>
+            <value>
+                <fullName>Front of House Manager</fullName>
+                <default>false</default>
+                <label>Front of House Manager</label>
+            </value>
+            <value>
+                <fullName>Judge Personnel</fullName>
+                <default>false</default>
+                <label>Judge</label>
+            </value>
+            <value>
+                <fullName>Media Team</fullName>
+                <default>false</default>
+                <label>Media Team</label>
+            </value>
+            <value>
+                <fullName>Medical</fullName>
+                <default>false</default>
+                <label>Medical</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Photographer</fullName>
+                <default>false</default>
+                <label>Photographer</label>
+            </value>
+            <value>
+                <fullName>Regional Social</fullName>
+                <default>false</default>
+                <label>Regional Social</label>
+            </value>
+            <value>
+                <fullName>Site Manager</fullName>
+                <default>false</default>
+                <label>Site Manager</label>
+            </value>
+            <value>
+                <fullName>Sound Technician</fullName>
+                <default>false</default>
+                <label>Sound Technician</label>
+            </value>
+            <value>
+                <fullName>Tabulator</fullName>
+                <default>false</default>
+                <label>Tabulator</label>
+            </value>
+            <value>
+                <fullName>TP Judge</fullName>
+                <default>false</default>
+                <label>TP Judge</label>
+            </value>
+            <value>
+                <fullName>WC Contractor</fullName>
+                <default>false</default>
+                <label>WC Contractor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

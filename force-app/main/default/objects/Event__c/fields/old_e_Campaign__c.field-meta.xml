@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>old_e_Campaign__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Dynamically allocate group&apos;s P/S/F contacts to Campaign!</description>
+    <label>Event Campaign</label>
+    <referenceTo>Campaign</referenceTo>
+    <relationshipLabel>Events (Event Campaign)</relationshipLabel>
+    <relationshipName>WGIEvent</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

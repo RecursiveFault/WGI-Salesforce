@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Wordpress_Id__c</fullName>
+    <caseSensitive>true</caseSensitive>
+    <description>External Id from Wordpress. The value from the &quot;wp_id&quot; field in the source table wgi_contact_data from Wordpress.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>The value from the &quot;wp_id&quot; field in the source table wgi_contact_data from Wordpress.</inlineHelpText>
+    <label>WP Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

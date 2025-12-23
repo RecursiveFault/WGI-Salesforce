@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>T_P_Judge__c</fullName>
+    <formula>OR(
+  INCLUDES(Judge_Colorguard__c, &apos;T&amp;P&apos;),
+  INCLUDES(Judge_Percussion__c, &apos;T&amp;P&apos;),
+  INCLUDES(Judge_Winds__c , &apos;T&amp;P&apos;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>T&amp;P Judge</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

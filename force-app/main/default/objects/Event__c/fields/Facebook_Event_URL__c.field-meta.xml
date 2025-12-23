@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Facebook_Event_URL__c</fullName>
+    <description>This should be the full Facebook URL, e.g. https://www.facebook.com/examplename.</description>
+    <inlineHelpText>This should be the full Facebook URL, e.g. https://www.facebook.com/examplename.</inlineHelpText>
+    <label>Facebook Event URL</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

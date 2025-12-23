@@ -1,0 +1,39 @@
+<template>
+  <lightning-layout multiple-rows="true"> 
+    <template if:true={eventGroups} for:each={eventGroups} for:item="evtGrp">
+      <div class="event-group" key={evtGrp.weekend}>
+        <!-- Weekend Name -->
+        <div class="date-column">
+          <h1 class="heading2-title">{evtGrp.weekend}</h1>
+        </div>
+        <!-- Event Listing -->
+        <div class="event-column">
+          <template if:true={evtGrp.weekend_events} for:each={evtGrp.weekend_events} for:item="evt">
+            <div class={evt.event_css} key={evt.event_id} data-evtcard={evt.event_id} data-evtid={evt.event_id} onclick={toggleSelect}>
+              <div class="event-details" data-evtid={evt.event_id}>
+                <p class="heading4-title" data-evtid={evt.event_id}>
+                  <span class={group.css_class} data-evtid={evt.event_id}>{evt.event_name}</span>
+                </p>
+                <p data-evtid={evt.event_id}>
+                  {evt.event_date_formatted} | {evt.event_location}
+                </p>
+                <p if:true={evt.event_disabled} data-evtid={evt.event_id}>
+                  <i>You're already registered for this event or registration for your group's Division Class is closed.</i>
+                </p>
+              </div>
+              <div class="event-price" data-evtid={evt.event_id} if:false={evt.event_disabled} > 
+                Event Cost: <lightning-formatted-number value={evt.event_price} format-style="currency" currency-code="USD"></lightning-formatted-number> 
+                <template if:true={evt.event_pluspass}> <br/>Plus Pass: <lightning-formatted-number value={evt.event_pluspass} format-style="currency" currency-code="USD"></lightning-formatted-number> 
+                </template> 
+                <p if:false={evt.event_capacity} data-evtid={evt.event_id}>
+                  <i style="color: #EA0D1E;">Join Waitlist</i>
+                </p>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </template>
+  </lightning-layout>
+    
+</template>

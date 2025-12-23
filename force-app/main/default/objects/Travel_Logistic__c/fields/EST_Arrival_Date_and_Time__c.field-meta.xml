@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EST_Arrival_Date_and_Time__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( AND(DAYOFYEAR(DATEVALUE(Departure_Date_Time__c)) &gt; 67,DAYOFYEAR(DATEVALUE(Departure_Date_Time__c))  &lt; 306) 
+,
+
+IF( HOUR(TIMEVALUE(FROMUNIXTIME(((UNIXTIMESTAMP( Arrival_Date_Time__c) - 14400))))) &gt; 12, TEXT( DATETIMEVALUE(FROMUNIXTIME(((UNIXTIMESTAMP( Arrival_Date_Time__c) - 14400) - 43200))) ) &amp; &quot; PM&quot; , TEXT( DATETIMEVALUE(FROMUNIXTIME(((UNIXTIMESTAMP( Arrival_Date_Time__c) - 14400)))) ) &amp; &quot; AM&quot; )
+
+,
+
+IF( HOUR(TIMEVALUE(FROMUNIXTIME(((UNIXTIMESTAMP( Arrival_Date_Time__c) - 18000))))) &gt; 12, TEXT( DATETIMEVALUE(FROMUNIXTIME(((UNIXTIMESTAMP( Arrival_Date_Time__c) - 18000) - 43200))) ) &amp; &quot; PM&quot; , TEXT( DATETIMEVALUE(FROMUNIXTIME(((UNIXTIMESTAMP( Arrival_Date_Time__c) - 18000)))) ) &amp; &quot; AM&quot; )
+
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>OUTDATED: EST Arrival Date/Time</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Airline__c</fullName>
+    <label>Airline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Alaska Airlines</fullName>
+                <default>false</default>
+                <label>Alaska Airlines</label>
+            </value>
+            <value>
+                <fullName>Allegiant Air</fullName>
+                <default>false</default>
+                <label>Allegiant Air</label>
+            </value>
+            <value>
+                <fullName>American Airlines</fullName>
+                <default>false</default>
+                <label>American Airlines</label>
+            </value>
+            <value>
+                <fullName>Amtrak</fullName>
+                <default>false</default>
+                <label>Amtrak</label>
+            </value>
+            <value>
+                <fullName>Delta Air Lines</fullName>
+                <default>false</default>
+                <label>Delta Air Lines</label>
+            </value>
+            <value>
+                <fullName>DRIVING</fullName>
+                <default>false</default>
+                <label>DRIVING</label>
+            </value>
+            <value>
+                <fullName>Frontier Airlines</fullName>
+                <default>false</default>
+                <label>Frontier Airlines</label>
+            </value>
+            <value>
+                <fullName>Hawaiian Airlines</fullName>
+                <default>false</default>
+                <label>Hawaiian Airlines</label>
+            </value>
+            <value>
+                <fullName>JetBlue</fullName>
+                <default>false</default>
+                <label>JetBlue</label>
+            </value>
+            <value>
+                <fullName>KLM</fullName>
+                <default>false</default>
+                <label>KLM</label>
+            </value>
+            <value>
+                <fullName>Southwest Airlines</fullName>
+                <default>false</default>
+                <label>Southwest Airlines</label>
+            </value>
+            <value>
+                <fullName>Spirit Airlines</fullName>
+                <default>false</default>
+                <label>Spirit Airlines</label>
+            </value>
+            <value>
+                <fullName>Sun Country Airlines</fullName>
+                <default>false</default>
+                <label>Sun Country Airlines</label>
+            </value>
+            <value>
+                <fullName>United Airlines</fullName>
+                <default>false</default>
+                <label>United Airlines</label>
+            </value>
+            <value>
+                <fullName>WestJet</fullName>
+                <default>false</default>
+                <label>WestJet</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

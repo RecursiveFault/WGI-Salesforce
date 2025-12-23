@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Circuit_WP_Org_Id__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Related_Account__r.RecordType.Name == &apos;Organization&apos;, Related_Account__r.WP_Org_Id__c, &apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Circuit WP Org Id</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

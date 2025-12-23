@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>e_op_photo_1__c</fullName>
+    <description>Optionally set an Event Photo</description>
+    <inlineHelpText>Optionally set an Event Photo</inlineHelpText>
+    <label>Optional Photo 1</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

@@ -1,0 +1,151 @@
+<template>
+  <lightning-spinner if:true={isLoading}></lightning-spinner>
+
+  <div style="background: #F24236; color: #fff; text-align: center; width: 100%; padding: 20px; margin: 20px 0;" if:true={testMode}>
+    {testMessage}
+  </div>
+
+  <lightning-layout multiple-rows="true" if:true={isClosed} >
+    <lightning-layout-item size="12" style="text-align: center; padding: 100px 20px; font-size: 24px;">
+      {closedMessage}
+    </lightning-layout-item>
+  </lightning-layout>
+  
+  <lightning-layout multiple-rows="true" if:false={isClosed} style="padding-bottom: 100px;">
+    
+    <!-- Select a Group -->
+    <lightning-layout-item size="12" class="text-align: center;">
+      <h1 class="heading1-title">Select a Group</h1>
+      <br/>
+      <lightning-combobox
+        name="groups"
+        data-id="groups"
+        label="Groups"
+        variant="label-hidden"
+        dropdown-alignment="auto"
+        placeholder="Select a Group for Event Registration"
+        options={groupOptions}
+        onchange={handleGroupChange}
+        if:true={groupOptions}
+      ></lightning-combobox>
+      <br/>
+    </lightning-layout-item>
+    
+    <!-- Frequently Asked Questions -->
+    <div style="padding: 30px 0;" if:false={groupSeasonId}>
+      <p class="heading2-title">Frequently Asked Questions</p>
+      <p style="margin-top: 10px;"><b>Why is my group missing from the list?</b></p>
+      <ul class="slds-list_dotted">
+        <li>Make sure you are listed as the primary or financial contact for the group. These are the only individuals who are eligible to complete the registration process.</li>
+        <li>For scholastic groups, ensure the Band Director Name and Email Address are completed for your group. Select the group from the "My Groups" tab and complete this information under the "Details" section. Once complete, you can proceed with your event registration.</li>
+        <li>For independent groups, ensure all the Independent Management Contacts have Names and Email Address completed for your group. Select the group from the "My Groups" tab and complete this information under the "Details" section. Once all three contacts have been completed, you can proceed with your event registration.</li>
+        <li>You may have an outstanding unpaid balance due with WGI. Please call the WGI office to inquire if all three above are complete and you still have no access.</li>
+      </ul>
+      <p style="margin-top: 10px;"><b>Where is my event registration?</b></p>
+      <ul class="slds-list_dotted">
+        <li>New event registrations may take up to ten minutes to process. If you're missing registrations, please contact <a href="mailto:office@wgi.org">office@wgi.org</a>.</li>
+      </ul>
+      <p style="margin-top: 10px;"><b>Where can I find more detailed information about event registration? </b></p>
+      <ul class="slds-list_dotted">
+        <li>Please consult the <a target="_blank" href="https://wgi.org/in-person-virtual-event-registration-info/">Event Registration Information page</a>.</li>
+      </ul>
+      <p style="margin-top: 10px;"><b>How do I register for events?</b></p>
+      <ul class="slds-list_dotted">
+        <li><a target="_blank" href="https://youtu.be/hnRdZY-fveo?si=MM8AdIcMgxGjsfTa">CLICK HERE</a> for a short instructional video!</li>
+      </ul>
+    </div>
+    
+    <!-- Registration Form -->
+    <template if:true={eventRegInfo}>
+      <!-- Registration Closed for Selected Group -->
+      <lightning-layout-item size="12" style="padding: 30px 0" if:false={eventRegInfo.registration_open}>
+        <p class="heading2-title">Registration Closed</p>
+        <p style="margin-top: 10px;"><b>Event Registration is currently closed for this group.</b></p>
+        <ul class="slds-list_dotted">
+          <li>
+            <b>Tier 1:</b> Is available for all groups registering for WGI World Championships as well as regionals. Entry to World Championships will be automatically included at this time and your group will become financially responsible for this entry.<br/>
+            <i>
+              Open for Registration:&nbsp;<lightning-formatted-date-time value={eventRegInfo.tier_one_opens} year="numeric" month="short" day="numeric" hour="numeric" minute="numeric" weekday="long" time-zone-name="short"></lightning-formatted-date-time>
+            </i>
+          </li>
+          <li>
+            <b>Tier 2:</b> Is available for all groups registering for any events except Regional A's and Juniors.<br/>
+            <i>
+              Open for Registration:&nbsp;<lightning-formatted-date-time value={eventRegInfo.tier_two_opens} year="numeric" month="short" day="numeric" hour="numeric" minute="numeric" weekday="long" time-zone-name="short"></lightning-formatted-date-time>
+            </i>
+          </li>
+          <li>
+            <b>Tier 3:</b> Is available for all groups registering for any events including groups in the Regional A and Junior classes.<br/>
+            <i>
+              Open for Registration:&nbsp;<lightning-formatted-date-time value={eventRegInfo.tier_three_opens} year="numeric" month="short" day="numeric" hour="numeric" minute="numeric" weekday="long" time-zone-name="short"></lightning-formatted-date-time>
+            </i>
+          </li>
+        </ul>
+      </lightning-layout-item>
+      
+      <template if:true={eventRegInfo.registration_open}>
+        <!-- Events -->
+        <lightning-layout-item size="12" data-section="section">
+          <h1 class="heading1-title">Select Events</h1>
+          <c-wgi_dir_event-reg-events 
+            event-groups={eventRegInfo.all_events} 
+            group={eventRegInfo.grp}
+            oneventschange={handleEventsChange}
+          >
+          </c-wgi_dir_event-reg-events>
+          
+          <!-- Floating Footer -->
+          <div class="footer-container" if:true={selectedEvents.length}>
+            <div class="footer-left-column" style="font-size: 18px; font-weight: bold;">
+              Total Price: 
+              <lightning-formatted-number value={selectedEventsPrice} format-style="currency" currency-code="USD"></lightning-formatted-number> 
+            </div>
+            <div class="footer-right-column">
+              <button
+                class="slds-button slds-button_brand"
+                onclick={handleSectionChange}
+              >
+                <lightning-icon icon-name="utility:checkout" variant="bare" size="x-small"></lightning-icon>
+                &nbsp;&nbsp;Checkout ({selectedEvents.length})
+              </button>
+            </div>
+          </div>
+        </lightning-layout-item>
+        
+        <!-- Review Cart -->
+        <lightning-layout-item size="12" data-section="section" class="hidden" if:true={selectedEvents.length}>
+          <h1 class="heading1-title">Review</h1>
+          <c-wgi_dir_event-reg-review 
+            selected-events={selectedEvents} 
+            event-reg-info={eventRegInfo}
+            group={eventRegInfo.grp}
+            oneventschange={handleEventsChange}
+          >
+          </c-wgi_dir_event-reg-review>
+          <c-wgi_dir_event-reg-summary 
+            group_css={eventRegInfo.grp.css_class}
+            included-one-time-fee={includedOneTimeFee}
+            selected-events-price={selectedEventsPrice}
+            selected-plus-pass-price={selectedPlusPassPrice}
+            selected-donation-amount={selectedDonationAmount}
+            total-registration-price={totalRegistrationPrice}
+            ondonationchange={handleDonationChange}
+          >
+          </c-wgi_dir_event-reg-summary>
+        </lightning-layout-item>
+        
+        <!-- Checkout -->
+        <lightning-layout-item size="12" data-section="section" class="hidden">
+          <h1 class="heading1-title">Checkout</h1>
+          <c-wgi_dir_event-reg-checkout event-reg-info={eventRegInfo} test-mode={testMode} onreceivedtoken={handleReceivedToken} group-season-id={groupSeasonId}></c-wgi_dir_event-reg-checkout>          
+
+          <div style="float: right;">
+            <lightning-button variant="brand" label="Register" onclick={handleSubmit}></lightning-button>
+          </div>
+        </lightning-layout-item>
+      </template>
+
+    </template>
+  </lightning-layout>
+
+</template>

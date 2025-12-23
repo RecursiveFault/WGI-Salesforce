@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Circuit_Service_Area__c</fullName>
+    <inlineHelpText>Circuits service certain areas based on their location.  This information displays on the circuit webpages.</inlineHelpText>
+    <label>Circuit Service Area</label>
+    <length>1000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>LongTextArea</type>
+    <visibleLines>2</visibleLines>
+</CustomField>

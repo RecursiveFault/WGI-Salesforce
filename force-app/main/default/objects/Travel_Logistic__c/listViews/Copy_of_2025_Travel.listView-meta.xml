@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_2025_Travel</fullName>
+    <columns>NAME</columns>
+    <columns>Name__c</columns>
+    <columns>Show_Personnel__c</columns>
+    <columns>Airline__c</columns>
+    <columns>My_Flight_Departure_Date_Time__c</columns>
+    <columns>Departure_City__c</columns>
+    <columns>Flight_Arrival_Time__c</columns>
+    <columns>Arrival_City__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LAST_UPDATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>9/1/2024 1:00 AM</value>
+    </filters>
+    <label>2025 Travel 2</label>
+</ListView>

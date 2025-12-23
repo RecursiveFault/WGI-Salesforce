@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>New_Text_as_255</name>
+        <label>New Text as 255</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <assignmentItems>
+            <assignToReference>NewText</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Ticket_Comments_New__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_first_255</targetReference>
+        </connector>
+    </assignments>
+    <description>Moves first 255 chars into legacy field.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>the255ofNewText</name>
+        <dataType>String</dataType>
+        <expression>IF(LEN({!NewText})&gt;255, LEFT({!NewText}, 255), {!NewText})</expression>
+    </formulas>
+    <interviewLabel>First 255 of New Ticket Comments into Ticket Comments {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>First 255 of New Ticket Comments into Ticket Comments</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_first_255</name>
+        <label>Update first 255</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Ticket_Comments__c</field>
+            <value>
+                <elementReference>the255ofNewText</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>New_Text_as_255</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Ticket_Comments_New__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Event__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>NewText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

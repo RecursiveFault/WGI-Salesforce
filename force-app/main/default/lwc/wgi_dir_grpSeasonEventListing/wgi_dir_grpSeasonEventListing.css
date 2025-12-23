@@ -1,0 +1,52 @@
+@import 'c/wgi_dir_cssLibrary';
+
+.all-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.wgi-card-container {
+  min-width: 100%;
+  display: block;
+  padding: 12px;
+}
+
+.wgi-card {
+  height: 220px;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  border: 2px solid;
+  text-align: left;
+  align-self: center;
+  background-color: rgb(0, 0, 0, 0);
+}
+
+.body-text {
+  color: var(--text-color) !important;
+}
+
+@media screen and (min-width: 1000px) {
+  .wgi-card-container {
+    min-width: 50%;
+    max-width: 50%;
+  }
+  .wgi-card {
+    height: 220px;
+  }
+}
+
+span.color-guard > div.wgi-card {
+  color: var(--guard-color);
+  border-color: var(--guard-color);
+}
+span.percussion > div.wgi-card {
+  color: var(--percussion-color);
+  border-color: var(--percussion-color)
+}
+span.winds > div.wgi-card {
+  color: var(--winds-color);
+  border-color: var(--winds-color);
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Receipt_Template_Id__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>The Email Template Id of the email that should be sent when a director paid with a Credit Card.</inlineHelpText>
+    <label>Receipt Template Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

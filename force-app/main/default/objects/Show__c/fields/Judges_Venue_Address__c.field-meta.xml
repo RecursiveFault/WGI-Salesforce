@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Judges_Venue_Address__c</fullName>
+    <description>Pull in Venue Address for Judges Portal</description>
+    <externalId>false</externalId>
+    <formula>IF( NOT(ISBLANK(Venue__c)), 
+Venue__r.BillingStreet + BR() + 
+Venue__r.BillingCity + &apos;, &apos; + Venue__r.BillingState + &apos; &apos; + Venue__r.BillingPostalCode + BR() +
+Venue__r.BillingCountry,
+null)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Venue Address</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

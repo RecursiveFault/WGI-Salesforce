@@ -1,0 +1,58 @@
+<template>
+  <lightning-layout multiple-rows="true"> 
+    <template if:true={selectedEventsWithFlags} for:each={selectedEventsWithFlags} for:item="evt">
+      <div class="event-remove-container" key={evt.event_id} data-evtid={evt.event_id}>
+        <lightning-button-icon icon-name="utility:delete" size="x-small" data-evtid={evt.event_id} if:false={evt.event_required} onclick={handleRemoveEvent}></lightning-button-icon>
+      </div>
+      <div class={evt.event_css} key={evt.event_id} data-evtcard={evt.event_id} data-evtid={evt.event_id}>
+        <div class="event-details" data-evtid={evt.event_id}>
+          <p class="heading4-title" data-evtid={evt.event_id}>
+            <span class={group.css_class} data-evtid={evt.event_id}>{evt.event_name}</span>
+          </p>
+          <p data-evtid={evt.event_id}>
+            {evt.event_date_formatted} | {evt.event_location}
+          </p>
+          <p if:false={evt.event_capacity} data-evtid={evt.event_id}>
+            <i style="color: #EA0D1E;">Join Waitlist</i>
+          </p>
+        </div>
+        <div class="event-price" data-evtid={evt.event_id}>
+          Event Cost: 
+          <lightning-formatted-number 
+            value={evt.event_price} 
+            format-style="currency" 
+            currency-code="USD">
+          </lightning-formatted-number>
+          <br/><br/>
+          <template if:false={evt.isVirtual}>
+      
+            Add Plus Pass for 
+            <lightning-formatted-number 
+              value={evt.event_pluspass} 
+              format-style="currency" 
+              currency-code="USD">
+            </lightning-formatted-number>?<br/>
+
+            <div class="plus-pass" data-evtid={evt.event_id}>
+              <lightning-radio-group
+                name={evt.event_id}
+                label="Required Question"
+                options={plusPassOptions}
+                data-evtid={evt.event_id}
+                value={value}
+                variant="label-hidden"
+                type="radio"
+                onchange={handlePlusPass}
+                required>
+              </lightning-radio-group>
+              <strong>
+                <p><span class="asterisk">*</span>Required Question</p>
+              </strong>
+            </div>
+          </template>
+
+        </div>
+      </div>
+    </template>
+  </lightning-layout>
+</template>

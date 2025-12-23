@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hotel_Chain__c</fullName>
+    <label>Hotel Chain</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Accor</fullName>
+                <default>false</default>
+                <label>Accor</label>
+            </value>
+            <value>
+                <fullName>Best Western</fullName>
+                <default>false</default>
+                <label>Best Western</label>
+            </value>
+            <value>
+                <fullName>Carlson</fullName>
+                <default>false</default>
+                <label>Carlson</label>
+            </value>
+            <value>
+                <fullName>Choice</fullName>
+                <default>false</default>
+                <label>Choice</label>
+            </value>
+            <value>
+                <fullName>Hilton</fullName>
+                <default>false</default>
+                <label>Hilton</label>
+            </value>
+            <value>
+                <fullName>Hyatt</fullName>
+                <default>false</default>
+                <label>Hyatt</label>
+            </value>
+            <value>
+                <fullName>IHG</fullName>
+                <default>false</default>
+                <label>IHG</label>
+            </value>
+            <value>
+                <fullName>Marriott</fullName>
+                <default>false</default>
+                <label>Marriott</label>
+            </value>
+            <value>
+                <fullName>Starwood</fullName>
+                <default>false</default>
+                <label>Starwood</label>
+            </value>
+            <value>
+                <fullName>Wyndham</fullName>
+                <default>false</default>
+                <label>Wyndham</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

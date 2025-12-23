@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Missing_Show_Personnel</fullName>
+    <columns>NAME</columns>
+    <columns>Name__c</columns>
+    <columns>Arrival_City__c</columns>
+    <columns>Arrival_Date_Time__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Show_Personnel__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Missing Show Personnel</label>
+</ListView>

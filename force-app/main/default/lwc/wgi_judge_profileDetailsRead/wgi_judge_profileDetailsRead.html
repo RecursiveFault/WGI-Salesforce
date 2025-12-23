@@ -1,0 +1,97 @@
+<template>
+  <lightning-record-view-form object-api-name="Contact" record-id={contactId} if:false={editing}>
+            
+    <!-- Personal Information -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Contact Information</div>
+      
+      <!-- Name Fields -->
+      <div class="slds-size_1-of-1">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Name"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Birthdate"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Gender__c"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Pronouns__c"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Race__c"></lightning-output-field>
+      </div>
+    </div>
+    
+    <!-- Address -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Address</div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="MailingAddress"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="OtherAddress"></lightning-output-field>
+      </div>
+    </div>
+    
+    <!-- Contact Information -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Phone & Email</div>
+      <div class="slds-size_1-of-2">
+        
+        <lightning-output-field class="field" variant="label-stacked" field-name="npe01__PreferredPhone__c"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="MobilePhone"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="HomePhone"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="npe01__WorkPhone__c"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="npe01__HomeEmail__c"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="npe01__WorkEmail__c"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="npe01__AlternateEmail__c"></lightning-output-field>
+      </div>
+    </div>
+    
+    <!-- Emergency Contact -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Emergency Contact</div>
+      <div class="slds-size_1-of-1">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Emergency_Contact_Name__c"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-1">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Emergency_Contact_Phone_Number__c"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-1">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Emergency_Contact_Relationship__c"></lightning-output-field>
+      </div>
+    </div>
+
+    <!-- Judge Information -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Judge Information</div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Judge_Colorguard__c"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="Judge_Percussion__c"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="Judge_Winds__c"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Circuit_Colorguard__c"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="Circuit_Percussion__c"></lightning-output-field>
+        <lightning-output-field class="field" variant="label-stacked" field-name="Circuit_Winds__c"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-1">
+        <lightning-output-field class="field" variant="label-stacked" field-name="Judge_Training_Level__c"></lightning-output-field>
+      </div>
+      <div class="slds-size_1-of-1">
+        <lightning-output-field class="field" variant="label-stacked" field-name="c_Judge_BioEntry__c"></lightning-output-field>
+      </div>
+    </div>
+
+    <!-- Travel Information -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Travel Information</div>
+      <div class="slds-size_1-of-1">
+        <lightning-output-field class="field" variant="label-stacked" field-name="TSA_Precheck_Number__c"></lightning-output-field>
+      </div>
+    </div>
+  </lightning-record-view-form>
+</template>

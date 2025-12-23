@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Division_Class__c</fullName>
+    <label>Division Class</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Division_Type__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Exhibition</fullName>
+                <default>false</default>
+                <label>Exhibition</label>
+            </value>
+            <value>
+                <fullName>Independent A</fullName>
+                <default>false</default>
+                <label>Independent A</label>
+            </value>
+            <value>
+                <fullName>Independent Open</fullName>
+                <default>false</default>
+                <label>Independent Open</label>
+            </value>
+            <value>
+                <fullName>Independent Regional A</fullName>
+                <default>false</default>
+                <label>Independent Regional A</label>
+            </value>
+            <value>
+                <fullName>Independent World</fullName>
+                <default>false</default>
+                <label>Independent World</label>
+            </value>
+            <value>
+                <fullName>Scholastic A</fullName>
+                <default>false</default>
+                <label>Scholastic A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Open</fullName>
+                <default>false</default>
+                <label>Scholastic Open</label>
+            </value>
+            <value>
+                <fullName>Scholastic Regional A</fullName>
+                <default>false</default>
+                <label>Scholastic Regional A</label>
+            </value>
+            <value>
+                <fullName>Scholastic World</fullName>
+                <default>false</default>
+                <label>Scholastic World</label>
+            </value>
+            <value>
+                <fullName>Independent Marching A</fullName>
+                <default>false</default>
+                <label>Independent Marching A</label>
+            </value>
+            <value>
+                <fullName>Independent Marching Open</fullName>
+                <default>false</default>
+                <label>Independent Marching Open</label>
+            </value>
+            <value>
+                <fullName>Independent Marching World</fullName>
+                <default>false</default>
+                <label>Independent Marching World</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching A</fullName>
+                <default>false</default>
+                <label>Scholastic Marching A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching Open</fullName>
+                <default>false</default>
+                <label>Scholastic Marching Open</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching World</fullName>
+                <default>false</default>
+                <label>Scholastic Marching World</label>
+            </value>
+            <value>
+                <fullName>Independent A Winds</fullName>
+                <default>false</default>
+                <label>Independent A Winds</label>
+            </value>
+            <value>
+                <fullName>Independent Open Winds</fullName>
+                <default>false</default>
+                <label>Independent Open Winds</label>
+            </value>
+            <value>
+                <fullName>Independent World Winds</fullName>
+                <default>false</default>
+                <label>Independent World Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic A Winds</fullName>
+                <default>false</default>
+                <label>Scholastic A Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic Open Winds</fullName>
+                <default>false</default>
+                <label>Scholastic Open Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic World Winds</fullName>
+                <default>false</default>
+                <label>Scholastic World Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic Concert A</fullName>
+                <default>false</default>
+                <label>Scholastic Concert A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Concert Open</fullName>
+                <default>false</default>
+                <label>Scholastic Concert Open</label>
+            </value>
+            <value>
+                <fullName>Scholastic Concert World</fullName>
+                <default>false</default>
+                <label>Scholastic Concert World</label>
+            </value>
+            <value>
+                <fullName>Junior</fullName>
+                <default>false</default>
+                <label>Junior</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching Junior</fullName>
+                <default>false</default>
+                <label>Scholastic Marching Junior</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching Regional A</fullName>
+                <default>false</default>
+                <label>Scholastic Marching Regional A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Concert Regional A</fullName>
+                <default>false</default>
+                <label>Scholastic Concert Regional A</label>
+            </value>
+            <value>
+                <fullName>Independent Marching Regional A</fullName>
+                <default>false</default>
+                <label>Independent Marching Regional A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Junior Winds</fullName>
+                <default>false</default>
+                <label>Scholastic Junior Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic Regional A Winds</fullName>
+                <default>false</default>
+                <label>Scholastic Regional A Winds</label>
+            </value>
+            <value>
+                <fullName>Concert Regional A Winds</fullName>
+                <default>false</default>
+                <label>Concert Regional A Winds</label>
+            </value>
+            <value>
+                <fullName>Concert A Winds</fullName>
+                <default>false</default>
+                <label>Concert A Winds</label>
+            </value>
+            <value>
+                <fullName>Concert Open Winds</fullName>
+                <default>false</default>
+                <label>Concert Open Winds</label>
+            </value>
+            <value>
+                <fullName>Concert World Winds</fullName>
+                <default>false</default>
+                <label>Concert World Winds</label>
+            </value>
+            <value>
+                <fullName>Independent Regional A Winds</fullName>
+                <default>false</default>
+                <label>Independent Regional A Winds</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Independent A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Independent Open</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Independent Regional A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Independent World</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Scholastic A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Scholastic Open</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Scholastic Regional A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Scholastic World</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Color Guard</controllingFieldValue>
+            <valueName>Junior</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Exhibition</controllingFieldValue>
+            <valueName>Exhibition</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Independent Marching A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Independent Marching Open</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Independent Marching World</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Marching A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Marching Open</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Marching World</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Concert A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Concert Open</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Concert World</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Marching Junior</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Marching Regional A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Scholastic Concert Regional A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Percussion</controllingFieldValue>
+            <valueName>Independent Marching Regional A</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Independent A Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Independent Open Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Independent World Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Scholastic A Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Scholastic Open Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Scholastic World Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Scholastic Junior Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Scholastic Regional A Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Concert Regional A Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Concert A Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Concert Open Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Concert World Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Winds</controllingFieldValue>
+            <valueName>Independent Regional A Winds</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

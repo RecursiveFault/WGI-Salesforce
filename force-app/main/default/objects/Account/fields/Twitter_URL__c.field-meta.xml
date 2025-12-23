@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Twitter_URL__c</fullName>
+    <description>This field should only contain the path of the URL.</description>
+    <inlineHelpText>Only include the path portion of the Twitter URL, e.g. In https://www.twitter.com/Example, Example is the path of the URL.</inlineHelpText>
+    <label>Twitter URL</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Url</type>
+</CustomField>

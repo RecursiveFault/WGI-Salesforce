@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>a_venue_floor_folding_url__c</fullName>
+    <inlineHelpText>Publicly displayed link to Floor Folding Map</inlineHelpText>
+    <label>Floor Folding Map URL</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Url</type>
+</CustomField>

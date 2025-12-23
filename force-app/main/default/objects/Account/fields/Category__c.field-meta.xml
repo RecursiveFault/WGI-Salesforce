@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <label>Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Advertiser</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Advertiser</label>
+            </value>
+            <value>
+                <fullName>Advertisers</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Advertisers</label>
+            </value>
+            <value>
+                <fullName>Circuit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Circuit</label>
+            </value>
+            <value>
+                <fullName>Color Guard</fullName>
+                <default>false</default>
+                <label>Color Guard</label>
+            </value>
+            <value>
+                <fullName>International Circuit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>International Circuit</label>
+            </value>
+            <value>
+                <fullName>Judges Association</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Judges Association</label>
+            </value>
+            <value>
+                <fullName>Marketing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Marketing</label>
+            </value>
+            <value>
+                <fullName>Marketing Vendor</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Marketing Vendor</label>
+            </value>
+            <value>
+                <fullName>Percussion</fullName>
+                <default>false</default>
+                <label>Percussion</label>
+            </value>
+            <value>
+                <fullName>Vendor</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Vendor</label>
+            </value>
+            <value>
+                <fullName>Winds</fullName>
+                <default>false</default>
+                <label>Winds</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

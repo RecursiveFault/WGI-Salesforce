@@ -1,0 +1,17 @@
+<template>
+  <lightning-layout multiple-rows="true">
+    <lightning-layout-item size="12" class="slds-p-around_xx-small">
+      <lightning-input type="email" name="email" required label="Email" field-level-help={emailHelpText}> </lightning-input>
+    </lightning-layout-item>
+    
+    <lightning-layout-item size="12" class="slds-p-around_xx-small">
+      <button
+        class="slds-button slds-button_stretch slds-button_brand"
+        style="margin: 10px 0 !important;"
+        onclick={handleSubmit}
+      >
+        Find Username
+      </button>
+    </lightning-layout-item>
+  </lightning-layout>
+</template>

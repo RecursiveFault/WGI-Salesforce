@@ -1,0 +1,86 @@
+<template>
+  <lightning-record-edit-form 
+  object-api-name="Contact" 
+  onsubmit={handleSubmit}
+  onsuccess={handleSuccess}
+  onerror={handleError}
+  record-id={contactId} 
+  >
+    <lightning-spinner if:true={saving}></lightning-spinner>
+    <lightning-messages></lightning-messages>
+
+    <!-- Buttons -->
+    <div style="text-align: center; width: 100%; padding-top: 20px;">
+      <lightning-button label="Cancel" variant="neutral" onclick={handleCancel}></lightning-button>
+      <lightning-button label="Save" variant="brand-outline" type="submit"></lightning-button>
+    </div>
+    
+    <!-- Personal Information -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Contact Information</div>
+      
+      <!-- Name Fields -->
+      <div class="slds-size_1-of-1">
+        <lightning-input-field class="field" variant="label-stacked" field-name="Name"></lightning-input-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-input-field class="field" variant="label-stacked" field-name="Birthdate"></lightning-input-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-input-field class="field" variant="label-stacked" field-name="Gender__c"></lightning-input-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-input-field class="field" variant="label-stacked" field-name="Pronouns__c"></lightning-input-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <lightning-input-field class="field" variant="label-stacked" field-name="Race__c"></lightning-input-field>
+      </div>
+    </div>
+    
+    <!-- Address -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Address</div>
+      <div class="slds-size_1-of-1">
+        <lightning-input-field class="field" variant="label-stacked" field-name="MailingAddress"></lightning-input-field>
+      </div>
+    </div>
+    
+    <!-- Contact Information -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Phone & Email</div>
+      <div class="slds-size_1-of-2">
+        <lightning-input-field class="field" variant="label-stacked" field-name="npe01__PreferredPhone__c"></lightning-input-field>
+        <lightning-input-field class="field" variant="label-stacked" field-name="MobilePhone"></lightning-input-field>
+        <lightning-input-field class="field" variant="label-stacked" field-name="HomePhone"></lightning-input-field>
+        <lightning-input-field class="field" variant="label-stacked" field-name="npe01__WorkPhone__c"></lightning-input-field>
+      </div>
+      <div class="slds-size_1-of-2">
+        <!-- <lightning-input-field class="field" variant="label-stacked" field-name="npe01__Preferred_Email__c"></lightning-input-field> -->
+        <lightning-input-field class="field" variant="label-stacked" field-name="npe01__HomeEmail__c"></lightning-input-field>
+        <!-- <lightning-input-field class="field" variant="label-stacked" field-name="npe01__WorkEmail__c"></lightning-input-field> -->
+        <lightning-input-field class="field" variant="label-stacked" field-name="npe01__AlternateEmail__c"></lightning-input-field>
+      </div>
+    </div>
+    
+    <!-- Emergency Contact -->
+    <div class="slds-grid slds-wrap">
+      <div class="heading4-title form-heading slds-size_1-of-1">Emergency Contact</div>
+      <div class="slds-size_1-of-1">
+        <lightning-input-field class="field" variant="label-stacked" field-name="Emergency_Contact_Name__c"></lightning-input-field>
+      </div>
+      <div class="slds-size_1-of-1">
+        <lightning-input-field class="field" variant="label-stacked" field-name="Emergency_Contact_Phone_Number__c"></lightning-input-field>
+      </div>
+      <div class="slds-size_1-of-1">
+        <lightning-input-field class="field" variant="label-stacked" field-name="Emergency_Contact_Relationship__c"></lightning-input-field>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div style="text-align: center; width: 100%; padding-top: 20px;">
+      <lightning-button label="Cancel" variant="neutral" onclick={handleCancel}></lightning-button>
+      <lightning-button label="Save" variant="brand-outline" type="submit"></lightning-button>
+    </div>
+  </lightning-record-edit-form>
+  
+</template>

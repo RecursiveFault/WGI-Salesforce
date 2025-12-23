@@ -1,0 +1,387 @@
+<template>
+  <lightning-spinner if:true={isSaving}></lightning-spinner>
+          
+  <!-- Personal Information -->
+  <div class="slds-grid slds-wrap">
+    <div class="heading4-title form-heading slds-size_1-of-1">Group Information</div>
+    
+    <!-- Name Fields -->
+    <div class="slds-size_1-of-2">
+      <lightning-input 
+        read-only
+        class="field" 
+        variant="label-stacked" 
+        placeholder="Name" 
+        label="Group Name" 
+        value={groupSeason.group_name}>
+      </lightning-input>
+    </div>
+    <div class="slds-size_1-of-2">
+      <lightning-input 
+        read-only
+        class="field" 
+        variant="label-stacked" 
+        placeholder="Type" 
+        label="Division Type" 
+        value={groupSeason.group_division}>
+      </lightning-input>
+    </div>
+    <div class="slds-size_1-of-2">
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="Organization Name" 
+        label="Sponsoring Organization Name" 
+        value={groupSeason.sponsors}
+        data-parent="group_season"
+        data-field="sponsors">
+      </lightning-input>
+    </div>
+    <div class="slds-size_1-of-2">
+      <lightning-input 
+        read-only
+        class="field" 
+        variant="label-stacked" 
+        placeholder="Class" 
+        label="Division Class" 
+        value={groupSeason.group_class}>
+      </lightning-input>
+    </div>
+  </div>
+  
+  <!-- Circuits -->
+  <div class="slds-grid slds-wrap">
+    <div class="heading4-title form-heading slds-size_1-of-1">Circuits</div>
+    <div class="slds-size_1-of-1">
+      <lightning-combobox
+        name="circuit_1"
+        label="Circuit 1"
+        placeholder=""
+        value={groupSeason.circuit_1.circuit_id}
+        options={groupSeason.circuits}
+        onchange={handleCircuitChange}
+        data-parent="circuit_1"
+        data-field="circuit_id"
+      ></lightning-combobox>
+      <lightning-combobox
+        name="circuit_2"
+        label="Circuit 2"
+        placeholder=""
+        value={groupSeason.circuit_2.circuit_id}
+        options={groupSeason.circuits}
+        onchange={handleCircuitChange}
+        data-parent="circuit_2"
+        data-field="circuit_id"
+      ></lightning-combobox>
+      <lightning-combobox
+        name="circuit_3"
+        label="Circuit 3"
+        placeholder=""
+        value={groupSeason.circuit_3.circuit_id}
+        options={groupSeason.circuits}
+        onchange={handleCircuitChange}
+        data-parent="circuit_3"
+        data-field="circuit_id"
+      ></lightning-combobox>
+    </div>
+  </div>
+  
+  <!-- Social Media -->
+  <div class="slds-grid slds-wrap">
+    <div class="heading4-title form-heading slds-size_1-of-1">Social Media</div>
+    <div class="slds-size_1-of-2">
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="facebook.com/PageName" 
+        label="Facebook" 
+        value={groupSeason.group_facebook_url}
+        data-parent="group_season"
+        data-field="group_facebook_url">
+      </lightning-input>
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="x.com/@username OR x.com/username" 
+        label="X (Twitter)" 
+        value={groupSeason.group_twitter_url}
+        data-parent="group_season"
+        data-field="group_twitter_url">
+      </lightning-input>
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="https://www.mywebsite.com/" 
+        label="Website" 
+        value={groupSeason.group_website}
+        data-parent="group_season"
+        data-field="group_website">
+      </lightning-input>
+    </div>
+    <div class="slds-size_1-of-2">
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="instagram.com/username" 
+        label="Instagram" 
+        value={groupSeason.group_instagram_url}
+        data-parent="group_season"
+        data-field="group_instagram_url">
+      </lightning-input>
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="snapchat.com/add/username" 
+        label="Snapchat" 
+        value={groupSeason.group_snapchat}
+        data-parent="group_season"
+        data-field="group_snapchat">
+      </lightning-input>
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="tiktok.com/@username" 
+        label="TikTok" 
+        value={groupSeason.group_tiktok_profile}
+        data-parent="group_season"
+        data-field="group_tiktok_profile">
+      </lightning-input>
+    </div>
+  </div>
+  
+  <!-- Primary, Secondary, and Financial Contacts -->
+  <div class="slds-grid slds-wrap">
+    <div class="heading4-title form-heading slds-size_1-of-1">Contact Information</div>
+    <div class="slds-size_1-of-3">
+      <!-- <lightning-input 
+        type="checkbox"
+        field-level-help="If checked, a new contact will be entered into the system. Leave the box is unchecked to update the record that we already have on file. For example, if the current Primary Contact is Jonathan and he would like to update his name to John, do not check this box. However, if Jonathan is no longer the Primary Contact and is being replaced by Robert then, you should check this checkbox."
+        class="field" 
+        label="Is New Primary Contact?" 
+        data-parent="primary_contact"
+        data-field="different_person">
+      </lightning-input>
+      <br/> -->
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="First" 
+        label="Primary Contact First Name" 
+        value={groupSeason.primary_contact.first_name}
+        data-parent="primary_contact"
+        data-field="first_name">
+      </lightning-input>
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="Last" 
+        label="Primary Contact Last Name" 
+        value={groupSeason.primary_contact.last_name}
+        data-parent="primary_contact"
+        data-field="last_name">
+      </lightning-input>
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="contact@example.com" 
+        label="Primary Contact Email" 
+        value={groupSeason.primary_contact.email}
+        data-parent="primary_contact"
+        data-field="email">
+      </lightning-input>
+    </div>
+    
+    <div class="slds-size_1-of-3">
+      <!-- <lightning-input 
+        type="checkbox"
+        field-level-help="If checked, a new contact will be entered into the system. Leave the box is unchecked to update the record that we already have on file. For example, if the current Secondary Contact is Rebecca and she would like to update her email address, do not check this box. However, if Rebecca is no longer the Secondary Contact and is being replaced by Jennifer then, you should check this checkbox."
+        class="field" 
+        label="Is New Secondary Contact?" 
+        data-parent="secondary_contact"
+        data-field="different_person">
+      </lightning-input>
+      <br/> -->
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="First" 
+        label="Secondary Contact First Name" 
+        value={groupSeason.secondary_contact.first_name}
+        data-parent="secondary_contact"
+        data-field="first_name">
+      </lightning-input>
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="Last" 
+        label="Secondary Contact Last Name" 
+        value={groupSeason.secondary_contact.last_name}
+        data-parent="secondary_contact"
+        data-field="last_name">
+      </lightning-input>
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="contact@example.com" 
+        label="Secondary Contact Email" 
+        value={groupSeason.secondary_contact.email}
+        data-parent="secondary_contact"
+        data-field="email">
+      </lightning-input>
+    </div>
+    
+    <div class="slds-size_1-of-3">
+      <!-- <lightning-input 
+        type="checkbox"
+        field-level-help="If checked, a new contact will be entered into the system. Leave the box is unchecked to update the record that we already have on file. For example, if the current Financial Contact is Logan and they would like to update their last name, do not check this box. However, if Logan is no longer the Financial Contact and is being replaced by Kelly then, you should check this checkbox."
+        class="field" 
+        label="Is New Financial Contact?" 
+        data-parent="financial_contact"
+        data-field="different_person">
+      </lightning-input>
+      <br/> -->
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="First" 
+        label="Financial Contact First Name" 
+        value={groupSeason.financial_contact.first_name}
+        data-parent="financial_contact"
+        data-field="first_name">
+      </lightning-input>
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="Last" 
+        label="Financial Contact Last Name" 
+        value={groupSeason.financial_contact.last_name}
+        data-parent="financial_contact"
+        data-field="last_name">
+      </lightning-input>
+      <lightning-input 
+        readonly
+        class="field" 
+        variant="label-stacked" 
+        placeholder="contact@example.com" 
+        label="Financial Contact Email" 
+        value={groupSeason.financial_contact.email}
+        data-parent="financial_contact"
+        data-field="email">
+      </lightning-input>
+    </div>
+  </div>
+
+  <div class="slds-grid slds-wrap">
+    <div class="heading4-title form-heading slds-size_1-of-1">Band Director</div>
+    <div class="slds-size_1-of-2">
+      <lightning-input 
+      class="field" 
+      variant="label-stacked" 
+      placeholder="Full" 
+      label="Band Director Full Name" 
+      value={groupSeason.group_band_director_name}
+      data-parent="group_season"
+      data-field="group_band_director_name">
+      </lightning-input>
+    </div>
+    <div class="slds-size_1-of-2">
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="band.director@example.com" 
+        label="Band Director Email" 
+        value={groupSeason.group_band_director_email}
+        data-parent="group_season"
+        data-field="group_band_director_email">
+      </lightning-input>
+    </div>
+  </div>
+
+
+  <!-- Show Release -->
+  <div class="slds-grid slds-wrap">
+    <div class="heading4-title form-heading slds-size_1-of-1">Season Press Release</div>
+    <div class="slds-size_1-of-1" style="padding-bottom: 10px;">
+      To enter your Season Press Release text, do so here. To upload a photo to go with your press release, use the requirements button on the right-hand side of this page.<br> 
+      The submission will be reviewed and only be used for display on WGI.org. <b>LIMIT 600 Characters.</b>
+    </div>
+    <div class="slds-size_1-of-1">
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="Enter a description here for your Season Press Release to display on WGI.org!" 
+        label="Season Press Release Description" 
+        value={groupSeason.show_release_desc}
+        data-parent="group_season"
+        data-field="show_release_desc">
+      </lightning-input>
+    </div>
+  </div>
+
+  <!-- Hidden Fields Section -->
+  <div style="display:none; visibility: hidden;">
+    <lightning-input 
+      value={groupSeason.group_id}
+      data-parent="group_season"
+      data-field="group_id">
+    </lightning-input>
+    <lightning-input 
+      value={groupSeason.group_season_id}
+      data-parent="group_season"
+      data-field="group_season_id">
+    </lightning-input>
+    <lightning-input 
+      value={groupSeason.season_id}
+      data-parent="group_season"
+      data-field="season_id">
+    </lightning-input>
+    <lightning-input 
+      value={groupSeason.primary_contact.contact_id}
+      data-parent="primary_contact"
+      data-field="contact_id">
+    </lightning-input>
+    <lightning-input 
+      value={groupSeason.secondary_contact.contact_id}
+      data-parent="secondary_contact"
+      data-field="contact_id">
+    </lightning-input>
+    <lightning-input 
+      value={groupSeason.financial_contact.contact_id}
+      data-parent="financial_contact"
+      data-field="contact_id">
+    </lightning-input>
+    <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="(###) ###-####" 
+        label="Event Cell Phone #1" 
+        value={groupSeason.event_cell_1}
+        onchange={handlePhoneChange}
+        data-parent="group_season"
+        data-field="event_cell_1">
+      </lightning-input>
+      <lightning-input 
+        class="field" 
+        variant="label-stacked" 
+        placeholder="(###) ###-####" 
+        label="Event Cell Phone #2" 
+        value={groupSeason.event_cell_2}
+        onchange={handlePhoneChange}
+        data-parent="group_season"
+        data-field="event_cell_2">
+      </lightning-input>
+  </div>
+
+  <div style="text-align: center; padding-top: 15px;">
+    <lightning-button variant="brand-outline" label="Update Group Info" onclick={handleSave}></lightning-button>
+  </div>
+
+</template>

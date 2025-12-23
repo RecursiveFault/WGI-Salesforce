@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Public_Group_Name__c</fullName>
+    <description>Uses a formula to determine the Public Group. Text returned is the API Name for the Public Group and is used in automation</description>
+    <externalId>false</externalId>
+    <formula>CASE(
+    TEXT(Library_Type__c) &amp; &quot;:&quot; &amp; TEXT(Library_Subtype__c),
+    &quot;Director:Color Guard&quot;, &quot;Directors_Color_Guard&quot;,
+    &quot;Director:Winds&quot;, &quot;Directors_Winds&quot;,
+    &quot;Director:Percussion&quot;, &quot;Directors_Percussion&quot;,
+    &quot;Judge:Color Guard&quot;, &quot;Judges_Color_Guard&quot;,
+    &quot;Judge:Winds&quot;, &quot;Judges_Winds&quot;,
+    &quot;Judge:Percussion&quot;, &quot;Judges_Percussion&quot;,
+    &quot;Staff:Tabulator&quot;, &quot;Staff_Tabulator&quot;, 
+    &quot;Staff:Contest Administrator&quot;, &quot;Staff_Contest_Admin&quot;, 
+    &quot;Staff:Announcer&quot;, &quot;Staff_Announcer&quot;, 
+    &quot;Staff:WC Contractor&quot;, &quot;Staff_WC_Contractor&quot;, 
+    &quot;Staff:WC Media Team&quot;, &quot;Staff_WC_Media_Team&quot;,
+    &quot;Staff:Regional Social&quot;, &quot;Staff_Regional_Social&quot;,
+    &quot;Unknown&quot; /* Default value if no match */
+)</formula>
+    <inlineHelpText>API Name for the Public Group</inlineHelpText>
+    <label>Public Group Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

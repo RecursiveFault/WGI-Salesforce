@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>gs_Former_Class__c</fullName>
+    <description>This is to denote former class of Group Season</description>
+    <inlineHelpText>This is to denote the former class of a Group Season that has changed Class during the season. Fill in Class Change Notes field for details.</inlineHelpText>
+    <label>Former Class</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Exhibition</fullName>
+                <default>false</default>
+                <label>Exhibition</label>
+            </value>
+            <value>
+                <fullName>Independent A</fullName>
+                <default>false</default>
+                <label>Independent A</label>
+            </value>
+            <value>
+                <fullName>Independent Open</fullName>
+                <default>false</default>
+                <label>Independent Open</label>
+            </value>
+            <value>
+                <fullName>Independent Regional A</fullName>
+                <default>false</default>
+                <label>Independent Regional A</label>
+            </value>
+            <value>
+                <fullName>Independent World</fullName>
+                <default>false</default>
+                <label>Independent World</label>
+            </value>
+            <value>
+                <fullName>Scholastic A</fullName>
+                <default>false</default>
+                <label>Scholastic A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Open</fullName>
+                <default>false</default>
+                <label>Scholastic Open</label>
+            </value>
+            <value>
+                <fullName>Scholastic Regional A</fullName>
+                <default>false</default>
+                <label>Scholastic Regional A</label>
+            </value>
+            <value>
+                <fullName>Scholastic World</fullName>
+                <default>false</default>
+                <label>Scholastic World</label>
+            </value>
+            <value>
+                <fullName>Independent Marching A</fullName>
+                <default>false</default>
+                <label>Independent Marching A</label>
+            </value>
+            <value>
+                <fullName>Independent Marching Open</fullName>
+                <default>false</default>
+                <label>Independent Marching Open</label>
+            </value>
+            <value>
+                <fullName>Independent Marching World</fullName>
+                <default>false</default>
+                <label>Independent Marching World</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching A</fullName>
+                <default>false</default>
+                <label>Scholastic Marching A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching Open</fullName>
+                <default>false</default>
+                <label>Scholastic Marching Open</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching World</fullName>
+                <default>false</default>
+                <label>Scholastic Marching World</label>
+            </value>
+            <value>
+                <fullName>Independent A Winds</fullName>
+                <default>false</default>
+                <label>Independent A Winds</label>
+            </value>
+            <value>
+                <fullName>Independent Open Winds</fullName>
+                <default>false</default>
+                <label>Independent Open Winds</label>
+            </value>
+            <value>
+                <fullName>Independent World Winds</fullName>
+                <default>false</default>
+                <label>Independent World Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic A Winds</fullName>
+                <default>false</default>
+                <label>Scholastic A Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic Open Winds</fullName>
+                <default>false</default>
+                <label>Scholastic Open Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic World Winds</fullName>
+                <default>false</default>
+                <label>Scholastic World Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic Concert A</fullName>
+                <default>false</default>
+                <label>Scholastic Concert A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Concert World</fullName>
+                <default>false</default>
+                <label>Scholastic Concert World</label>
+            </value>
+            <value>
+                <fullName>Scholastic Concert Open</fullName>
+                <default>false</default>
+                <label>Scholastic Concert Open</label>
+            </value>
+            <value>
+                <fullName>Junior</fullName>
+                <default>false</default>
+                <label>Junior</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching Junior</fullName>
+                <default>false</default>
+                <label>Scholastic Marching Junior</label>
+            </value>
+            <value>
+                <fullName>Scholastic Marching Regional A</fullName>
+                <default>false</default>
+                <label>Scholastic Marching Regional A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Concert Regional A</fullName>
+                <default>false</default>
+                <label>Scholastic Concert Regional A</label>
+            </value>
+            <value>
+                <fullName>Independent Marching Regional A</fullName>
+                <default>false</default>
+                <label>Independent Marching Regional A</label>
+            </value>
+            <value>
+                <fullName>Scholastic Junior Winds</fullName>
+                <default>false</default>
+                <label>Scholastic Junior Winds</label>
+            </value>
+            <value>
+                <fullName>Scholastic Regional A Winds</fullName>
+                <default>false</default>
+                <label>Scholastic Regional A Winds</label>
+            </value>
+            <value>
+                <fullName>Concert Regional A Winds</fullName>
+                <default>false</default>
+                <label>Concert Regional A Winds</label>
+            </value>
+            <value>
+                <fullName>Concert A Winds</fullName>
+                <default>false</default>
+                <label>Concert A Winds</label>
+            </value>
+            <value>
+                <fullName>Concert Open Winds</fullName>
+                <default>false</default>
+                <label>Concert Open Winds</label>
+            </value>
+            <value>
+                <fullName>Concert World Winds</fullName>
+                <default>false</default>
+                <label>Concert World Winds</label>
+            </value>
+            <value>
+                <fullName>Independent Regional A Winds</fullName>
+                <default>false</default>
+                <label>Independent Regional A Winds</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

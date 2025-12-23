@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Circuits__c</fullName>
+    <inlineHelpText>This field is set via automation and will include all circuits the group is currently competing in. To add additional circuits create a new Account Relationship using the &quot;Add Circuit&quot; button in the upper right.</inlineHelpText>
+    <label>Circuits</label>
+    <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

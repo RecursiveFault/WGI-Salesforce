@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DocuSign_URL_Needed</fullName>
+    <active>true</active>
+    <description>When a DocuSign action is selected the DocuSign URL field cannot be null.</description>
+    <errorConditionFormula>AND(
+ OR(
+  ISPICKVAL(Action__c, &apos;DocuSign (Contract)&apos;),
+  ISPICKVAL(Action__c, &apos;DocuSign (Share Link)&apos;)
+ ),
+ ISBLANK(DocuSign_Powerform_URL__c)
+)</errorConditionFormula>
+    <errorDisplayField>DocuSign_Powerform_URL__c</errorDisplayField>
+    <errorMessage>DocuSign Powerform URL is required when a DocuSign action has been selected.</errorMessage>
+</ValidationRule>

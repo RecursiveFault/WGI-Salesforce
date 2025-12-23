@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>c_judge_photo__c</fullName>
+    <description>URL to Judge&apos;s photo, cropped and styled</description>
+    <inlineHelpText>URL to Judge&apos;s photo, cropped and styled</inlineHelpText>
+    <label>Judge Profile Photo URL</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Url</type>
+</CustomField>

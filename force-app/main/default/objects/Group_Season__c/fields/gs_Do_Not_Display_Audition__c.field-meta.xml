@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>gs_Do_Not_Display_Audition__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>True = Do not display
+Unchecked = Display</description>
+    <inlineHelpText>Check this to hide this group&apos;s independent audition info (Do not change for old Group Seasons!)</inlineHelpText>
+    <label>Do Not Display Audition - Outdated</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

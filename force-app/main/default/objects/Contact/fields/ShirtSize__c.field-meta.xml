@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ShirtSize__c</fullName>
+    <description>This field allows users to indicate their shirt size in the staff portal. (Case WGI-00000020)</description>
+    <inlineHelpText>Please indicate size for WGI polo shirt.</inlineHelpText>
+    <label>WGI Polo Shirt Size</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>XS</fullName>
+                <default>false</default>
+                <label>XS</label>
+            </value>
+            <value>
+                <fullName>S</fullName>
+                <default>false</default>
+                <label>S</label>
+            </value>
+            <value>
+                <fullName>M</fullName>
+                <default>false</default>
+                <label>M</label>
+            </value>
+            <value>
+                <fullName>L</fullName>
+                <default>false</default>
+                <label>L</label>
+            </value>
+            <value>
+                <fullName>XL</fullName>
+                <default>false</default>
+                <label>XL</label>
+            </value>
+            <value>
+                <fullName>XXL</fullName>
+                <default>false</default>
+                <label>XXL</label>
+            </value>
+            <value>
+                <fullName>3X</fullName>
+                <default>false</default>
+                <label>3X</label>
+            </value>
+            <value>
+                <fullName>4X</fullName>
+                <default>false</default>
+                <label>4X</label>
+            </value>
+            <value>
+                <fullName>5X</fullName>
+                <default>false</default>
+                <label>5X</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

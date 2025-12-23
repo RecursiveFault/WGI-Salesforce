@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Backend_Standings_Adjusted_Score__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF ( Backend_Score_Week__c == 1, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_1_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 2, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_2_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 3, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_3_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 3, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_3_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 4, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_4_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 5, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_5_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 6, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_6_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 7, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_7_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 8, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_8_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 9, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_9_Add_Value__c ), 
+IF ( Backend_Score_Week__c == 10, ( Backend_Calc_Best_Score__c +  Season__r.Standings_Week_10_Add_Value__c ), 
+IF ( Backend_Score_Week__c == -99, ( -99 ), 
+-999
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Backend Standings Adjusted Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>3</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

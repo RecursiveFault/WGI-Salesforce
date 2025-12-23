@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>Store the settings for the event registration page in the Directors Portal.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Event Registration Settings</label>
+    <visibility>Public</visibility>
+</CustomObject>

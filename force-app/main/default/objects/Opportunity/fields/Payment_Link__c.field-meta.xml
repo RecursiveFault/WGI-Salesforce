@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Link__c</fullName>
+    <description>Payment Link from Quickbooks. Used to display the URL in the Director&apos;s Portal in the event they would like to pay with a credit card after selecting &quot;Purchase Order/Check&quot; as original payment method.</description>
+    <inlineHelpText>Payment Link from Quickbooks. Used to display the URL in the Director&apos;s Portal in the event they would like to pay with a credit card after selecting &quot;Purchase Order/Check&quot; as original payment method.</inlineHelpText>
+    <label>Payment Link</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

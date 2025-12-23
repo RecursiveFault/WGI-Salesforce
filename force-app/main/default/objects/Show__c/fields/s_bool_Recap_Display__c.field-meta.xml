@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>s_bool_Recap_Display__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Check this box to display the entered Recap URL on WGI.org! Please ensure the field is filled out and correct. The URL will go live as soon as this record is saved with this checked.</description>
+    <inlineHelpText>Check this box to display the entered Recap URL on WGI.org! Please ensure the field is filled out and correct. The URL will go live as soon as this record is saved with this checked.</inlineHelpText>
+    <label>Display This Recap?</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

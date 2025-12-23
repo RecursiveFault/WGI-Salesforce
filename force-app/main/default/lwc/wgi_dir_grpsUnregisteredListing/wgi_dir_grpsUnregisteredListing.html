@@ -1,0 +1,216 @@
+<template>
+  <lightning-spinner if:true={isLoading}></lightning-spinner>
+  
+  <div class="all-cards-container">
+    <!-- Prior Groups -->
+    <template if:true={groups} for:each={groups} for:item="grp">
+      <div class="wgi-card-container" key={grp.group_id}>
+        <span class={grp.css_class}>
+          <div class="wgi-card">
+            <div class="heading3-title">{grp.group_name}</div>
+            <span class="body-text">{grp.group_division}</span><br/>
+            <span class="body-text">{grp.group_class}</span>
+            <br/>
+            <!-- Registration Pending -->
+            <div class="disabled-button" if:true={grp.isPending}>
+              <i>Pending Review</i>
+            </div>
+            <!-- Register Group in Current Season -->
+            <div class="register-button" onclick={handleRegisterGroup} data-gsid={grp.group_season_id} if:false={grp.isPending}>
+              Register
+            </div>
+          </div>
+        </span>
+      </div>
+    </template>
+
+    <!-- New Group Card -->
+    <div class="wgi-card-container">
+      <div class="wgi-card">
+        <div class="heading3-title">{newGroupLabel}</div>
+        <span class="body-text">{newGroupDescription}</span>
+        <!-- Register Group in Current Season -->
+        <div class="register-button" onclick={openModal}>
+          {newGroupButtonLabel}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <c-wgi_dir_modal>
+    <lightning-spinner if:true={isLoading}></lightning-spinner>
+    <div slot="header">
+      {newGroupLabel}
+    </div>
+    <lightning-layout multiple-rows="true" style="padding: 10px 20px; margin: 100px 50px;">
+      <lightning-layout-item size="12" class="slds-p-around_xx-small">
+        <lightning-combobox
+          required
+          name="contact_type"
+          label="Role"
+          placeholder="Select Your Role"
+          options={contactTypeOptions}
+        ></lightning-combobox>
+      </lightning-layout-item>
+      <lightning-layout-item size="12" class="slds-p-around_xx-small">
+        <lightning-combobox
+          required
+          name="division_type"
+          label="Division"
+          placeholder="Select a Division"
+          options={divisionTypeOptions}
+          onchange={handleDivisionChange}
+        ></lightning-combobox>
+      </lightning-layout-item>
+      <lightning-layout-item size="12" class="slds-p-around_xx-small">
+        <lightning-combobox
+          required
+          name="division_class"
+          label="Class"
+          placeholder="Select a Class"
+          options={colorguardClassOptions}
+          onchange={handleClassChange}
+          if:true={isColorguard}
+        ></lightning-combobox>
+          <lightning-combobox
+            required
+            name="division_class"
+            label="Class"
+            placeholder="Select a Class"
+            options={percussionClassOptions}
+            onchange={handleClassChange}
+            if:true={isPercussion}
+          ></lightning-combobox>
+          <lightning-combobox
+            required
+            name="division_class"
+            label="Class"
+            placeholder="Select a Class"
+            options={windsClassOptions}
+            onchange={handleClassChange}
+            if:true={isWinds}
+          ></lightning-combobox>
+        </lightning-layout-item>
+        <lightning-layout-item size="12" class="slds-p-around_xx-small">
+          <lightning-combobox
+          required
+          name="grp_id"
+          label="Group"
+          placeholder="Select a Group"
+          options={groupOptions}
+          onchange={handleGroupChange}
+          if:true={groupOptions}
+          ></lightning-combobox>
+        </lightning-layout-item>
+
+        <!-- New Group Information -->
+        <template if:true={createNewGroup}>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small">
+            <lightning-input type="text" name="grp_name" label="Group Name" required field-level-help={groupNameHelpText}> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:true={isScholastic}>
+            <lightning-input type="text" name="school_name" label="School Name" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:true={isScholastic}>
+            <lightning-input type="text" name="school_district" label="School District" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:true={isScholastic}>
+            <lightning-input type="tel" name="school_phone" label="School Phone" required onchange={handlePhoneChange}></lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:true={isScholastic}>
+            <lightning-input type="text" name="school_street" label="School Address" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:true={isScholastic}>
+            <lightning-input type="text" name="banddirector" label="Band Director - Name" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:true={isScholastic}>
+            <lightning-input type="text" name="banddirector_email" label="Band Director - Email" required> </lightning-input>
+          </lightning-layout-item>
+
+
+
+          <lightning-layout-item size="12" class="slds-p-around_xx-small">
+            <lightning-combobox
+              required
+              name="grp_country"
+              label="Country"
+              placeholder="Select a Country"
+              value={grp_selectedCountry}
+              options={countryOptions}
+              onchange={handleCountryChange}
+            ></lightning-combobox>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" medium-device-size="6" class="slds-p-around_xx-small">
+            <lightning-input type="text" name="grp_city" label="City" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" medium-device-size="6" class="slds-p-around_xx-small">
+            <lightning-input
+              required
+              type="text"
+              name="grp_state_province"
+              label="State/Province"
+              if:true={grp_freeformState}
+            ></lightning-input>
+            <lightning-combobox
+              required
+              name="grp_state_province"
+              label="State"
+              placeholder="Select a State"
+              options={stateOptions}
+              onchange={handleStateChange}
+              if:true={grp_isUnitedStates}
+            ></lightning-combobox>
+            <lightning-combobox
+              required
+              name="grp_state_province"
+              label="Province"
+              placeholder="Select a Province"
+              options={provinceOptions}
+              onchange={handleProvinceChange}
+              if:true={grp_isCanada}
+            ></lightning-combobox>
+          </lightning-layout-item>
+
+          <lightning-layout-item size="12" class="slds-p-around_xx-small">
+            <lightning-input type="text" name="grpphone" label="Group Phone Number" required> </lightning-input>
+          </lightning-layout-item>
+
+
+
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:false={isScholastic}>
+            <lightning-input type="text" name="imc1" label="Independent Management Contact 1 - Name" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:false={isScholastic}>
+            <lightning-input type="text" name="imc1_email" label="Independent Management Contact 1 - Email" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:false={isScholastic}>
+            <lightning-input type="text" name="imc2" label="Independent Management Contact 2 - Name" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:false={isScholastic}>
+            <lightning-input type="text" name="imc2_email" label="Independent Management Contact 2 - Email" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:false={isScholastic}>
+            <lightning-input type="text" name="imc3" label="Independent Management Contact 3 - Name" required> </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:false={isScholastic}>
+            <lightning-input type="text" name="imc3_email" label="Independent Management Contact 3 - Email" required> </lightning-input>
+          </lightning-layout-item>
+
+          <lightning-layout-item size="12" class="slds-p-around_xx-small" if:false={isScholastic}>
+            <lightning-combobox
+              required
+              name="affiliatedWithSchool"
+              label="Are you affiliated with a college or university? (Ex: Using a University's insurance)"
+              placeholder="Select Yes or No"
+              options={yesOrNoOptions} 
+            ></lightning-combobox>
+          </lightning-layout-item>
+
+        </template>
+      </lightning-layout>
+    <div style="text-align: center;">
+      <lightning-button label="Close" variant="neutral" onclick={closeModal}></lightning-button>
+      <lightning-button label="Create" variant="brand-outline" onclick={handleSave}></lightning-button>
+    </div>
+  </c-wgi_dir_modal>
+</template>

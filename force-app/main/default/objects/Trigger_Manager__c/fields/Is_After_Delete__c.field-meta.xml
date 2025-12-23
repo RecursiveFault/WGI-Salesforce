@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_After_Delete__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Is after delete trigger context active?</description>
+    <inlineHelpText>Is after delete trigger context active?</inlineHelpText>
+    <label>Is After Delete</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

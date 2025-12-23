@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Autoname__c</fullName>
+    <externalId>false</externalId>
+    <formula>LEFT(Group__r.Short_Name__c &amp; &apos; &apos; &amp; 
+TEXT(Division_Type__c) &amp; &apos; &apos; &amp;
+TEXT(Division_Class__c) &amp; &apos; - &apos; &amp; 
+Season__r.Group_Season_Name__c, 80)</formula>
+    <label>Autoname</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Library_Subtype__c</fullName>
+    <description>For use with Director and Judge Type: Are they a Director or Judge for Winds, Percussion, Color Guard?</description>
+    <inlineHelpText>For use with Director and Judge Type: Are they a Director or Judge for Winds, Percussion, Color Guard?</inlineHelpText>
+    <label>Library Subtype</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Library_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Color Guard</fullName>
+                <default>false</default>
+                <label>Color Guard</label>
+            </value>
+            <value>
+                <fullName>Percussion</fullName>
+                <default>false</default>
+                <label>Percussion</label>
+            </value>
+            <value>
+                <fullName>Winds</fullName>
+                <default>false</default>
+                <label>Winds</label>
+            </value>
+            <value>
+                <fullName>Tabulator</fullName>
+                <default>false</default>
+                <label>Tabulator</label>
+            </value>
+            <value>
+                <fullName>Contest Administrator</fullName>
+                <default>false</default>
+                <label>Contest Administrator</label>
+            </value>
+            <value>
+                <fullName>Announcer</fullName>
+                <default>false</default>
+                <label>Announcer</label>
+            </value>
+            <value>
+                <fullName>WC Contractor</fullName>
+                <default>false</default>
+                <label>WC Contractor</label>
+            </value>
+            <value>
+                <fullName>WC Media Team</fullName>
+                <default>false</default>
+                <label>WC Media Team</label>
+            </value>
+            <value>
+                <fullName>Regional Social</fullName>
+                <default>false</default>
+                <label>Regional Social</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Director</controllingFieldValue>
+            <controllingFieldValue>Judge</controllingFieldValue>
+            <valueName>Color Guard</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Director</controllingFieldValue>
+            <controllingFieldValue>Judge</controllingFieldValue>
+            <valueName>Percussion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Director</controllingFieldValue>
+            <controllingFieldValue>Judge</controllingFieldValue>
+            <valueName>Winds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Staff</controllingFieldValue>
+            <valueName>Tabulator</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Staff</controllingFieldValue>
+            <valueName>Contest Administrator</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Staff</controllingFieldValue>
+            <valueName>Announcer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Staff</controllingFieldValue>
+            <valueName>WC Contractor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Staff</controllingFieldValue>
+            <valueName>WC Media Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Staff</controllingFieldValue>
+            <valueName>Regional Social</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

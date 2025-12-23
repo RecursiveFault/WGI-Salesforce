@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Origin__c</fullName>
+    <label>Request Origin</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Self Registration</fullName>
+                <default>false</default>
+                <label>Self Registration</label>
+            </value>
+            <value>
+                <fullName>Director Portal</fullName>
+                <default>false</default>
+                <label>Director Portal</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

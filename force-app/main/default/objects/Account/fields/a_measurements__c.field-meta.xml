@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>a_measurements__c</fullName>
+    <description>Door &amp; Hallway Measurement PDF URL</description>
+    <inlineHelpText>Door &amp; Hallway Measurement PDF URL</inlineHelpText>
+    <label>Door &amp; Hallway Measurement PDF</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Url</type>
+</CustomField>

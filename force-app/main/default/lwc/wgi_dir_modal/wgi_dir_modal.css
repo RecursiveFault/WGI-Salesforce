@@ -1,0 +1,26 @@
+@import "c/wgi_dir_cssLibrary";
+
+.icon-button button {
+  border: none;
+  color: white;
+}
+
+.icon {
+  height: 28px;
+  width: 28px;
+}
+
+.wgi-modal_header {
+  border-radius: 0;
+  background-color: #f2f2f2;
+  flex-shrink: 0;
+  text-align: left;
+  padding: 10px 20px;
+}
+.wgi-modal_content {
+  max-height: 70%;
+  overflow-y: scroll;
+  border-radius: 0;
+  background-color: #f2f2f2;
+  padding: 20px;
+}

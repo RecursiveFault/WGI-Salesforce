@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Mapping for a duplicate job. This will have children field mapping records, which will contain what fields to map from an sObject to a DuplicateRecordItem.</description>
+    <label>CAND Duplicate Job Mapping</label>
+    <pluralLabel>CAND Duplicate Job Mappings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

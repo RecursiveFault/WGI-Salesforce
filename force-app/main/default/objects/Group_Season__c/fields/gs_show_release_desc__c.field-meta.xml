@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>gs_show_release_desc__c</fullName>
+    <description>Limit 600 Characters.</description>
+    <inlineHelpText>Limit 600 Characters.
+This is entered by Directors Dashboard users for display on WGI.org!</inlineHelpText>
+    <label>Season Press Release Description (</label>
+    <length>600</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Sponsor__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The primary sponsor for this Account.</description>
+    <label>Primary Sponsor</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Account Relationships (Primary Sponsor)</relationshipLabel>
+    <relationshipName>Account_Relationships2</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,99 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId"
+  controller="ProximitySearchController">
+  <aura:attribute name="recordId" type="String" />
+  <aura:attribute name="distance" type="Integer" />
+  <aura:attribute name="seasonOptions" type="List" default="[
+  {'label': 'Any', 'value': 'Any'},
+  {'label': 'Choose Specific', 'value': 'Choose Specific'}
+  ]" />
+  <aura:attribute name="selectedSeasonOption" type="String" default="Any" />
+  <aura:attribute name="selectedSeasons" type="List" default="[]" />
+  <aura:attribute name="seasonOnward" type="Boolean" default="false" />
+  <aura:attribute name="campaignOptions" type="List" default="[
+  {'label': 'New', 'value': 'New'},
+  {'label': 'Existing', 'value': 'Existing'}
+  ]" />
+  <aura:attribute name="selectedCampaignOption" type="String" default="New" />
+  <aura:attribute name="newCampaignName" type="String" />
+  <aura:attribute name="campaignMemberStatuses" type="List" default="[]" />
+  <aura:attribute name="campaignMemberStatus" type="String" />
+  <aura:attribute name="selectedCampaigns" type="List" default="[]" />
+  <aura:attribute name="showSpinner" type="Boolean" default="false" />
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+  <lightning:notificationsLibrary aura:id="notifLib" />
+
+  <aura:html tag="style">
+    .cuf-content {
+    padding: 0 0rem !important;
+    }
+    .slds-p-around--medium {
+    padding: 0rem !important;
+    }
+    .slds-modal__content{
+    overflow: initial;
+    }
+  </aura:html>
+
+  <div class="slds-is-relative">
+    <div class="modal-header slds-modal__header slds-size_1-of-1">
+      <h4 class="title slds-text-heading--medium">Proximity Search</h4>
+    </div>
+    <div class="slds-modal__content slds-p-around--small slds-size_1-of-1 slds-is-relative">
+      <form aura:id="proximitySearchForm" style="height:450px">
+        <div class="slds-form slds-form_stacked">
+          <div class="slds-form-element">
+            <lightning:input type="number" name="distance" label="Proximity (in miles)" value="{!v.distance}" step="1"
+              required="true" />
+          </div>
+          <div class="slds-form-element">
+            <lightning:radioGroup name="seasonOptions" label="Any Season or Choose Specific Season"
+              options="{!v.seasonOptions}" value="{!v.selectedSeasonOption}" type="radio" />
+          </div>
+          <aura:if isTrue="{!equals(v.selectedSeasonOption, 'Choose Specific')}">
+            <div class="slds-form-element">
+              <c:Lookup selection="{!v.selectedSeasons}" onSearch="{!c.seasonLookupSearch}"
+                onSelection="{!c.onSeasonSelected}" label="Season" isMultiEntry="false" />
+            </div>
+            <div class="slds-form-element">
+              <lightning:input type="checkbox" name="seasonOnward" label="Include seasons after the one selected?"
+                fieldLevelHelp="If checked, the selected season will be searched and any seasons after the selected season will be searched."
+                checked="{!v.seasonOnward}" />
+            </div>
+          </aura:if>
+          <div class="slds-form-element">
+            <lightning:radioGroup name="campaignOptions" label="New or Existing Campaign" options="{!v.campaignOptions}"
+              value="{!v.selectedCampaignOption}" type="radio" />
+          </div>
+          <aura:if isTrue="{!equals(v.selectedCampaignOption, 'New')}">
+            <div class="slds-form-element">
+              <lightning:input type="text" name="newCampaignName" label="New Campaign Name" value="{!v.newCampaignName}"
+                required="true" />
+            </div>
+            <p>The default campaign member status will be used for members in a new campaign.</p>
+            <aura:set attribute="else">
+              <div class="slds-form-element">
+                <c:Lookup selection="{!v.selectedCampaigns}" onSearch="{!c.campaignLookupSearch}"
+                  onSelection="{!c.onCampaignSelected}" label="Campaign" isMultiEntry="false" />
+              </div>
+              <div class="slds-form-element">
+                <lightning:select name="campaignMemberStatus" label="Campaign Member Status"
+                  value="{!v.campaignMemberStatus}" disabled="{!empty(v.selectedCampaigns)}" required="true">
+                  <aura:iteration items="{!v.campaignMemberStatuses}" var="status">
+                    <option text="{!status.label}" value="{!status.value}" />
+                  </aura:iteration>
+                </lightning:select>
+              </div>
+            </aura:set>
+          </aura:if>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer slds-modal__footer">
+      <lightning:button label="Cancel" variant="neutral" onclick="{!c.onCancel}" />
+      <lightning:button label="Search" variant="brand" onclick="{!c.onSearch}" />
+    </div>
+    <aura:if isTrue="{!v.showSpinner}">
+      <lightning:spinner alternativeText="Loading..." />
+    </aura:if>
+  </div>
+</aura:component>

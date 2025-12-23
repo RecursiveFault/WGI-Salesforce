@@ -1,0 +1,66 @@
+<template>
+  <table style="width: 100%; margin-top: 20px;">
+    <tr>
+      <td class="summary-cell">Annual Processing Fee:</td>
+      <td class="summary-cell">
+        <lightning-formatted-number value={includedOneTimeFee} format-style="currency" currency-code="USD" if:true={includedOneTimeFee}></lightning-formatted-number>
+        <span if:false={includedOneTimeFee}>N/A</span>
+      </td>
+    </tr>
+    <tr onclick={openModal}>
+      <td class="summary-cell">
+        Scholarship Donation Amount (<span class="clickable" style="color: rgb(37, 91, 172);">Edit</span>):
+      </td>
+      <td class="summary-cell">
+        <lightning-formatted-number 
+          value={selectedDonationAmount} 
+          format-style="currency" 
+          currency-code="USD">
+        </lightning-formatted-number>
+      </td>
+    </tr>
+    <tr>
+      <td class="summary-cell">Event Registration Fees:</td>
+      <td class="summary-cell">
+        <lightning-formatted-number value={selectedEventsPrice} format-style="currency" currency-code="USD"></lightning-formatted-number>
+      </td>
+    </tr>
+    <tr>
+      <td class="summary-cell">Plus Passes:</td>
+      <td class="summary-cell">
+        <lightning-formatted-number value={selectedPlusPassPrice} format-style="currency" currency-code="USD"></lightning-formatted-number>
+      </td>
+    </tr>
+    <tr>
+      <td class="summary-cell">Total:</td>
+      <td class="summary-cell">
+        <lightning-formatted-number value={totalRegistrationPrice} format-style="currency" currency-code="USD"></lightning-formatted-number>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Donation Amount Modal -->
+  <c-wgi_dir_modal>
+    <div slot="header">
+      Select a Donation Amount
+    </div>
+    <div style="text-align: center; padding: 10px 20px;">
+      <template if:true={donationAmounts} for:each={donationAmounts} for:item="amt">
+        <div class={defaultCSS} key={amt} data-amt={amt} onclick={toggleSelect}>
+          <div class="amount-details" data-amt={amt}>
+            <lightning-formatted-number data-amt={amt} value={amt} format-style="currency" currency-code="USD"></lightning-formatted-number>
+          </div>
+        </div>
+      </template>
+      <div class={defaultCSS} data-amt="0" onclick={toggleSelect}>
+        <div class="amount-details" data-amt="0">
+          No Donation
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center;">
+      <lightning-button label="Close" variant="neutral" onclick={closeModal}></lightning-button>
+      <lightning-button label="Save" variant="brand-outline" onclick={handleSave}></lightning-button>
+    </div>
+  </c-wgi_dir_modal>
+</template>
