@@ -5,7 +5,7 @@ This repository is the shared source-of-truth for Salesforce metadata. It exists
 - Improve visibility into what changed, when, and why
 
 ---
-å
+
 ## Repo Structure
 
 This repo contains retrieved metadata from Salesforce, including (but not limited to):
