@@ -1,18 +1,50 @@
-# Salesforce DX Project: Next Steps
+# WGI Salesforce Repo
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+This repository is the shared source-of-truth for Salesforce metadata. It exists to:
+- Track metadata changes over time (including changes made directly in Production)
+- Improve visibility into what changed, when, and why
 
-## How Do You Plan to Deploy Your Changes?
+---
+å
+## Repo Structure
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+This repo contains retrieved metadata from Salesforce, including (but not limited to):
+- Apex: `classes`, `triggers`
+- UI: `lwc`, `aura`, `components`, `flexipages`, `layouts`
+- Automation: `flows`
+- Data model/config: `objects`, `customMetadata`, `standardValueSets`
+- Security (as included): `permissionsets`, `sharingRules`
+- Content: `staticresources`, `email`, `labels`, `tabs`, `pages`
 
-## Configure Your Salesforce DX Project
+---
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+## Operating Model (Current)
 
-## Read All About It
+### Master branch
+`master` should represents a snapshot of Production metadata.
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+### Feature branches
+All planned work should be done in a branch:
+- `feature/<short-description>`
+- `bugfix/<short-description>`
+
+### Pull Requests (Required)
+All merges into `master` happen through a Pull Request.
+PRs should include:
+- What changed (plain language)
+- Why it changed (business/technical reason)
+- Any risks
+
+---
+
+## How We Handle Changes Made Directly in Production
+
+When Production metadata changes outside of a planned PR:
+
+1. Create a branch
+2. Retrieve the latest metadata from Prod
+3. Commit with a descriptive message (example: `Removed field X from Season Requirement trigger`)
+4. Open a PR into `master`
+5. Tag Sertus collaborators for review
+
+---
