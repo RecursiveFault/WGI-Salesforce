@@ -33,6 +33,7 @@ All merges into `master` happen through a Pull Request.
 PRs should include:
 - What changed (plain language)
 - Why it changed (business/technical reason)
+- Sandbox where the changes were made (good to know for flow reviews, etc.)
 - Any risks
 
 ---
