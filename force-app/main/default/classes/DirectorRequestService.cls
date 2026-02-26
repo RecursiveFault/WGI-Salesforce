@@ -57,7 +57,18 @@ public inherited sharing class DirectorRequestService {
         if (!usersToInsert.isEmpty()) {
           try {
             insert usersToInsert;
-            System.enqueueJob(new AssignPermissionSets(usersToInsert)); 
+            System.enqueueJob(new AssignPermissionSets(usersToInsert));
+            List<Contact> contactsToFlag = new List<Contact>();
+            for (User u : usersToInsert) {
+              contactsToFlag.add(new Contact(
+                Id = u.ContactId,
+                Experience_Cloud_User__c = u.Id,
+                Recalculate_Public_Group__c = true
+              ));
+            }
+            if (!contactsToFlag.isEmpty()) {
+              update contactsToFlag;
+            }
           } catch (Exception e) {
             if (e.getMessage().contains('DUPLICATE_USERNAME')) {
               if (requestsToProcess.size() > 1) {
@@ -225,7 +236,11 @@ public inherited sharing class DirectorRequestService {
         gs.Financial_Contact__c = contactId;
       }
 
-      groupSeasonMap.put(dr.Group__c, gs);
+      if (dr.Group__c != null) {
+        groupSeasonMap.put(dr.Group__c, gs);
+      } else {
+        groupSeasonMap.put(groupId, gs);
+      }
     }
 
     return groupSeasonMap;

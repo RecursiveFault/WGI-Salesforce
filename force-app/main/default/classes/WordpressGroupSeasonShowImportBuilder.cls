@@ -86,7 +86,7 @@ public without sharing class WordpressGroupSeasonShowImportBuilder extends Wordp
         ) {
           wordpressGss.activestatus = 'Transferred';
         } else {
-          wordpressGss.activestatus = 'Active';
+          wordpressGss.activestatus = 'Withdrawn';
         }
 
         // NOTE: Not in use.

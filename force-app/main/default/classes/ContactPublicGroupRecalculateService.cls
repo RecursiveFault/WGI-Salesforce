@@ -8,12 +8,14 @@ public inherited sharing class ContactPublicGroupRecalculateService {
   public static void processPublicGroups(List<Contact> contacts) {
     // Get Public Groups
     Map<String, Id> publicGroupMap = new Map<String, Id>();
+    Map<Id, String> publicGroupIdToNameMap = new Map<Id, String>();
     for (Group pg : [
       SELECT Id, DeveloperName
-      FROM Group 
+      FROM Group
       WHERE DeveloperName IN ('Directors_Color_Guard', 'Directors_Percussion', 'Directors_Winds', 'Judges_Color_Guard', 'Judges_Percussion', 'Judges_Winds')
     ]) {
       publicGroupMap.put(pg.DeveloperName, pg.Id);
+      publicGroupIdToNameMap.put(pg.Id, pg.DeveloperName);
     }
     
     // Get Experience Cloud User for a Contact   
@@ -90,8 +92,8 @@ public inherited sharing class ContactPublicGroupRecalculateService {
           List<GroupMember> groupMembers = userGroupMemberMap.get(userId);
           if (groupMembers != null) { 
             
-            for (GroupMember gm : userGroupMemberMap.get(userId)) {                
-              String groupName = publicGroupMap.get(gm.GroupId);
+            for (GroupMember gm : userGroupMemberMap.get(userId)) {
+              String groupName = publicGroupIdToNameMap.get(gm.GroupId);
               if (!publicGroupsToAccess.contains(groupName)) {
                 // Remove the group because they don't have access to that division type
                 groupMembersToDelete.add(gm);
