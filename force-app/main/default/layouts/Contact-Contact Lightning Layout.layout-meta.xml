@@ -745,6 +745,9 @@
         <quickActionListItems>
             <quickActionName>Send_an_Email</quickActionName>
         </quickActionListItems>
+        <quickActionListItems>
+            <quickActionName>Contact.Reactivate_Portal_User</quickActionName>
+        </quickActionListItems>
     </quickActionList>
     <relatedContent>
         <relatedContentItems>

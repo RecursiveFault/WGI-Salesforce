@@ -46,12 +46,16 @@ public inherited sharing class DirectorRequestService {
       }
       
       // Build users
-      Map<Id, User> userMap = buildUserMap(requestsToProcess, contactIds);
+      Set<Id> reactivatedContactIds = new Set<Id>();
+      Map<Id, User> userMap = buildUserMap(requestsToProcess, contactIds, reactivatedContactIds);
       if (!userMap.isEmpty()) {
         List<User> usersToInsert = new List<User>();
+        List<User> usersToReactivate = new List<User>();
         for (User u : userMap.values()) {
           if (u.Id == null) {
             usersToInsert.add(u);
+          } else if (reactivatedContactIds.contains(u.ContactId)) {
+            usersToReactivate.add(u);
           }
         }
         if (!usersToInsert.isEmpty()) {
@@ -78,7 +82,21 @@ public inherited sharing class DirectorRequestService {
               }
             } else {
               throw new DirectorRequestException(e.getMessage());
-            } 
+            }
+          }
+        }
+        if (!usersToReactivate.isEmpty()) {
+          update usersToReactivate;
+          List<Contact> contactsToFlag = new List<Contact>();
+          for (User u : usersToReactivate) {
+            contactsToFlag.add(new Contact(
+              Id = u.ContactId,
+              Experience_Cloud_User__c = u.Id,
+              Recalculate_Public_Group__c = true
+            ));
+          }
+          if (!contactsToFlag.isEmpty()) {
+            update contactsToFlag;
           }
         }
       }
@@ -247,21 +265,19 @@ public inherited sharing class DirectorRequestService {
   }
   
   // Create User
-  private static Map<Id, User> buildUserMap(List<Director_Request__c> drs, Map<Id, Id> contactIds) {
+  private static Map<Id, User> buildUserMap(List<Director_Request__c> drs, Map<Id, Id> contactIds, Set<Id> reactivatedContactIds) {
     Map<Id, User> userMap = new Map<Id, User>();
 
     Profile profile = [SELECT Id FROM Profile WHERE Name = 'WGI Experience User (Partner Login)'];
 
-    // Get current group seasons
     for (User u : [
-      SELECT Id, ContactId 
-      FROM User 
+      SELECT Id, ContactId, IsActive
+      FROM User
       WHERE ContactId IN :contactIds.values()
     ]) {
       userMap.put(u.ContactId, u);
     }
 
-    // Create/update group seasons as needed
     for (Director_Request__c dr : drs) {
       User u;
       Id contactId = contactIds.get(dr.Id);
@@ -281,7 +297,15 @@ public inherited sharing class DirectorRequestService {
         u.LocaleSidKey = 'en_US';
         u.LanguageLocaleKey = 'en_US';
         userMap.put(contactId, u);
-      } 
+      } else if (!userMap.get(contactId).IsActive) {
+        u = userMap.get(contactId);
+        u.IsActive = true;
+        u.FirstName = dr.First_Name__c;
+        u.LastName = dr.Last_Name__c;
+        u.Email = dr.Email__c;
+        // Username intentionally not updated — reuses existing to avoid duplicate username errors
+        reactivatedContactIds.add(contactId);
+      }
     }
 
     return userMap;

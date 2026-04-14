@@ -55,6 +55,24 @@ private class SeasonRequirementServiceTest {
   }
 
   @isTest
+  static void testNewGroupSeasonReceivesActiveRequirements() {
+    Season__c season = WGI_Test_BuildDataHelper.getSeason();
+
+    Account newGroup = WGI_Test_BuildDataHelper.buildGroup('New Perc Group', 'Percussion', 'Scholastic Marching A');
+    insert newGroup;
+
+    Test.startTest();
+    Group_Season__c newGs = WGI_Test_BuildDataHelper.buildGroupSeason(newGroup.Id, season.Id);
+    newGs.Division_Type__c = 'Percussion';
+    newGs.Division_Class__c = 'Scholastic Marching A';
+    insert newGs;
+    Test.stopTest();
+
+    List<Requirement__c> reqs = [SELECT Id FROM Requirement__c WHERE Group_Season__c = :newGs.Id];
+    System.assert(!reqs.isEmpty(), 'New Group_Season should receive at least one already-active Season Requirement.');
+  }
+
+  @isTest
   static void testUpdate() {
     Season_Requirement__c srGroup = [SELECT Id, Is_Active__c FROM Season_Requirement__c WHERE Requirement_Type__c = 'Group' LIMIT 1];
     srGroup.Is_Active__c = false;

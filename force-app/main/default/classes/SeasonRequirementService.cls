@@ -181,6 +181,55 @@ public inherited sharing class SeasonRequirementService {
     }
   }
 
+  /**
+   * When a new Group_Season is created, distribute any already-active Season_Requirements
+   * that match its season, division type, and division class.
+   */
+  public static void handleNewGroupSeasons(List<Group_Season__c> newGroupSeasons) {
+    Set<Id> seasonIds = new Set<Id>();
+    Set<Id> gsIds = new Set<Id>();
+    for (Group_Season__c gs : newGroupSeasons) {
+      if (gs.Season__c != null) seasonIds.add(gs.Season__c);
+      gsIds.add(gs.Id);
+    }
+    if (seasonIds.isEmpty()) return;
+
+    List<Season_Requirement__c> activeReqs = [
+      SELECT Id, sr_ConcatName__c, Season__c, Requirement_Type__c, Division_Type__c, Division_Class__c
+      FROM Season_Requirement__c
+      WHERE Season__c IN :seasonIds
+        AND Is_Active__c = true
+        AND Requirement_Type__c = 'Group'
+    ];
+    if (activeReqs.isEmpty()) return;
+
+    // Re-query to get the Group name — not populated in trigger context
+    List<Group_Season__c> groupSeasons = [
+      SELECT Id, Season__c, Division_Type__c, Division_Class__c, Group__r.a_ConcatName__c
+      FROM Group_Season__c
+      WHERE Id IN :gsIds
+    ];
+
+    List<Requirement__c> reqsToUpsert = new List<Requirement__c>();
+    for (Group_Season__c gs : groupSeasons) {
+      for (Season_Requirement__c sr : activeReqs) {
+        if (gs.Season__c != sr.Season__c) continue;
+        RequirementInfo ri = new RequirementInfo(sr);
+        if (!ri.groupTypes.contains(gs.Division_Type__c)) continue;
+        if (ri.classTypes.size() <= 1 && !gs.Division_Class__c.contains(ri.classTypes[0])) continue;
+        Requirement__c req = new Requirement__c();
+        req.Name = gs.Group__r.a_ConcatName__c + ' | ' + sr.sr_ConcatName__c;
+        req.Group_Season__c = gs.Id;
+        req.Requirement_Source__c = sr.Id;
+        req.Unique_Id__c = sr.Id + ':' + gs.Id;
+        reqsToUpsert.add(req);
+      }
+    }
+    if (!reqsToUpsert.isEmpty()) {
+      upsert reqsToUpsert Unique_Id__c;
+    }
+  }
+
   private class RequirementInfo {
     private Season_Requirement__c sr;
     private Id seasonId;

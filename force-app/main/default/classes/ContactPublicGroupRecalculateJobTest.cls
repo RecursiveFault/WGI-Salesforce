@@ -136,6 +136,7 @@ private class ContactPublicGroupRecalculateJobTest{
   
   @isTest
   private static void testScheduling() {
+    ContactPublicGroupRecalculateServiceJob.unschedule();
     ContactPublicGroupRecalculateServiceJob.schedule(null);
     
     // Test scheduling and unscheduling a job.
