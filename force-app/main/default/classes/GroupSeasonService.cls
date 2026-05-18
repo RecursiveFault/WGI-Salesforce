@@ -182,6 +182,202 @@ public class GroupSeasonService {
   // Description: Update account if Group Season's Division Class field is updated but only for Group Season's
   // that are current or in the future.
   // Assumptions: None.
+  public static void syncStaffMembers(
+    List<Group_Season__c> groupSeasons,
+    Map<Id, Group_Season__c> oldMap
+  ) {
+    Set<Id> gsIdsToSync = new Set<Id>();
+    for (Group_Season__c gs : groupSeasons) {
+      if (oldMap == null || staffContactFieldChanged(gs, oldMap.get(gs.Id))) {
+        gsIdsToSync.add(gs.Id);
+      }
+    }
+    if (gsIdsToSync.isEmpty()) {
+      return;
+    }
+
+    List<Group_Season__c> gsRecords = [
+      SELECT
+        Id,
+        Primary_Contact__c,
+        Primary_Contact__r.Name,
+        Primary_Contact__r.Email,
+        Primary_Contact__r.Phone,
+        Secondary_Contact__c,
+        Secondary_Contact__r.Name,
+        Secondary_Contact__r.Email,
+        Secondary_Contact__r.Phone,
+        Financial_Contact__c,
+        Financial_Contact__r.Name,
+        Financial_Contact__r.Email,
+        Financial_Contact__r.Phone,
+        Independent_Management_Contact_1__c,
+        Independent_Management_Contact_1_Name__c,
+        Independent_Management_Contact_1_Email__c,
+        Independent_Management_Contact_2__c,
+        Independent_Management_Contact_2_Name__c,
+        Independent_Management_Contact_2_Email__c,
+        Independent_Management_Contact_3__c,
+        Independent_Management_Contact_3_Name__c,
+        Independent_Management_Contact_3_Email__c
+      FROM Group_Season__c
+      WHERE Id IN :gsIdsToSync
+    ];
+
+    Map<String, Staff_Members__c> existingByKey = new Map<String, Staff_Members__c>();
+    for (Staff_Members__c sm : [
+      SELECT Id, Name, Email__c, Phone_Number__c, Group_Season__c, Role__c
+      FROM Staff_Members__c
+      WHERE Group_Season__c IN :gsIdsToSync AND Role__c != NULL
+    ]) {
+      existingByKey.put(sm.Group_Season__c + ':' + sm.Role__c, sm);
+    }
+
+    List<Staff_Members__c> toInsert = new List<Staff_Members__c>();
+    List<Staff_Members__c> toUpdate = new List<Staff_Members__c>();
+    Set<String> desiredKeys = new Set<String>();
+
+    for (Group_Season__c gs : gsRecords) {
+      processStaffRole(
+        gs.Id,
+        'Primary',
+        gs.Primary_Contact__c != null ? gs.Primary_Contact__r.Name : null,
+        gs.Primary_Contact__c != null ? gs.Primary_Contact__r.Email : null,
+        gs.Primary_Contact__c != null ? gs.Primary_Contact__r.Phone : null,
+        existingByKey,
+        toInsert,
+        toUpdate,
+        desiredKeys
+      );
+      processStaffRole(
+        gs.Id,
+        'Secondary',
+        gs.Secondary_Contact__c != null ? gs.Secondary_Contact__r.Name : null,
+        gs.Secondary_Contact__c != null ? gs.Secondary_Contact__r.Email : null,
+        gs.Secondary_Contact__c != null ? gs.Secondary_Contact__r.Phone : null,
+        existingByKey,
+        toInsert,
+        toUpdate,
+        desiredKeys
+      );
+      processStaffRole(
+        gs.Id,
+        'Financial',
+        gs.Financial_Contact__c != null ? gs.Financial_Contact__r.Name : null,
+        gs.Financial_Contact__c != null ? gs.Financial_Contact__r.Email : null,
+        gs.Financial_Contact__c != null ? gs.Financial_Contact__r.Phone : null,
+        existingByKey,
+        toInsert,
+        toUpdate,
+        desiredKeys
+      );
+      processStaffRole(
+        gs.Id,
+        'Independent Management 1',
+        gs.Independent_Management_Contact_1_Name__c,
+        gs.Independent_Management_Contact_1_Email__c,
+        null,
+        existingByKey,
+        toInsert,
+        toUpdate,
+        desiredKeys
+      );
+      processStaffRole(
+        gs.Id,
+        'Independent Management 2',
+        gs.Independent_Management_Contact_2_Name__c,
+        gs.Independent_Management_Contact_2_Email__c,
+        null,
+        existingByKey,
+        toInsert,
+        toUpdate,
+        desiredKeys
+      );
+      processStaffRole(
+        gs.Id,
+        'Independent Management 3',
+        gs.Independent_Management_Contact_3_Name__c,
+        gs.Independent_Management_Contact_3_Email__c,
+        null,
+        existingByKey,
+        toInsert,
+        toUpdate,
+        desiredKeys
+      );
+    }
+
+    List<Staff_Members__c> toDelete = new List<Staff_Members__c>();
+    for (String key : existingByKey.keySet()) {
+      if (!desiredKeys.contains(key)) {
+        toDelete.add(existingByKey.get(key));
+      }
+    }
+
+    if (!toInsert.isEmpty()) {
+      insert toInsert;
+    }
+    if (!toUpdate.isEmpty()) {
+      update toUpdate;
+    }
+    if (!toDelete.isEmpty()) {
+      delete toDelete;
+    }
+  }
+
+  private static void processStaffRole(
+    Id gsId,
+    String role,
+    String name,
+    String email,
+    String phone,
+    Map<String, Staff_Members__c> existingByKey,
+    List<Staff_Members__c> toInsert,
+    List<Staff_Members__c> toUpdate,
+    Set<String> desiredKeys
+  ) {
+    if (String.isBlank(email)) {
+      return;
+    }
+
+    String key = gsId + ':' + role;
+    desiredKeys.add(key);
+
+    String safeName = String.isBlank(name) ? role : name;
+    Staff_Members__c sm = existingByKey.get(key);
+
+    if (sm == null) {
+      toInsert.add(
+        new Staff_Members__c(
+          Group_Season__c = gsId,
+          Name = safeName,
+          Email__c = email,
+          Phone_Number__c = phone,
+          Role__c = role
+        )
+      );
+    } else if (sm.Name != safeName || sm.Email__c != email || sm.Phone_Number__c != phone) {
+      sm.Name = safeName;
+      sm.Email__c = email;
+      sm.Phone_Number__c = phone;
+      toUpdate.add(sm);
+    }
+  }
+
+  private static Boolean staffContactFieldChanged(Group_Season__c gs, Group_Season__c old) {
+    return gs.Primary_Contact__c != old.Primary_Contact__c ||
+      gs.Secondary_Contact__c != old.Secondary_Contact__c ||
+      gs.Financial_Contact__c != old.Financial_Contact__c ||
+      gs.Independent_Management_Contact_1__c != old.Independent_Management_Contact_1__c ||
+      gs.Independent_Management_Contact_1_Name__c != old.Independent_Management_Contact_1_Name__c ||
+      gs.Independent_Management_Contact_1_Email__c != old.Independent_Management_Contact_1_Email__c ||
+      gs.Independent_Management_Contact_2__c != old.Independent_Management_Contact_2__c ||
+      gs.Independent_Management_Contact_2_Name__c != old.Independent_Management_Contact_2_Name__c ||
+      gs.Independent_Management_Contact_2_Email__c != old.Independent_Management_Contact_2_Email__c ||
+      gs.Independent_Management_Contact_3__c != old.Independent_Management_Contact_3__c ||
+      gs.Independent_Management_Contact_3_Name__c != old.Independent_Management_Contact_3_Name__c ||
+      gs.Independent_Management_Contact_3_Email__c != old.Independent_Management_Contact_3_Email__c;
+  }
+
   public static void updateAccountDivisionClass(
     List<Group_Season__c> groupSeasons,
     Map<Id, Group_Season__c> oldMap
