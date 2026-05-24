@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Group_Approval__c</fullName>
+    <label>Group Approval</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>User-Submission</fullName>
+                <default>true</default>
+                <label>User-Submission (default)</label>
+            </value>
+            <value>
+                <fullName>LMS Unapproved</fullName>
+                <default>false</default>
+                <label>Imported from LMS - Unapproved</label>
+            </value>
+            <value>
+                <fullName>LMS Approved</fullName>
+                <default>false</default>
+                <label>Imported from LMS - Approved</label>
+            </value>
+            <value>
+                <fullName>Confirmed</fullName>
+                <default>false</default>
+                <label>Confirmed</label>
+            </value>
+            <value>
+                <fullName>Merged</fullName>
+                <default>false</default>
+                <label>Merged</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

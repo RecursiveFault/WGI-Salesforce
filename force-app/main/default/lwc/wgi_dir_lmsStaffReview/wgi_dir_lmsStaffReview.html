@@ -1,0 +1,104 @@
+<!-- sldsValidatorIgnore -->
+<template>
+  <div class="slds-p-around_medium">
+    <h2 class="heading2-title blue-font">LMS Staff Review</h2>
+
+    <template if:true={isLoading}>
+      <div class="slds-align_absolute-center slds-m-top_medium">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:true={hasStaff}>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+          <thead>
+            <tr class="slds-line-height_reset">
+              <th class="slds-text-title_caps" scope="col">Name</th>
+              <th class="slds-text-title_caps" scope="col">Email</th>
+              <th class="slds-text-title_caps" scope="col">Learning Status</th>
+              <th class="slds-text-title_caps" scope="col">Most Recent Completion</th>
+              <th class="slds-text-title_caps" scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template for:each={staff} for:item="sm">
+              <tr key={sm.Id}>
+                <td>{sm.Name}</td>
+                <td>{sm.Email__c}</td>
+                <td>{sm.Learning_Status__c}</td>
+                <td>{sm.Most_Recent_Completion__c}</td>
+                <td>
+                  <div class="action-buttons">
+                    <lightning-button
+                      label="Approve"
+                      variant="success"
+                      data-id={sm.Id}
+                      onclick={handleApprove}
+                    ></lightning-button>
+                    <lightning-button
+                      label="Remove"
+                      variant="destructive"
+                      data-id={sm.Id}
+                      onclick={handleRemove}
+                    ></lightning-button>
+                    <lightning-button
+                      label="Merge"
+                      variant="neutral"
+                      data-id={sm.Id}
+                      data-name={sm.Name}
+                      data-email={sm.Email__c}
+                      onclick={handleMergeOpen}
+                    ></lightning-button>
+                  </div>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </template>
+
+      <template if:false={hasStaff}>
+        <p class="slds-text-color_weak slds-m-top_small">No staff members pending LMS review.</p>
+      </template>
+    </template>
+  </div>
+
+  <c-wgi-dir-modal onclosedialog={handleMergeClose}>
+    <span slot="header">Merge Staff Member</span>
+
+    <template if:true={isMergeStep1}>
+      <p class="slds-m-bottom_small">
+        Select the staff member to merge <strong>{mergeSourceName}</strong> into:
+      </p>
+      <ul class="slds-has-dividers_bottom-space">
+        <template for:each={mergeTargets} for:item="target">
+          <li key={target.Id} class="slds-item merge-target clickable" data-id={target.Id} onclick={handleTargetSelect}>
+            <span class="target-name">{target.Name}</span>
+            <span class="slds-text-color_weak"> &mdash; {target.Email__c}</span>
+          </li>
+        </template>
+      </ul>
+    </template>
+
+    <template if:false={isMergeStep1}>
+      <p class="slds-m-bottom_small">
+        Merging <strong>{mergeSourceName}</strong> into <strong>{selectedTargetName}</strong>:
+      </p>
+      <ul class="slds-list_dotted slds-m-bottom_medium">
+        <li><strong>{selectedTargetName}</strong>'s email will be updated to <em>{mergeSourceEmail}</em>.</li>
+        <li><strong>{selectedTargetName}</strong>'s other values will be preserved.</li>
+        <li><strong>{selectedTargetName}</strong>'s approval status will be set to "Merged".</li>
+        <li><strong>{mergeSourceName}</strong> will be marked as removed.</li>
+      </ul>
+      <div class="slds-grid slds-gutters">
+        <div class="slds-col">
+          <lightning-button label="Back" onclick={handleMergeBack}></lightning-button>
+        </div>
+        <div class="slds-col slds-text-align_right">
+          <lightning-button label="Confirm Merge" variant="brand" onclick={handleMergeConfirm}></lightning-button>
+        </div>
+      </div>
+    </template>
+  </c-wgi-dir-modal>
+</template>

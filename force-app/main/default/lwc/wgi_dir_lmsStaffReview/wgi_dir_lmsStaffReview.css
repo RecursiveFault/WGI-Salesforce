@@ -1,0 +1,18 @@
+@import 'c/wgi_dir_cssLibrary';
+
+.action-buttons lightning-button {
+  margin-right: 4px;
+}
+
+.merge-target {
+  padding: 8px 4px;
+  border-radius: 4px;
+}
+
+.merge-target:hover {
+  background-color: #f3f3f3;
+}
+
+.target-name {
+  font-weight: 500;
+}
