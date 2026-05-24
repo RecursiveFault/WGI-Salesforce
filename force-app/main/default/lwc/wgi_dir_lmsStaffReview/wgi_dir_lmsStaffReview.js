@@ -87,7 +87,7 @@ export default class Wgi_dir_lmsStaffReview extends Utils {
     getGroupSeasonStaffList({ recordId: this.recordId })
       .then(res => {
         this.allStaff = res;
-        this.template.querySelector('c-wgi-dir-modal').show();
+        this.template.querySelector('c-wgi_dir_modal').show();
       })
       .catch(error => {
         console.error('ERROR getGroupSeasonStaffList', error);
@@ -113,7 +113,7 @@ export default class Wgi_dir_lmsStaffReview extends Utils {
     mergeStaffMembers({ sourceId: this.mergeSourceId, targetId: this.selectedTargetId })
       .then(() => {
         this.showToast('Success', 'Staff members merged.', 'success', 'dismissable');
-        this.template.querySelector('c-wgi-dir-modal').hide();
+        this.template.querySelector('c-wgi_dir_modal').hide();
         this.resetMergeState();
         this.loadData();
       })
