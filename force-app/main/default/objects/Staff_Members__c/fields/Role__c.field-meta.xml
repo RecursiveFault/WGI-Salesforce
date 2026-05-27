@@ -2,7 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Role__c</fullName>
     <externalId>false</externalId>
-    <label>Role</label>
+    <inlineHelpText>Please do not manually edit this</inlineHelpText>
+    <label>Role (Automation Field, Do Not Use)</label>
     <length>50</length>
     <required>false</required>
     <trackTrending>false</trackTrending>

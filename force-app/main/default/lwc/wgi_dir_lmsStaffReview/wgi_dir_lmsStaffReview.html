@@ -11,51 +11,66 @@
 
     <template if:false={isLoading}>
       <template if:true={hasStaff}>
+        <div class="table-container">
         <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+          <colgroup>
+            <col class="col-name" />
+            <col class="col-email" />
+            <col class="col-status" />
+            <col class="col-completion" />
+            <col class="col-actions" />
+          </colgroup>
           <thead>
             <tr class="slds-line-height_reset">
               <th class="slds-text-title_caps" scope="col">Name</th>
               <th class="slds-text-title_caps" scope="col">Email</th>
-              <th class="slds-text-title_caps" scope="col">Learning Status</th>
-              <th class="slds-text-title_caps" scope="col">Most Recent Completion</th>
+              <th class="slds-text-title_caps" scope="col">LMS Status</th>
+              <th class="slds-text-title_caps" scope="col">Last Completion</th>
               <th class="slds-text-title_caps" scope="col">Actions</th>
             </tr>
           </thead>
           <tbody>
             <template for:each={staff} for:item="sm">
               <tr key={sm.Id}>
-                <td>{sm.Name}</td>
-                <td>{sm.Email__c}</td>
+                <td class="truncate">{sm.Name}</td>
+                <td class="truncate">{sm.Email__c}</td>
                 <td>{sm.Learning_Status__c}</td>
                 <td>{sm.Most_Recent_Completion__c}</td>
                 <td>
                   <div class="action-buttons">
-                    <lightning-button
-                      label="Approve"
+                    <lightning-button-icon
+                      icon-name="utility:check"
                       variant="success"
+                      alternative-text="Approve"
+                      title="Approve"
                       data-id={sm.Id}
                       onclick={handleApprove}
-                    ></lightning-button>
-                    <lightning-button
-                      label="Remove"
-                      variant="destructive"
-                      data-id={sm.Id}
-                      onclick={handleRemove}
-                    ></lightning-button>
-                    <lightning-button
-                      label="Merge"
+                    ></lightning-button-icon>
+                    <lightning-button-icon
+                      icon-name="utility:merge"
                       variant="neutral"
+                      alternative-text="Merge"
+                      title="Merge"
                       data-id={sm.Id}
                       data-name={sm.Name}
                       data-email={sm.Email__c}
                       onclick={handleMergeOpen}
-                    ></lightning-button>
+                    ></lightning-button-icon>
+                    <lightning-button-icon
+                      icon-name="utility:delete"
+                      variant="destructive"
+                      alternative-text="Remove"
+                      title="Remove"
+                      data-id={sm.Id}
+                      onclick={handleRemove}
+                    ></lightning-button-icon>
                   </div>
                 </td>
               </tr>
             </template>
           </tbody>
         </table>
+        </div>
       </template>
 
       <template if:false={hasStaff}>

@@ -1,7 +1,32 @@
 @import 'c/wgi_dir_cssLibrary';
 
-.action-buttons lightning-button {
-  margin-right: 4px;
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.col-name       { width: 18%; }
+.col-email      { width: 28%; }
+.col-status     { width: 14%; }
+.col-completion { width: 20%; }
+.col-actions    { width: 20%; }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 0;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .merge-target {

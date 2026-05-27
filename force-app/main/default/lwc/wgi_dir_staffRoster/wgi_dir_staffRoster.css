@@ -1,0 +1,31 @@
+@import 'c/wgi_dir_cssLibrary';
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.col-name   { width: 25%; }
+.col-email  { width: 35%; }
+.col-status { width: 28%; }
+.col-flag   { width: 12%; }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 0;
+}
+
+.flag-cell {
+  text-align: center;
+}
+
+.fail-icon {
+  --sds-c-icon-color-foreground-default: #c23934;
+}

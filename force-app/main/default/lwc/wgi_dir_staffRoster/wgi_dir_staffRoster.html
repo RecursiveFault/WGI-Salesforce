@@ -1,0 +1,58 @@
+<!-- sldsValidatorIgnore -->
+<template>
+  <div class="slds-p-around_medium">
+    <h2 class="heading2-title blue-font">Staff Roster</h2>
+
+    <template if:true={isLoading}>
+      <div class="slds-align_absolute-center slds-m-top_medium">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:true={hasStaff}>
+        <div class="table-container">
+          <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+            <colgroup>
+              <col class="col-name" />
+              <col class="col-email" />
+              <col class="col-status" />
+              <col class="col-flag" />
+            </colgroup>
+            <thead>
+              <tr class="slds-line-height_reset">
+                <th class="slds-text-title_caps" scope="col">Full Name</th>
+                <th class="slds-text-title_caps" scope="col">Email</th>
+                <th class="slds-text-title_caps" scope="col">Learning Status</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={staff} for:item="sm">
+                <tr key={sm.Id}>
+                  <td class="truncate">{sm.Name}</td>
+                  <td class="truncate">{sm.Email__c}</td>
+                  <td>{sm.Learning_Status__c}</td>
+                  <td class="flag-cell">
+                    <template if:true={sm.notPassed}>
+                      <lightning-icon
+                        icon-name="utility:error"
+                        size="x-small"
+                        alternative-text="Not passed"
+                        class="fail-icon"
+                      ></lightning-icon>
+                    </template>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+
+      <template if:false={hasStaff}>
+        <p class="slds-text-color_weak slds-m-top_small">No staff members found.</p>
+      </template>
+    </template>
+  </div>
+</template>

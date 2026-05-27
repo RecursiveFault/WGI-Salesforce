@@ -344,6 +344,19 @@ public without sharing class WGI_Directors_Controller {
   }
 
   @AuraEnabled
+  public static List<Staff_Members__c> getStaffRoster(Id recordId) {
+    return [
+      SELECT Id, Name, Email__c, Learning_Status__c
+      FROM Staff_Members__c
+      WHERE Group_Season__c = :recordId
+        AND Removed__c = false
+        AND (Origin_from__c != 'Intellum Self-Identified'
+             OR Group_Approval__c IN ('LMS Approved', 'Confirmed'))
+      ORDER BY Name ASC
+    ];
+  }
+
+  @AuraEnabled
   public static List<Staff_Members__c> getGroupSeasonStaffList(Id recordId) {
     return [
       SELECT Id, Name, Email__c, Role__c
