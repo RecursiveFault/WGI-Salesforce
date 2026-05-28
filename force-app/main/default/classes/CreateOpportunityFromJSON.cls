@@ -61,7 +61,7 @@ public class CreateOpportunityFromJSON {
                     }
 
                     String formattedDate = Datetime.newInstance(closeDate, Time.newInstance(0, 0, 0, 0)).format('yyyy-MM-dd');
-                    String namePart = accountName + ' - ' + formattedDate;
+                    String namePart = accountName.replace('\'', '’') + ' - ' + formattedDate;
                     if (totalPrice != null) {
                         namePart += ' - $' + String.valueOf(totalPrice.setScale(2));
                     }
