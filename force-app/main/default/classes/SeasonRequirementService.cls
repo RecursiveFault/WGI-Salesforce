@@ -58,10 +58,13 @@ public inherited sharing class SeasonRequirementService {
           }
           if (!reqsToUpsert.isEmpty()) {
             upsert reqsToUpsert Unique_Id__c;
+            Set<Id> gsIds = new Set<Id>();
+            for (Requirement__c r : reqsToUpsert) gsIds.add(r.Group_Season__c);
+            syncLmsRequirements(gsIds);
           }
         }
       }
-      
+
       if (judgeReqCt > 0) {
         List<Judge_Requirement__c> reqsToUpsert = new List<Judge_Requirement__c>();
         // Get all current staff contacts
@@ -227,7 +230,52 @@ public inherited sharing class SeasonRequirementService {
     }
     if (!reqsToUpsert.isEmpty()) {
       upsert reqsToUpsert Unique_Id__c;
+      syncLmsRequirements(gsIds);
     }
+  }
+
+  public static void syncLmsRequirements(Set<Id> gsIds) {
+    if (gsIds == null || gsIds.isEmpty()) return;
+
+    List<Requirement__c> reqs = [
+      SELECT Id, Status__c, Group_Season__c
+      FROM Requirement__c
+      WHERE Group_Season__c IN :gsIds
+        AND Requirement_Source__r.Action__c = 'Staff LMS Completion'
+    ];
+    if (reqs.isEmpty()) return;
+
+    Map<Id, List<Staff_Members__c>> staffByGs = new Map<Id, List<Staff_Members__c>>();
+    for (Staff_Members__c sm : [
+      SELECT Id, Group_Season__c, Learning_Status__c, Group_Approval__c, Removed__c
+      FROM Staff_Members__c
+      WHERE Group_Season__c IN :gsIds
+    ]) {
+      if (!staffByGs.containsKey(sm.Group_Season__c)) {
+        staffByGs.put(sm.Group_Season__c, new List<Staff_Members__c>());
+      }
+      staffByGs.get(sm.Group_Season__c).add(sm);
+    }
+
+    List<Requirement__c> toUpdate = new List<Requirement__c>();
+    for (Requirement__c req : reqs) {
+      List<Staff_Members__c> staffList = staffByGs.get(req.Group_Season__c);
+      Boolean isComplete = staffList != null && !staffList.isEmpty();
+      if (isComplete) {
+        for (Staff_Members__c sm : staffList) {
+          Boolean satisfies = sm.Removed__c
+            || (sm.Learning_Status__c == 'passed'
+                && (sm.Group_Approval__c == 'LMS Approved' || sm.Group_Approval__c == 'User-Submission'));
+          if (!satisfies) { isComplete = false; break; }
+        }
+      }
+      String newStatus = isComplete ? 'Complete'
+        : (req.Status__c == 'Complete' ? 'Returned' : 'Incomplete');
+      if (req.Status__c != newStatus) {
+        toUpdate.add(new Requirement__c(Id = req.Id, Status__c = newStatus));
+      }
+    }
+    if (!toUpdate.isEmpty()) update toUpdate;
   }
 
   private class RequirementInfo {
