@@ -22,7 +22,10 @@ export default class Wgi_dir_staffRoster extends Utils {
       .then(res => {
         this.staff = res.map(sm => ({
           ...sm,
-          notPassed: sm.Learning_Status__c !== 'passed'
+          notPassed: sm.Learning_Status__c !== 'passed',
+          learningStatusLabel: sm.Learning_Status__c
+            ? sm.Learning_Status__c.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+            : ''
         }));
       })
       .catch(error => {

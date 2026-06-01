@@ -1,7 +1,7 @@
 <!-- sldsValidatorIgnore -->
 <template>
   <div class="slds-p-around_medium">
-    <h2 class="heading2-title blue-font">LMS Staff Review</h2>
+    <h2 class="heading2-title blue-font">WGI Studio Staff Requests</h2>
 
     <template if:true={isLoading}>
       <div class="slds-align_absolute-center slds-m-top_medium">
@@ -83,9 +83,9 @@
     <span slot="header">Merge Staff Member</span>
 
     <template if:true={isMergeStep1}>
-      <p class="slds-m-bottom_small">
+      <h3 class="slds-m-bottom_small">
         Select the staff member to merge <strong>{mergeSourceName}</strong> into:
-      </p>
+      </h3>
       <ul class="slds-has-dividers_bottom-space">
         <template for:each={mergeTargets} for:item="target">
           <li key={target.Id} class="slds-item merge-target clickable" data-id={target.Id} onclick={handleTargetSelect}>
@@ -98,13 +98,12 @@
 
     <template if:false={isMergeStep1}>
       <p class="slds-m-bottom_small">
-        Merging <strong>{mergeSourceName}</strong> into <strong>{selectedTargetName}</strong>:
+        Merging <strong>{mergeSourceEmail}</strong> into <strong>{selectedTargetName}</strong>:
       </p>
       <ul class="slds-list_dotted slds-m-bottom_medium">
         <li><strong>{selectedTargetName}</strong>'s email will be updated to <em>{mergeSourceEmail}</em>.</li>
         <li><strong>{selectedTargetName}</strong>'s other values will be preserved.</li>
-        <li><strong>{selectedTargetName}</strong>'s approval status will be set to "Merged".</li>
-        <li><strong>{mergeSourceName}</strong> will be marked as removed.</li>
+        <li><strong>{mergeTargetEmail}</strong> will be marked as removed.</li>
       </ul>
       <div class="slds-grid slds-gutters">
         <div class="slds-col">

@@ -357,12 +357,42 @@ public without sharing class WGI_Directors_Controller {
   }
 
   @AuraEnabled
+  public static void addStaffMember(Id recordId, String name, String email) {
+    insert new Staff_Members__c(
+      Name = name,
+      Email__c = email,
+      Group_Season__c = recordId,
+      Origin_from__c = 'User Entry',
+      Group_Approval__c = 'User-Submission',
+      Status__c = 'Confirmed',
+      Removed__c = false
+    );
+  }
+
+  @AuraEnabled
+  public static void restoreStaffMember(Id staffId) {
+    update new Staff_Members__c(Id = staffId, Removed__c = false, Group_Approval__c = 'User-Submission');
+  }
+
+  @AuraEnabled
+  public static List<Staff_Members__c> getRemovedStaff(Id recordId) {
+    return [
+      SELECT Id, Name, Email__c
+      FROM Staff_Members__c
+      WHERE Group_Season__c = :recordId
+        AND Removed__c = true
+      ORDER BY Name ASC
+    ];
+  }
+
+  @AuraEnabled
   public static List<Staff_Members__c> getGroupSeasonStaffList(Id recordId) {
     return [
       SELECT Id, Name, Email__c, Role__c
       FROM Staff_Members__c
       WHERE Group_Season__c = :recordId
         AND Removed__c = false
+        AND (Origin_from__c != 'Intellum Self-Identified' OR Group_Approval__c != 'LMS Unapproved')
       ORDER BY Name ASC
     ];
   }
@@ -381,8 +411,8 @@ public without sharing class WGI_Directors_Controller {
   public static void mergeStaffMembers(Id sourceId, Id targetId) {
     Staff_Members__c src = [SELECT Id, Email__c FROM Staff_Members__c WHERE Id = :sourceId LIMIT 1];
     update new List<Staff_Members__c>{
-      new Staff_Members__c(Id = targetId, Email__c = src.Email__c, Group_Approval__c = 'Merged'),
-      new Staff_Members__c(Id = sourceId, Removed__c = true)
+      new Staff_Members__c(Id = targetId, Email__c = src.Email__c, Group_Approval__c = 'Confirmed'),
+      new Staff_Members__c(Id = sourceId, Removed__c = true, Group_Approval__c = 'Merged')
     };
   }
 

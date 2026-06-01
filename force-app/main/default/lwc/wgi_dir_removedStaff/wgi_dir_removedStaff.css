@@ -1,0 +1,28 @@
+@import 'c/wgi_dir_cssLibrary';
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.col-name    { width: 35%; }
+.col-email   { width: 53%; }
+.col-actions { width: 12%; }
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 0;
+}

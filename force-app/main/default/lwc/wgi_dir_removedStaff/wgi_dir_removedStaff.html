@@ -1,0 +1,57 @@
+<!-- sldsValidatorIgnore -->
+<template>
+  <div class="slds-p-around_medium">
+    <h2 class="heading2-title blue-font">Removed Staff</h2>
+
+    <template if:true={isLoading}>
+      <div class="slds-align_absolute-center slds-m-top_medium">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:true={hasStaff}>
+        <div class="table-container">
+          <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+            <colgroup>
+              <col class="col-name" />
+              <col class="col-email" />
+              <col class="col-actions" />
+            </colgroup>
+            <thead>
+              <tr class="slds-line-height_reset">
+                <th class="slds-text-title_caps" scope="col">Name</th>
+                <th class="slds-text-title_caps" scope="col">Email</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={staff} for:item="sm">
+                <tr key={sm.Id}>
+                  <td class="truncate">{sm.Name}</td>
+                  <td class="truncate">{sm.Email__c}</td>
+                  <td>
+                    <div class="action-buttons">
+                      <lightning-button-icon
+                        icon-name="utility:undo"
+                        variant="success"
+                        alternative-text="Restore"
+                        title="Restore"
+                        data-id={sm.Id}
+                        onclick={handleRestore}
+                      ></lightning-button-icon>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+
+      <template if:false={hasStaff}>
+        <p class="slds-text-color_weak slds-m-top_small">No removed staff members.</p>
+      </template>
+    </template>
+  </div>
+</template>

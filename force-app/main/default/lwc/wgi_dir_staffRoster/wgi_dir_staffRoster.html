@@ -32,7 +32,7 @@
                 <tr key={sm.Id}>
                   <td class="truncate">{sm.Name}</td>
                   <td class="truncate">{sm.Email__c}</td>
-                  <td>{sm.Learning_Status__c}</td>
+                  <td>{sm.learningStatusLabel}</td>
                   <td class="flag-cell">
                     <template if:true={sm.notPassed}>
                       <lightning-icon

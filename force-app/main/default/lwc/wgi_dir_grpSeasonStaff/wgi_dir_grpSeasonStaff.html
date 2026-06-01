@@ -1,47 +1,32 @@
 <template>
-  <lightning-layout multiple-rows="true">
+  <div style="text-align: center; padding: 8px;">
+    <lightning-button variant="brand-outline" label="Add Staff Member" onclick={handleOpenAdd}></lightning-button>
+  </div>
 
-    <template for:each={staff} for:item="s" for:index="index" if:true={staff}>
-      <!-- Trash Can -->
-      <lightning-layout-item size="1" key={s.key} style="text-align: center; align-self: center;">
-        <lightning-button-icon variant="bare" icon-name="utility:delete" onclick={handleRemoveRow} data-index={index} tab-index="-1"></lightning-button-icon>  
-      </lightning-layout-item>
-      <!-- Fields -->
-      <lightning-layout-item size="11" key={s.key}>
-        <lightning-layout multiple-rows="true">
-          <lightning-layout-item size="12" medium-device-size="6">
-            <lightning-input 
-              class="field" 
-              variant="label-stacked" 
-              data-field="name" 
-              data-index={index} 
-              placeholder="First Last" 
-              label="Name" 
-              value={s.name}
-              onblur={handleBlur}
-            >
-            </lightning-input>
-          </lightning-layout-item>
-          <lightning-layout-item size="12" medium-device-size="6">
-            <lightning-input 
-              class="field" 
-              variant="label-stacked" 
-              data-field="email" 
-              data-index={index} 
-              placeholder="staff@example.com" 
-              label="Email" 
-              value={s.email}
-              onblur={handleBlur}
-              >
-            </lightning-input>
-          </lightning-layout-item>
-        </lightning-layout>
-      </lightning-layout-item>
-    </template>
-
-    <!-- Add Row Button -->
-    <lightning-layout-item size="12" style="text-align: center;">
-      <lightning-button variant="brand-outline" label="Add Staff Member" onclick={handleAddRow}></lightning-button>
-    </lightning-layout-item>
-  </lightning-layout>
+  <c-wgi_dir_modal onclosedialog={handleCloseAdd}>
+    <span slot="header">Add Staff Member</span>
+    <lightning-input
+      label="Name"
+      placeholder="First Last"
+      value={newName}
+      onchange={handleNameChange}
+      class="slds-m-bottom_small"
+    ></lightning-input>
+    <lightning-input
+      label="Email"
+      type="email"
+      placeholder="staff@example.com"
+      value={newEmail}
+      onchange={handleEmailChange}
+      class="slds-m-bottom_medium"
+    ></lightning-input>
+    <div class="slds-grid slds-gutters">
+      <div class="slds-col">
+        <lightning-button label="Cancel" onclick={handleCloseAdd}></lightning-button>
+      </div>
+      <div class="slds-col slds-text-align_right">
+        <lightning-button label="Confirm" variant="brand" disabled={isSubmitting} onclick={handleConfirmAdd}></lightning-button>
+      </div>
+    </div>
+  </c-wgi_dir_modal>
 </template>
