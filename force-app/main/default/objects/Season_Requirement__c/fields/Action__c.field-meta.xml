@@ -40,6 +40,11 @@
                 <default>false</default>
                 <label>Share Performer Release Links</label>
             </value>
+            <value>
+                <fullName>Staff LMS Completion</fullName>
+                <default>false</default>
+                <label>Staff LMS Completion</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
