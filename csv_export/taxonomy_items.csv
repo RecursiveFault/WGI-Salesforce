@@ -1,0 +1,8 @@
+id,type,code,name,notes,parent_item_id,is_hidden,updated_by,created_at,updated_at,position,taxonomy_category_id,hex_color,is_system_item,is_skill_item
+32027,Taxonomy::Category,,Untitled Category,,,False,,2025-01-21T18:32:39+00:00,2025-01-21T18:32:39+00:00,,,,False,False
+32028,Taxonomy::Group,,Untitled Group,,32027,False,,2025-01-21T18:32:39+00:00,2025-01-21T18:32:39+00:00,1,32027,,False,False
+32029,Taxonomy::Category,,System,,,False,,2025-01-21T18:32:39+00:00,2025-01-21T18:32:39+00:00,,,,True,False
+32030,Taxonomy::Group,,Initiatives,,32029,False,,2025-01-21T18:32:39+00:00,2025-01-21T18:32:39+00:00,1,32029,,True,False
+32031,Taxonomy::Category,,Skills,,,False,,2025-01-21T18:32:39+00:00,2025-01-21T18:32:39+00:00,,,,False,True
+32032,Taxonomy::Group,,Untitled Group,,32031,False,,2025-01-21T18:32:39+00:00,2025-01-21T18:32:39+00:00,1,32031,,False,True
+37273,Taxonomy::Tag,,Certification - Participant Protection Practices,,32030,True,intellum admin,2025-08-06T17:07:13+00:00,2025-08-06T17:07:13+00:00,1,32029,,True,False

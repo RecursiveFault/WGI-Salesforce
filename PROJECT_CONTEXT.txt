@@ -1,0 +1,137 @@
+WGI / Intellum (ExceedLMS) ↔ Salesforce Integration
+======================================================
+Author: mat@wgi.org
+Last updated: 2026-05-12
+
+
+OVERVIEW
+--------
+This project syncs data between WGI's Salesforce org and their Intellum (ExceedLMS)
+instance. There are two directions of sync, each handled by a separate client file.
+A third file handles one-time or on-demand data export from Intellum.
+
+The Intellum staging instance is at:
+    https://www-wgistudio-org.exceedlms-staging.com
+
+The production Intellum instance is at:
+    https://www.wgistudio.org
+
+Salesforce connects via username/password + security token using the simple_salesforce
+library. The custom domain is wgi.my (wgi.my.salesforce.com).
+
+Authentication to Intellum uses the OAuth 2.0 JWT Bearer flow. The OAuth App UID and
+RSA key pair are stored in:
+    intellum_private.pem   (private key — keep secret, do not commit)
+    Public key is pasted into the Intellum OAuth App settings page.
+
+OAuth App UID (staging): 8a99a0ac115a65cf56513ca4e0b5ce8248f52317fcc61a6c68e2929768a71f2a
+Scopes: admin_read admin_write user_tokens ai_agent
+
+Tokens auto-refresh before expiry via auto_refresh=True in ExceedLMSClient.
+
+
+FILES
+-----
+exceedlms_api.py
+    Full Python interface to the Intellum REST API v3.0.1. Declares all 130+
+    endpoint methods with type annotations. Handles JWT auth, token refresh,
+    pagination, and HTTP primitives. Do not modify unless the API changes.
+
+ToLMSclient copy.py
+    Salesforce → Intellum sync (push direction).
+    Runs every 6 hours. Queries SF Accounts with RecordType "Group" and upserts
+    them as Intellum Group objects.
+
+    Matching: primary by Unit_ID__c (parsed from Intellum group summary field),
+    fallback by group code field (catches pre-existing groups with no Unit_ID yet).
+
+    Summary field format stored in Intellum group.summary:
+        Unit_ID__c || Division_Class__c || Division_Type__c || Salesforce Account Id
+
+    Group name and code are both set to the raw Salesforce Account Name.
+
+    Run:  python3 "ToLMSclient copy.py"
+    Test: python3 "ToLMSclient copy.py" --dry-run
+
+fromLMSclient.py
+    Intellum → Salesforce sync (pull direction).
+    Runs every 6 hours. Two sequential sync passes per run:
+
+    1. Group sync (sync_groups_to_salesforce):
+       Reads Intellum group fields and writes back to SF Account records.
+       Fields written: Intellum_Group_ID__c, Intellum_Active_Member_Count__c,
+                       Intellum_Created_On__c, Intellum_Updated_On__c
+       These four custom fields must exist on the SF Account object.
+
+    2. Staff Member sync (sync_staff_members_to_salesforce):
+       For each Intellum group, finds the matching SF Group_Season__c record
+       via the Group_Unit_Id__c formula field (links 1:1 to Account.Unit_ID__c).
+       Fetches all Intellum group members and upserts them as Staff_Member__c
+       records parented to that Group_Season__c.
+       Match key: email address (Intellum user.email ↔ SF Staff_Member__c.Email__c)
+       Creates set: Origin_from__c="Intellum Self-Identified", Status__c="sync"
+
+       TODO (once SF fields are created):
+           Learning_Status__c          — enrollment status from Intellum
+           Most_Recent_Completion__c   — enrollment completed_on
+           Learning_Updated_On__c      — enrollment updated_on
+
+    Run:  python3 fromLMSclient.py
+    Test: python3 fromLMSclient.py --dry-run
+
+getLMSData.py
+    One-time / on-demand export of all Intellum objects to lms_data.json.
+    Fetches all 29 listable resource types with full cursor pagination.
+    Output also available as per-resource CSVs in csv_export/.
+
+    Run: EXCEED_TEST_TOKEN=<token> python3 getLMSData.py
+
+ToLMSclient.py
+    Base client template. Defines the Client subclass that combines
+    ExceedLMSClient with a simple_salesforce Salesforce instance.
+    connect_salesforce() helper is defined here.
+
+
+SALESFORCE OBJECT RELATIONSHIPS (relevant to this integration)
+--------------------------------------------------------------
+Account (RecordType: Group)
+    Unit_ID__c              — unique WGI unit identifier, primary match key
+    Intellum_Group_ID__c    — Intellum group id (written by fromLMSclient)
+    Intellum_Active_Member_Count__c
+    Intellum_Created_On__c
+    Intellum_Updated_On__c
+
+Group_Season__c
+    Group_Unit_Id__c        — formula field, matches Account.Unit_ID__c (1:1)
+    Parent of Staff_Member__c
+
+Staff_Member__c
+    Group_Season__c         — parent lookup
+    Email__c                — match key to Intellum users
+    Name
+    Origin_from__c
+    Status__c
+
+
+ENVIRONMENT VARIABLES (production)
+-----------------------------------
+SF_USERNAME
+SF_PASSWORD
+SF_SECURITY_TOKEN
+SF_DOMAIN                   default: login  (use wgi.my for production)
+INTELLUM_PRIVATE_KEY        path to intellum_private.pem
+INTELLUM_API_UID            optional override (staging UID hardcoded as default)
+INTELLUM_BASE_URL           optional override
+INTELLUM_SCOPES             optional override
+
+
+KNOWN ISSUES / NOTES
+--------------------
+- Intellum staging has ~3,430 pre-existing groups not created by this integration.
+  These are matched by code field fallback on subsequent runs.
+- Rate limiting (HTTP 429) is handled with exponential backoff (up to 5 retries).
+- Bulk SF operations use batch_size=200 via simple_salesforce bulk API.
+- Formula fields in SF SOQL WHERE clauses (Group_Unit_Id__c) may be slow on large
+  orgs; consider requesting a custom indexed field if query times become an issue.
+- getLMSData.py token is a 1-hour test token; the sync clients use JWT auth which
+  auto-refreshes and has no manual token expiry concern.
