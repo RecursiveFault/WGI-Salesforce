@@ -17,7 +17,7 @@
               <col class="col-name" />
               <col class="col-email" />
               <col class="col-status" />
-              <col class="col-flag" />
+              <col class="col-action" />
             </colgroup>
             <thead>
               <tr class="slds-line-height_reset">
@@ -33,15 +33,16 @@
                   <td class="truncate">{sm.Name}</td>
                   <td class="truncate">{sm.Email__c}</td>
                   <td>{sm.learningStatusLabel}</td>
-                  <td class="flag-cell">
-                    <template if:true={sm.notPassed}>
-                      <lightning-icon
-                        icon-name="utility:error"
-                        size="x-small"
-                        alternative-text="Not passed"
-                        class="fail-icon"
-                      ></lightning-icon>
-                    </template>
+                  <td class="action-cell">
+                    <lightning-button-icon
+                      icon-name="utility:delete"
+                      variant="bare"
+                      size="small"
+                      alternative-text="Remove"
+                      data-id={sm.Id}
+                      data-name={sm.Name}
+                      onclick={handleRemoveClick}
+                    ></lightning-button-icon>
                   </td>
                 </tr>
               </template>
@@ -55,4 +56,17 @@
       </template>
     </template>
   </div>
+
+  <c-wgi_dir_modal data-modal="remove" onclosedialog={handleRemoveCancel}>
+    <span slot="header">Remove Staff Member</span>
+    <p>Are you sure you want to remove <strong>{removeTargetName}</strong>?</p>
+    <div class="slds-grid slds-gutters slds-m-top_medium">
+      <div class="slds-col">
+        <lightning-button label="Cancel" onclick={handleRemoveCancel}></lightning-button>
+      </div>
+      <div class="slds-col slds-text-align_right">
+        <lightning-button label="Remove" variant="destructive" onclick={handleRemoveConfirm}></lightning-button>
+      </div>
+    </div>
+  </c-wgi_dir_modal>
 </template>

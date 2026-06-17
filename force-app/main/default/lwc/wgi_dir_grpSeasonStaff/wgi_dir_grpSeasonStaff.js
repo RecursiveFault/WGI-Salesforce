@@ -1,6 +1,7 @@
 import { api } from 'lwc';
 import Utils from 'c/utils';
 import addStaffMember from '@salesforce/apex/WGI_Directors_Controller.addStaffMember';
+import getAllowAddStaff from '@salesforce/apex/WGI_Directors_Controller.getAllowAddStaff';
 
 export default class Wgi_dir_grpSeasonStaff extends Utils {
   @api recordId;
@@ -8,6 +9,13 @@ export default class Wgi_dir_grpSeasonStaff extends Utils {
   newName = '';
   newEmail = '';
   isSubmitting = false;
+  addStaffEnabled = false;
+
+  connectedCallback() {
+    getAllowAddStaff()
+      .then(allowed => { this.addStaffEnabled = allowed; })
+      .catch(() => { this.addStaffEnabled = true; });
+  }
 
   handleOpenAdd() {
     this.newName = '';
@@ -39,6 +47,7 @@ export default class Wgi_dir_grpSeasonStaff extends Utils {
       .then(() => {
         this.handleCloseAdd();
         this.showToast('Success', 'Staff member added.', 'success', 'dismissable');
+        this.dispatchEvent(new CustomEvent('staffchange', { bubbles: true }));
       })
       .catch(error => {
         this.isSubmitting = false;

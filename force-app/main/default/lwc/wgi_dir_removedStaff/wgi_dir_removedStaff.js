@@ -17,6 +17,10 @@ export default class Wgi_dir_removedStaff extends Utils {
     this.loadData();
   }
 
+  @api refresh() {
+    this.loadData();
+  }
+
   loadData() {
     this.isLoading = true;
     getRemovedStaff({ recordId: this.recordId })
@@ -34,6 +38,7 @@ export default class Wgi_dir_removedStaff extends Utils {
       .then(() => {
         this.showToast('Success', 'Staff member restored.', 'success', 'dismissable');
         this.loadData();
+        this.dispatchEvent(new CustomEvent('staffchange', { bubbles: true }));
       })
       .catch(error => {
         this.showToast('Error', error.body?.message || 'Failed to restore.', 'error', 'dismissable');

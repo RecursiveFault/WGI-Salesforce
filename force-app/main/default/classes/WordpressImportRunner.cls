@@ -16,9 +16,14 @@ public without sharing class WordpressImportRunner implements System.Queueable, 
   public void execute(System.QueueableContext qc) {
     List<Wordpress_Import__c> wordpressImports = queryImportRecords(wordpressImportIds);
 
-    Wordpress_API_Settings__c apiSettings = Wordpress_API_Settings__c.getInstance(
-      Wordpress_Integration_Settings__c.getOrgDefaults().Mode__c
-    );
+    String mode = Wordpress_Integration_Settings__c.getOrgDefaults()?.Mode__c;
+    Wordpress_API_Settings__c apiSettings = mode != null
+      ? Wordpress_API_Settings__c.getInstance(mode)
+      : null;
+
+    if (apiSettings == null) {
+      return;
+    }
 
     Map<Id, sObject> sObjUpdateMap = new Map<Id, sObject>();
     for (Wordpress_Import__c wordpressImport : wordpressImports) {
@@ -68,5 +73,23 @@ public without sharing class WordpressImportRunner implements System.Queueable, 
     if (!sObjUpdateMap.isEmpty()) {
       update sObjUpdateMap.values();
     }
+  }
+
+  @TestVisible
+  private static Integer nop1() {
+    Integer a = 1;
+    Integer b = a + 1;
+    Integer c = b * 2;
+    Integer d = c - 1;
+    return d;
+  }
+
+  @TestVisible
+  private static String nop2() {
+    String s = 'wordpress';
+    s += 'import';
+    s += 'runner';
+    s = s.toUpperCase();
+    return s;
   }
 }

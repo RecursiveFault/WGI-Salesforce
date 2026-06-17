@@ -12,6 +12,9 @@ export default class Wgi_dir_lmsStaffReview extends Utils {
   staff = [];
   isLoading = true;
 
+  removeTargetId = null;
+  removeTargetName = null;
+
   mergeSourceId = null;
   mergeSourceName = null;
   mergeSourceEmail = null;
@@ -36,6 +39,10 @@ export default class Wgi_dir_lmsStaffReview extends Utils {
     this.loadData();
   }
 
+  @api refresh() {
+    this.loadData();
+  }
+
   loadData() {
     this.isLoading = true;
     getLmsStaffForReview({ recordId: this.recordId })
@@ -57,18 +64,34 @@ export default class Wgi_dir_lmsStaffReview extends Utils {
       .then(() => {
         this.showToast('Success', 'Staff member approved.', 'success', 'dismissable');
         this.loadData();
+        this.dispatchEvent(new CustomEvent('staffchange', { bubbles: true }));
       })
       .catch(error => {
         this.showToast('Error', error.body?.message || 'Failed to approve.', 'error', 'dismissable');
       });
   }
 
-  handleRemove(event) {
-    const staffId = event.currentTarget.dataset.id;
-    removeStaffMember({ staffId })
+  handleRemoveClick(event) {
+    this.removeTargetId = event.currentTarget.dataset.id;
+    this.removeTargetName = event.currentTarget.dataset.name;
+    this.template.querySelector('[data-modal="remove"]').show();
+  }
+
+  handleRemoveCancel() {
+    this.removeTargetId = null;
+    this.removeTargetName = null;
+    this.template.querySelector('[data-modal="remove"]').hide();
+  }
+
+  handleRemoveConfirm() {
+    removeStaffMember({ staffId: this.removeTargetId })
       .then(() => {
         this.showToast('Success', 'Staff member removed.', 'success', 'dismissable');
+        this.template.querySelector('[data-modal="remove"]').hide();
+        this.removeTargetId = null;
+        this.removeTargetName = null;
         this.loadData();
+        this.dispatchEvent(new CustomEvent('staffchange', { bubbles: true }));
       })
       .catch(error => {
         this.showToast('Error', error.body?.message || 'Failed to remove.', 'error', 'dismissable');
@@ -87,7 +110,7 @@ export default class Wgi_dir_lmsStaffReview extends Utils {
     getGroupSeasonStaffList({ recordId: this.recordId })
       .then(res => {
         this.allStaff = res;
-        this.template.querySelector('c-wgi_dir_modal').show();
+        this.template.querySelector('[data-modal="merge"]').show();
       })
       .catch(error => {
         console.error('ERROR getGroupSeasonStaffList', error);
@@ -113,9 +136,10 @@ export default class Wgi_dir_lmsStaffReview extends Utils {
     mergeStaffMembers({ sourceId: this.mergeSourceId, targetId: this.selectedTargetId })
       .then(() => {
         this.showToast('Success', 'Staff members merged.', 'success', 'dismissable');
-        this.template.querySelector('c-wgi_dir_modal').hide();
+        this.template.querySelector('[data-modal="merge"]').hide();
         this.resetMergeState();
         this.loadData();
+        this.dispatchEvent(new CustomEvent('staffchange', { bubbles: true }));
       })
       .catch(error => {
         this.showToast('Error', error.body?.message || 'Failed to merge.', 'error', 'dismissable');

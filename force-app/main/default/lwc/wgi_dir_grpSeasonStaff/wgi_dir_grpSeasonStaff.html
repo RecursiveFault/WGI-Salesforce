@@ -1,9 +1,10 @@
 <template>
-  <div style="text-align: center; padding: 8px;">
-    <lightning-button variant="brand-outline" label="Add Staff Member" onclick={handleOpenAdd}></lightning-button>
-  </div>
+  <template if:true={addStaffEnabled}>
+    <div style="text-align: center; padding: 8px;">
+      <lightning-button variant="brand-outline" label="Add Staff Member" onclick={handleOpenAdd}></lightning-button>
+    </div>
 
-  <c-wgi_dir_modal onclosedialog={handleCloseAdd}>
+    <c-wgi_dir_modal onclosedialog={handleCloseAdd}>
     <span slot="header">Add Staff Member</span>
     <lightning-input
       label="Name"
@@ -28,5 +29,6 @@
         <lightning-button label="Confirm" variant="brand" disabled={isSubmitting} onclick={handleConfirmAdd}></lightning-button>
       </div>
     </div>
-  </c-wgi_dir_modal>
+    </c-wgi_dir_modal>
+  </template>
 </template>

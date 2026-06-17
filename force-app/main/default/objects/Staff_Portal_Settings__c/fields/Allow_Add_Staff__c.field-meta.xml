@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allow_Add_Staff__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>When unchecked, hides the Add Staff Member button in the portal widget for all users.</description>
+    <label>Allow Add Staff</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

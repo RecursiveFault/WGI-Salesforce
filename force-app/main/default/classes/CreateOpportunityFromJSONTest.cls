@@ -18,7 +18,7 @@ public class CreateOpportunityFromJSONTest {
         insert contact;
 
         // Product and Pricebook Entry
-        Product2 prod = new Product2(Name = 'Winds - Plus! Late', IsActive = true, Family = 'Winds');
+        Product2 prod = new Product2(Name = 'Winds Plus Pass!', IsActive = true, Family = 'Winds');
         insert prod;
 
         Id stdPricebookId = Test.getStandardPricebookId();
@@ -85,7 +85,7 @@ public class CreateOpportunityFromJSONTest {
                     'event_id' => evt.Id,
                     'include_pluspass' => true,
                     'event_css' => 'Winds',
-                    'event_late_registration' => regMillis,
+                    'datetime_of_registration' => regMillis,
                     'event_price' => 150.00
                 }
             }

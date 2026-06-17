@@ -356,17 +356,27 @@ public without sharing class WGI_Directors_Controller {
     ];
   }
 
+  @AuraEnabled(cacheable=true)
+  public static Boolean getAllowAddStaff() {
+    Staff_Portal_Settings__c s = Staff_Portal_Settings__c.getInstance();
+    return s == null || s.Allow_Add_Staff__c;
+  }
+
   @AuraEnabled
   public static void addStaffMember(Id recordId, String name, String email) {
-    insert new Staff_Members__c(
-      Name = name,
-      Email__c = email,
-      Group_Season__c = recordId,
-      Origin_from__c = 'User Entry',
-      Group_Approval__c = 'User-Submission',
-      Status__c = 'Confirmed',
-      Removed__c = false
-    );
+    try {
+      insert new Staff_Members__c(
+        Name = name,
+        Email__c = email,
+        Group_Season__c = recordId,
+        Origin_from__c = 'User Entry',
+        Group_Approval__c = 'User-Submission',
+        Status__c = 'Confirmed',
+        Removed__c = false
+      );
+    } catch (Exception e) {
+      throw new AuraHandledException(e.getTypeName() + ': ' + e.getMessage());
+    }
   }
 
   @AuraEnabled
